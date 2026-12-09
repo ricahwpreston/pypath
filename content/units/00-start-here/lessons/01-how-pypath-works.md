@@ -31,7 +31,7 @@ Then, days later, PyPath brings the important ideas back as **reviews**, so you 
 ## Picture it
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Read + picture"] --> B["Watch video"]
   B --> C["Step through"]
   C --> D["Try it"]

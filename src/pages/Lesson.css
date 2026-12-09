@@ -1,0 +1,188 @@
+.lesson {
+  max-width: 900px;
+}
+
+.lesson-crumb {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lesson-crumb a {
+  color: var(--muted);
+}
+
+.lesson-title {
+  margin: 6px 0 4px;
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.lesson-minutes {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.lesson-steps ol {
+  list-style: none;
+  margin: 0 0 32px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lesson-steps a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: var(--border-w) solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lesson-steps a:hover {
+  color: var(--text);
+  border-color: var(--accent-press);
+}
+
+.lesson-section {
+  padding: 8px 0 24px;
+  border-top: var(--border-w) solid var(--border);
+  scroll-margin-top: 16px;
+}
+
+.lesson-section h2 {
+  font-size: 26px;
+  font-weight: 900;
+  margin: 20px 0 8px;
+}
+
+.lesson-body {
+  font-family: var(--font-read);
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+/* Text stays at a comfortable reading width; code, diagrams and videos can be wider. */
+.lesson-body > p,
+.lesson-body > ul,
+.lesson-body > ol,
+.lesson-body > blockquote {
+  max-width: 68ch;
+}
+
+.lesson-body .code-block,
+.lesson-body .mermaid-diagram,
+.lesson-body .video {
+  max-width: none;
+  font-family: var(--font-ui);
+  font-size: 16px;
+}
+
+.lesson-body code {
+  font-size: 0.85em;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1px 5px;
+}
+
+.lesson-body pre code,
+.lesson-body .step-code code,
+.lesson-body .cm-editor code {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+.lesson-body table {
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: 16px;
+}
+
+.lesson-body th,
+.lesson-body td {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.lesson-cheat .lesson-body {
+  background: var(--panel);
+  border: var(--border-w) solid var(--accent-press);
+  border-radius: var(--radius-lg);
+  padding: 8px 24px;
+}
+
+.lesson-figure {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 12px 0;
+  background: var(--panel);
+  border-radius: var(--radius);
+}
+
+.mermaid-diagram {
+  margin: 12px 0;
+  padding: 16px;
+  background: var(--panel);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+}
+
+.mermaid-diagram svg {
+  height: auto;
+}
+
+.video {
+  margin: 12px 0 16px;
+}
+
+.video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: var(--border-w) solid var(--border);
+  background: var(--panel-deep);
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video figcaption {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.lesson-finish {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.lesson-done {
+  margin: 0;
+  font-weight: 800;
+}
