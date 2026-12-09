@@ -13,8 +13,8 @@ export const REQUIRED_SECTIONS = [
   'Cheat sheet',
 ]
 
-export function parseLesson(mdText) {
-  const { data, body } = parseFrontmatter(mdText)
+export function parseLesson(mdText, path, errors) {
+  const { data, body } = parseFrontmatter(mdText, path, errors)
   return {
     id: data.id,
     title: data.title,

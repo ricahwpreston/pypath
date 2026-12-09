@@ -32,7 +32,7 @@ export function loadContent() {
           if (figPath.startsWith(`${base}/lessons/figures/`)) figures[`figures/${figPath.split('/').pop()}`] = url
         }
         return {
-          ...parseLesson(raw[path]),
+          ...parseLesson(raw[path], strip(path), errors),
           unitId,
           slug,
           path: strip(path),
@@ -47,7 +47,7 @@ export function loadContent() {
     const problems = Object.keys(raw)
       .filter((p) => p.startsWith(`${base}/problems/`) && p.endsWith('.md'))
       .sort()
-      .map((path) => ({ ...parseProblem(raw[path]), unitId, path: strip(path) }))
+      .map((path) => ({ ...parseProblem(raw[path], strip(path), errors), unitId, path: strip(path) }))
 
     return { id: unitId, title: unitInfo.title, summary: unitInfo.summary, goals: unitInfo.goals ?? [], lessons, problems }
   })

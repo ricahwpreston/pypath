@@ -234,6 +234,16 @@ describe('broken YAML in a content file', () => {
     expect(errors[0]).toMatch(/^units\/x\/lessons\/a\.quiz\.yaml: YAML problem on line 1/)
   })
 
+  it('a typo in a lesson or problem header is reported, not a crash', () => {
+    const errors = []
+    const lesson = parseLesson('---\ntitle: Loops: for and while\n---\n## Why this matters\nx\n', 'units/x/lessons/06-loops.md', errors)
+    expect(lesson.sections['Why this matters'].trim()).toBe('x')
+    expect(errors[0]).toMatch(/^units\/x\/lessons\/06-loops\.md: YAML problem on line 2/)
+    const problem = parseProblem('---\nid: a: b\n---\n## Description\nd\n', 'units/x/problems/a.md', errors)
+    expect(problem.description.trim()).toBe('d')
+    expect(errors).toHaveLength(2)
+  })
+
   it('validateContent lists load errors first', () => {
     const c = goodContent()
     c.errors = ['units/x/lessons/a.quiz.yaml: YAML problem on line 1 (put the text in "quotes")']

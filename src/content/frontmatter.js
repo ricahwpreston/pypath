@@ -1,4 +1,4 @@
-import { parse } from 'yaml'
+import { readYaml } from './parseYamlFiles.js'
 
 // A content file may start with a block of settings between two "---" lines:
 //
@@ -7,10 +7,11 @@ import { parse } from 'yaml'
 //   minutes: 20
 //   ---
 //   The lesson text...
-export function parseFrontmatter(text) {
+// A typo in the settings is recorded in `errors` (with the file's line number) instead of crashing.
+export function parseFrontmatter(text, path, errors) {
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(text)
   if (!match) return { data: {}, body: text }
-  return { data: parse(match[1]) ?? {}, body: text.slice(match[0].length) }
+  return { data: readYaml(match[1], path, errors, 1), body: text.slice(match[0].length) }
 }
 
 // Splits markdown into { "Heading": "text under it" } using "## " headings.

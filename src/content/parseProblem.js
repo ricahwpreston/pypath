@@ -10,8 +10,8 @@ function parseHints(markdown = '') {
     .map((m) => m[1].trim())
 }
 
-export function parseProblem(mdText) {
-  const { data, body } = parseFrontmatter(mdText)
+export function parseProblem(mdText, path, errors) {
+  const { data, body } = parseFrontmatter(mdText, path, errors)
   const s = splitSections(body)
   return {
     id: data.id,
