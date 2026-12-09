@@ -1,0 +1,61 @@
+/* Design tokens for direction C, "Bright path".
+   Change a value here and every page that uses it updates. */
+:root,
+[data-theme='dark'] {
+  --bg: #111c27;
+  --panel: #172534;
+  --panel-deep: #0c151e;
+  --border: #2a3b4c;
+  --text: #eaf1f7;
+  --muted: #9fb3c6;
+  --faint: #6f859a;
+  --accent: #5fd397;
+  --accent-press: #2a7c53;
+  --accent-soft: #16302a;
+  --on-accent: #0e2a1c;
+  --amber: #ffb648;
+  --blue: #9ec5f0;
+  --blue-press: #5e86b2;
+  --on-blue: #0f2236;
+  --danger: #ff8a80;
+  --code-keyword: #c3a6ff;
+  --code-number: #ffb648;
+  --code-string: #f0c987;
+  --code-builtin: #7fd8a6;
+  --code-comment: #7d93a8;
+
+  --font-ui: 'Nunito', system-ui, sans-serif;
+  --font-read: 'Literata', Georgia, serif;
+  --font-code: 'Fira Code', ui-monospace, monospace;
+
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 18px;
+  --border-w: 2px;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f6f9fc;
+  --panel: #ffffff;
+  --panel-deep: #eef3f8;
+  --border: #d5e0ea;
+  --text: #10202f;
+  --muted: #4f6478;
+  --faint: #6b7f92;
+  --accent: #1e8f5a;
+  --accent-press: #156b43;
+  --accent-soft: #e3f5ec;
+  --on-accent: #ffffff;
+  --amber: #a35f00;
+  --blue: #2f6fae;
+  --blue-press: #22527f;
+  --on-blue: #ffffff;
+  --danger: #b3261e;
+  --code-keyword: #7b3fd0;
+  --code-number: #a35f00;
+  --code-string: #8a5a00;
+  --code-builtin: #156b43;
+  --code-comment: #5f7385;
+  color-scheme: light;
+}
