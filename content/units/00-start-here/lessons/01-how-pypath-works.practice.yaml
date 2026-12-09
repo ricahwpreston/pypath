@@ -1,0 +1,32 @@
+practice:
+  - type: predict
+    code: |
+      print("one")
+      print("two")
+    answer: |
+      one
+      two
+  - type: fill
+    prompt: |
+      A function is a small machine that gives back an answer with `return`.
+      Replace ____ so the function gives back the text "Hi".
+    code: |
+      def greet():
+          return ____
+    tests: |
+      check(greet(), "Hi")
+    solution: |
+      def greet():
+          return "Hi"
+  - type: fix
+    prompt: This function should give back "Hello, PyPath!" but it has a typo. Find it and fix it.
+    code: |
+      def welcome():
+          return "Helo, PyPath!"
+    tests: |
+      check(welcome(), "Hello, PyPath!")
+    solution: |
+      def welcome():
+          return "Hello, PyPath!"
+  - type: write
+    problem: say-hello
