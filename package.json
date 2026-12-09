@@ -4,7 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/copy-pyodide.js",
     "dev": "vite",
+    "prebuild": "node scripts/copy-pyodide.js",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
@@ -12,11 +14,13 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "pyodide": "^314.0.8",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",
