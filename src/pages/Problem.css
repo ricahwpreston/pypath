@@ -1,0 +1,108 @@
+.problem-title {
+  margin: 6px 0 4px;
+  font-size: 36px;
+  font-weight: 900;
+}
+
+.problem-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.problem-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.problem-left {
+  flex: 1 1 360px;
+  min-width: 0;
+  font-family: var(--font-read);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.problem-left .btn,
+.problem-left .field-label {
+  font-family: var(--font-ui);
+}
+
+.problem-right {
+  flex: 1.3 1 480px;
+  min-width: 0;
+}
+
+.problem h2 {
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 900;
+  margin: 24px 0 8px;
+}
+
+.problem-left code {
+  font-size: 0.85em;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1px 5px;
+}
+
+.hint-list {
+  padding-left: 22px;
+}
+
+.solution-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.stuck-confirm {
+  flex-basis: 100%;
+  padding: 12px 14px;
+  border: var(--border-w) solid var(--amber);
+  border-radius: var(--radius);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.stuck-confirm p {
+  margin: 0;
+  flex-basis: 100%;
+}
+
+.problems-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.problems-table th,
+.problems-table td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: var(--border-w) solid var(--border);
+}
+
+.problems-table th {
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.problems-table a {
+  font-weight: 800;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}

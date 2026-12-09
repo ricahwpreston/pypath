@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { loadContent } from '../content/loadContent.js'
+import { loadContent, lessonMeta } from '../content/loadContent.js'
 import { useProgress } from '../progress/ProgressContext.jsx'
 import { touchStreak, updateLesson } from '../progress/store.js'
 import { newReviewItem } from '../progress/leitner.js'
@@ -8,6 +8,10 @@ import { localDateString } from '../lib/dates.js'
 import LessonMarkdown from '../components/LessonMarkdown.jsx'
 import VideoEmbed from '../components/VideoEmbed.jsx'
 import Button from '../components/Button.jsx'
+import Quiz from '../components/Quiz.jsx'
+import PracticeLadder from '../components/PracticeLadder.jsx'
+import MasteryLabel from '../components/MasteryLabel.jsx'
+import { lessonMastery } from '../progress/mastery.js'
 import NotFound from './NotFound.jsx'
 import './Lesson.css'
 
@@ -40,11 +44,11 @@ export function completeLesson(progress, lesson, today) {
   return touchStreak(next, today)
 }
 
-export default function Lesson({ renderQuiz, renderPractice }) {
+export default function Lesson() {
   const { unitId, lessonId } = useParams()
   const content = loadContent()
   const lesson = content.findLesson(unitId, lessonId)
-  const { update } = useProgress()
+  const { progress, update } = useProgress()
   const [done, setDone] = useState(false)
 
   useEffect(() => {
@@ -67,10 +71,21 @@ export default function Lesson({ renderQuiz, renderPractice }) {
 
   function section(step) {
     if (step.anchor === 'check') {
-      return renderQuiz ? renderQuiz(lesson) : null
+      const best = progress.lessons[lesson.id]?.quizBest
+      return (
+        <>
+          {best !== undefined && <p className="quiz-note">Your best score: {Math.round(best * 100)}%</p>}
+          <Quiz
+            questions={lesson.quiz.questions}
+            onFinish={(score) =>
+              update((p) => updateLesson(p, lesson.id, { quizBest: Math.max(score, p.lessons[lesson.id]?.quizBest || 0) }))
+            }
+          />
+        </>
+      )
     }
     if (step.anchor === 'practice') {
-      return renderPractice ? renderPractice(lesson) : null
+      return <PracticeLadder lesson={lesson} problemById={content.problemById} />
     }
     const text = lesson.sections[step.section] || ''
     return (
@@ -90,7 +105,9 @@ export default function Lesson({ renderQuiz, renderPractice }) {
         · Lesson {lessonNumber} of {unit.lessons.length}
       </p>
       <h1 className="lesson-title">{lesson.title}</h1>
-      <p className="lesson-minutes">About {lesson.minutes} minutes</p>
+      <p className="lesson-minutes">
+        About {lesson.minutes} minutes · <MasteryLabel level={lessonMastery(lesson.id, progress, lessonMeta(lesson))} />
+      </p>
 
       <nav aria-label="Lesson steps" className="lesson-steps">
         <ol>

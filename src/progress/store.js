@@ -95,7 +95,7 @@ export function updateLesson(progress, lessonId, changes) {
 }
 
 export function updateProblem(progress, problemId, changes) {
-  const current = progress.problems[problemId] || { status: 'new', code: '', notes: '', hintsUsed: 0 }
+  const current = progress.problems[problemId] || { status: 'new', hintsUsed: 0 }
   return { ...progress, problems: { ...progress.problems, [problemId]: { ...current, ...changes } } }
 }
 
