@@ -1,0 +1,24 @@
+questions:
+  - q: What should you usually do first when you get an interview problem?
+    choices: ["Start typing code right away", "Ask questions to make sure you understand it", "Say the answer is impossible"]
+    answer: 1
+    why: Interviewers want to see that you understand the problem, and questions often reveal tricky cases.
+  - q: What does a function give back if it has no return line?
+    choices: ["0", "None", "An error"]
+    answer: 1
+    why: Without return, Python gives back None, which means "nothing". Tests will show "but got None".
+  - q: "In this code, what is result? def times_two(n): return n * 2 ... result = times_two(4)"
+    choices: ["4", "8", "n * 2"]
+    answer: 1
+    why: The function receives 4 as n and returns 4 * 2, which is 8.
+  - q: Why should you talk out loud during an interview?
+    choices: ["To fill the silence", "So the interviewer can follow your thinking and help you", "It isn't useful"]
+    answer: 1
+    why: Interviewers grade how you think, not only the final code, and they can only see your thinking if you say it.
+flashcards:
+  - front: What does def do?
+    back: It defines (creates) a function. The indented lines under it are the function's body.
+  - front: What do you get from a function with no return?
+    back: None, Python's value for "nothing".
+  - front: Name four things interviewers look for.
+    back: Understanding the problem, a working idea, clean correct code, testing it, knowing its speed, and explaining out loud.

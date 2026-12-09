@@ -1,0 +1,37 @@
+practice:
+  - type: predict
+    code: |
+      def add(a, b):
+          return a + b
+
+      print(add(1, 1))
+      print(add(4, 6))
+    answer: |
+      2
+      10
+  - type: fill
+    prompt: |
+      Replace ____ so `subtract` gives back `a` minus `b`. (In Python, `-` subtracts.)
+    code: |
+      def subtract(a, b):
+          return ____
+    tests: |
+      check(subtract(10, 4), 6)
+      check(subtract(3, 5), -2)
+    solution: |
+      def subtract(a, b):
+          return a - b
+  - type: fix
+    prompt: |
+      This function calculates the right number but the tests say `got None`. What's missing?
+    code: |
+      def triple(n):
+          n * 3
+    tests: |
+      check(triple(2), 6)
+      check(triple(0), 0)
+    solution: |
+      def triple(n):
+          return n * 3
+  - type: write
+    problem: pick-the-bigger

@@ -1,0 +1,39 @@
+practice:
+  - type: predict
+    code: |
+      def average(a, b):
+          return (a + b) / 2
+
+      print(average(4, 8))
+      print(average(1, 4))
+    answer: |
+      6.0
+      2.5
+  - type: fill
+    prompt: |
+      Plan: "seconds in some minutes = minutes times 60". Replace ____ to code the plan.
+    code: |
+      def minutes_to_seconds(minutes):
+          return ____
+    tests: |
+      check(minutes_to_seconds(1), 60)
+      check(minutes_to_seconds(0), 0)
+      check(minutes_to_seconds(3), 180)
+    solution: |
+      def minutes_to_seconds(minutes):
+          return minutes * 60
+  - type: fix
+    prompt: |
+      Someone skipped the Examples step. This should return the average of two numbers, but the order of operations is wrong.
+      Work out average(2, 4) by hand, compare with what the code does, then fix it.
+    code: |
+      def average(a, b):
+          return a + b / 2
+    tests: |
+      check(average(2, 4), 3.0)
+      check(average(5, 5), 5.0)
+    solution: |
+      def average(a, b):
+          return (a + b) / 2
+  - type: write
+    problem: first-and-last

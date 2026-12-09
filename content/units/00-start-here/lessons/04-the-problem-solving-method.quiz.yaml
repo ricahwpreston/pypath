@@ -1,0 +1,22 @@
+questions:
+  - q: What is step 2 of the method?
+    choices: ["Write the code", "Work out a few examples by hand", "Measure the speed"]
+    answer: 1
+    why: Examples come before planning and coding, so you know exactly what the answer should be.
+  - q: Which example is the "odd case" for a function that adds up a list of numbers?
+    choices: ["[1, 2, 3]", "[] (an empty list)", "[10, 20]"]
+    answer: 1
+    why: An empty list is easy to forget, and it's where many solutions break.
+  - q: A test fails after you code your plan. Where do you go next?
+    choices: ["Back to the plan", "Straight to analyzing speed", "Delete everything"]
+    answer: 0
+    why: A failing test means the plan (or the code for it) missed something. Revisit the plan with the failing example in mind.
+  - q: What does (3 + 4) / 2 give in Python?
+    choices: ["3", "3.5", "7 / 2"]
+    answer: 1
+    why: / divides and gives a decimal number, so 7 / 2 is 3.5.
+flashcards:
+  - front: Name the six problem-solving steps in order.
+    back: Understand, Examples, Plan, Code, Test, Analyze.
+  - front: Why work out examples before coding?
+    back: So you know the right answers in advance, including odd cases like empty or zero, and can test your code against them.

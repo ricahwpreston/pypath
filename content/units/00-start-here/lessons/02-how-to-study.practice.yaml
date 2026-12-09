@@ -1,0 +1,31 @@
+practice:
+  - type: predict
+    code: |
+      print(10 + 5)
+      print("10 + 5")
+    answer: |
+      15
+      10 + 5
+  - type: fill
+    prompt: |
+      Replace ____ so the function gives back the total days for reviews after 1, 3 and 7 days (add them up).
+    code: |
+      def total_days():
+          return ____
+    tests: |
+      check(total_days(), 11)
+    solution: |
+      def total_days():
+          return 1 + 3 + 7
+  - type: fix
+    prompt: This should give back the number 60, but it gives back text instead. Fix it so the test passes.
+    code: |
+      def minutes():
+          return "60"
+    tests: |
+      check(minutes(), 60)
+    solution: |
+      def minutes():
+          return 60
+  - type: write
+    problem: double-it

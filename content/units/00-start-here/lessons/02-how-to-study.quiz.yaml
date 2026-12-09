@@ -1,0 +1,24 @@
+questions:
+  - q: Which study habit makes memory stronger?
+    choices: ["Re-reading your notes many times", "Trying to remember the answer before you look", "Highlighting every important line"]
+    answer: 1
+    why: Pulling an answer out of your memory (active recall) strengthens it; re-reading only feels productive.
+  - q: Why does PyPath wait longer and longer between reviews?
+    choices: ["To save time", "Each review makes you remember for longer, so the next one can wait", "It's random"]
+    answer: 1
+    why: Spaced repetition reviews just before you'd forget, and every successful review stretches that time.
+  - q: What does print(2 + 3) show?
+    choices: ["2 + 3", "5", "23"]
+    answer: 1
+    why: Without quotes, 2 + 3 is maths, so Python works it out and shows 5.
+  - q: You've been stuck on a problem for 3 minutes. What should you do?
+    choices: ["Open the solution right away", "Keep thinking a little longer, then use one hint if still stuck", "Give up on the problem"]
+    answer: 1
+    why: The effort of struggling is what builds the skill. Hints are for after a real try, one at a time.
+flashcards:
+  - front: What is active recall?
+    back: Testing yourself by trying to remember the answer before looking at it.
+  - front: What are PyPath's review gaps?
+    back: 1, 3, 7, 14, 30 and 60 days.
+  - front: What's the difference between print(5) and print("5")?
+    back: Both show 5, but 5 is a number you can do maths with, and "5" is text.
