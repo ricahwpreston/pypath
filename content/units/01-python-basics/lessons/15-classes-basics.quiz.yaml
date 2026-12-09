@@ -1,0 +1,24 @@
+questions:
+  - q: When does __init__ run?
+    choices: ["When you call it by name", "Automatically when you create an object", "Never"]
+    answer: 1
+    why: Writing Dog("Rex", 3) creates the object and runs __init__ with those values.
+  - q: Inside a method, what does self mean?
+    choices: ["The class", "This particular object", "The parent class"]
+    answer: 1
+    why: self is the object the method was called on.
+  - q: "class Box: def __init__(self, size): self.size = size. What is Box(4).size?"
+    choices: ["4", "size", "None"]
+    answer: 0
+    why: __init__ stored 4 in the object's size attribute.
+  - q: "A method is written def area(): with no self. What happens when you call box.area()?"
+    choices: ["It works", "TypeError about arguments", "It returns None"]
+    answer: 1
+    why: Python passes the object as the first argument automatically, but the method has no parameter for it.
+flashcards:
+  - front: Class vs object?
+    back: A class is a blueprint; an object (instance) is one thing built from it.
+  - front: What is self?
+    back: The specific object a method is working on. It's the first parameter of every method.
+  - front: What does __init__ do?
+    back: Sets up a new object's starting attributes. It runs automatically when the object is created.

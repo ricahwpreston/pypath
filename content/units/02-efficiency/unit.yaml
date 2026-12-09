@@ -1,0 +1,7 @@
+title: Thinking about efficiency
+summary: How to measure whether code is fast enough using Big-O notation, so you can compare solutions, explain them in interviews, and know when an idea will be too slow before you write it.
+goals:
+  - Explain what Big-O measures and why constants are dropped.
+  - Name the common complexities from O(1) to O(2ⁿ) and recognise them in code.
+  - Count the work done by loops, including nested loops.
+  - Know the cost of everyday Python operations on lists, sets and dicts.

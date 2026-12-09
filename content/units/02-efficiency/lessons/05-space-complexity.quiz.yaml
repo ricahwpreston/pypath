@@ -1,0 +1,22 @@
+questions:
+  - q: A function uses three variables, whatever the input size. Its extra space is...
+    choices: ["O(3)", "O(1)", "O(n)"]
+    answer: 1
+    why: A fixed number of variables doesn't grow with n.
+  - q: A function adds every item of the input into a set. Its extra space is...
+    choices: ["O(1)", "O(n)", "O(n²)"]
+    answer: 1
+    why: In the worst case (all different), the set holds n items.
+  - q: Which uses extra memory for a copy?
+    choices: ["nums.sort()", "sorted(nums)", "len(nums)"]
+    answer: 1
+    why: sorted() returns a new list; .sort() changes the original in place.
+  - q: The set-based duplicate check is O(n) time. What does it cost in space?
+    choices: ["O(1)", "O(n)", "O(log n)"]
+    answer: 1
+    why: The speed comes from remembering items, which takes up to n slots.
+flashcards:
+  - front: What is space complexity?
+    back: How much extra memory code needs as the input grows, in Big-O.
+  - front: Time vs space trade-off for finding duplicates?
+    back: Compare all pairs - O(n²) time, O(1) space. Use a set - O(n) time, O(n) space.

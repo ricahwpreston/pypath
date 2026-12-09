@@ -1,0 +1,42 @@
+practice:
+  - type: predict
+    code: |
+      def steps(n):
+          count = 0
+          for i in range(n):
+              count += 1
+          for i in range(n):
+              count += 1
+          return count
+
+      print(steps(5), steps(10))
+    answer: |
+      10 20
+  - type: fill
+    prompt: |
+      Replace ____ with the Big-O (as text, like "O(n)") for code that takes 3n² + 2n + 7 steps.
+    code: |
+      def big_o_answer():
+          return ____
+    tests: |
+      check(big_o_answer(), "O(n²)")
+    solution: |
+      def big_o_answer():
+          return "O(n²)"
+  - type: fix
+    prompt: |
+      `simplify` turns a step count like "5n + 3" into Big-O, but it forgets to drop constants for linear counts.
+      For any count shaped "Kn + C" (numbers K and C) it should return "O(n)". Fix the return line.
+    code: |
+      def simplify(k, c):
+          # steps = k * n + c
+          return f"O({k}n)"
+    tests: |
+      check(simplify(5, 3), "O(n)")
+      check(simplify(1, 0), "O(n)")
+    solution: |
+      def simplify(k, c):
+          # steps = k * n + c
+          return "O(n)"
+  - type: write
+    problem: missing-number

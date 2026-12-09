@@ -1,0 +1,26 @@
+questions:
+  - q: Two separate loops over the same list of size n, one after the other. The time is...
+    choices: ["O(n)", "O(n²)", "O(2ⁿ)"]
+    answer: 0
+    why: n + n = 2n, and dropping the constant gives O(n).
+  - q: "for x in nums: if x in other_list: ... (both lists have size n). The time is..."
+    choices: ["O(n)", "O(n²)", "O(log n)"]
+    answer: 1
+    why: x in a list is a hidden loop of n steps, done n times.
+  - q: The same code, but other_list is turned into a set first. Now it's...
+    choices: ["O(n)", "O(n²)", "O(n log n)"]
+    answer: 0
+    why: Making the set is O(n), and each lookup is O(1), so O(n) + n × O(1) = O(n).
+  - q: "for i in range(n): for j in range(i + 1, n): ... is..."
+    choices: ["O(n)", "O(n log n)", "O(n²)"]
+    answer: 2
+    why: It does about n²/2 steps, and dropping the half gives O(n²).
+  - q: A loop that always runs over the 26 letters of the alphabet, whatever the input, is...
+    choices: ["O(1)", "O(n)", "O(26n)"]
+    answer: 0
+    why: Its work doesn't grow with the input size.
+flashcards:
+  - front: When do you add and when do you multiply loop costs?
+    back: Add for loops one after another; multiply for a loop inside a loop.
+  - front: Name four hidden loops in Python.
+    back: x in a list, list.index(x), sum/max/min, slicing, sorted (n log n).

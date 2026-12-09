@@ -1,0 +1,44 @@
+practice:
+  - type: predict
+    code: |
+      stock = {"apple": 3, "mango": 0}
+      stock["apple"] += 2
+      stock["banana"] = 7
+      print(stock["apple"], len(stock))
+      print("mango" in stock, 7 in stock)
+    answer: |
+      5 3
+      True False
+  - type: fill
+    prompt: |
+      Replace ____ so `phone_of` returns the phone number for a name, or `"unknown"` if the name isn't in the book.
+    code: |
+      def phone_of(book, name):
+          return ____
+    tests: |
+      check(phone_of({"Ana": "0917"}, "Ana"), "0917")
+      check(phone_of({"Ana": "0917"}, "Ben"), "unknown")
+      check(phone_of({}, "Ana"), "unknown")
+    solution: |
+      def phone_of(book, name):
+          return book.get(name, "unknown")
+  - type: fix
+    prompt: |
+      This should add up all the values in a dictionary of expenses, but it adds the keys instead and crashes. Fix the loop.
+    code: |
+      def total_expenses(expenses):
+          total = 0
+          for item in expenses:
+              total += item
+          return total
+    tests: |
+      check(total_expenses({"food": 150, "jeep": 26}), 176)
+      check(total_expenses({}), 0)
+    solution: |
+      def total_expenses(expenses):
+          total = 0
+          for item, cost in expenses.items():
+              total += cost
+          return total
+  - type: write
+    problem: word-frequency

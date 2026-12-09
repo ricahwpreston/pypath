@@ -224,6 +224,23 @@ function goodContent() {
   return { units: [{ id: '01-x', lessons: [lesson], problems }] }
 }
 
+describe('broken YAML in a content file', () => {
+  it('readYaml reports the file and keeps going instead of crashing', async () => {
+    const { readYaml } = await import('../../src/content/parseYamlFiles.js')
+    const errors = []
+    const data = readYaml('why: & oops', 'units/x/lessons/a.quiz.yaml', errors)
+    expect(data).toEqual({})
+    expect(errors).toHaveLength(1)
+    expect(errors[0]).toMatch(/^units\/x\/lessons\/a\.quiz\.yaml: YAML problem on line 1/)
+  })
+
+  it('validateContent lists load errors first', () => {
+    const c = goodContent()
+    c.errors = ['units/x/lessons/a.quiz.yaml: YAML problem on line 1 (put the text in "quotes")']
+    expect(validateContent(c)[0]).toBe(c.errors[0])
+  })
+})
+
 describe('validateContent', () => {
   it('good content has no messages', () => {
     expect(validateContent(goodContent())).toEqual([])

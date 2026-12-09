@@ -1,0 +1,24 @@
+questions:
+  - q: What does list(enumerate(["x", "y"])) give?
+    choices: ["[0, 1]", "[(0, 'x'), (1, 'y')]", "['x', 'y']"]
+    answer: 1
+    why: enumerate pairs each item with its index.
+  - q: What is sorted(["bb", "a", "ccc"], key=len)?
+    choices: ["['a', 'bb', 'ccc']", "['ccc', 'bb', 'a']", "['a', 'ccc', 'bb']"]
+    answer: 0
+    why: key=len compares the words by their length.
+  - q: What is all(n > 0 for n in [3, 0, 5])?
+    choices: ["True", "False"]
+    answer: 1
+    why: 0 is not greater than 0, so not all items pass.
+  - q: What does list(zip([1, 2, 3], ["a", "b"])) give?
+    choices: ["[(1, 'a'), (2, 'b'), (3, None)]", "[(1, 'a'), (2, 'b')]", "An error"]
+    answer: 1
+    why: zip stops at the shorter list.
+flashcards:
+  - front: How do you loop with both the index and the value?
+    back: "for i, x in enumerate(xs):"
+  - front: How do you sort a list of words by length?
+    back: sorted(words, key=len)
+  - front: any vs all?
+    back: any is True if at least one item passes; all is True only if every item passes.

@@ -1,0 +1,28 @@
+questions:
+  - q: Where do you start reading a traceback?
+    choices: ["The first line", "The last line", "The middle"]
+    answer: 1
+    why: The last line says what went wrong; the lines above say where.
+  - q: Which error does int("hello") raise?
+    choices: ["TypeError", "ValueError", "NameError"]
+    answer: 1
+    why: The type (a string) is allowed, but this value can't become a number.
+  - q: "nums = [1, 2]. Which error does nums[2] raise?"
+    choices: ["KeyError", "IndexError", "ValueError"]
+    answer: 1
+    why: Indexes 0 and 1 exist; index 2 is past the end.
+  - q: You typed totl instead of total. Which error appears?
+    choices: ["NameError", "SyntaxError", "TypeError"]
+    answer: 0
+    why: Python doesn't know any variable called totl.
+  - q: When should you use try/except?
+    choices: ["Around all code, to be safe", "When bad input is expected, catching the specific error", "Never"]
+    answer: 1
+    why: Catch specific, expected errors. Hiding every error makes real bugs invisible.
+flashcards:
+  - front: How do you read a traceback?
+    back: Bottom up. Last line = error type and message; just above = the line where it happened.
+  - front: NameError vs TypeError?
+    back: NameError - a name that doesn't exist (often a typo). TypeError - an operation on the wrong type, like "5" + 1.
+  - front: IndexError vs KeyError?
+    back: IndexError - list/string position past the end. KeyError - dictionary key that isn't there.

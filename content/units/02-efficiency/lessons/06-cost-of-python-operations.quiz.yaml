@@ -1,0 +1,28 @@
+questions:
+  - q: What does lst.pop(0) cost on a list of size n?
+    choices: ["O(1)", "O(n)", "O(log n)"]
+    answer: 1
+    why: Removing the first item makes every other item shift one place left.
+  - q: Which membership check is O(1) on average?
+    choices: ["x in a_list", "x in a_set", "a_list.index(x)"]
+    answer: 1
+    why: Sets and dicts use hashing to jump straight to where x would be.
+  - q: What is the cost of len(lst)?
+    choices: ["O(1)", "O(n)"]
+    answer: 0
+    why: Python keeps the length stored, so it doesn't count each time.
+  - q: Why is "".join(pieces) better than s += piece in a loop?
+    choices: ["join is shorter to type", "Each += copies the whole string so far, making the loop O(n²)", "+= doesn't work on strings"]
+    answer: 1
+    why: Strings can't be changed, so each + builds a brand-new, longer string.
+  - q: "for x in a: if x in b: ... where a and b are lists of size n. The time is..."
+    choices: ["O(n)", "O(n²)", "O(1)"]
+    answer: 1
+    why: The in on a list is a hidden O(n) inside an O(n) loop.
+flashcards:
+  - front: Cost of append, pop(), pop(0), insert(0, x) on a list?
+    back: append O(1), pop() O(1), pop(0) O(n), insert(0, x) O(n).
+  - front: Cost of x in list vs x in set?
+    back: List O(n), set O(1) on average. Same O(1) for dict keys.
+  - front: How should you build a big string in a loop?
+    back: Collect pieces in a list, then "".join(pieces) once at the end.

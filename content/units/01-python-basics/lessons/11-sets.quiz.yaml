@@ -1,0 +1,24 @@
+questions:
+  - q: What is len({1, 1, 2, 2, 2})?
+    choices: ["5", "2", "3"]
+    answer: 1
+    why: A set keeps only unique items, so it's {1, 2}.
+  - q: What does x = {} create?
+    choices: ["An empty set", "An empty dict", "An error"]
+    answer: 1
+    why: Empty curly brackets make a dict. Use set() for an empty set.
+  - q: "{1, 2, 3} & {2, 3, 4} is..."
+    choices: ["{1, 2, 3, 4}", "{2, 3}", "{1}"]
+    answer: 1
+    why: "& keeps only the items that are in both sets."
+  - q: Why use a set for "have I seen this?" checks instead of a list?
+    choices: ["Sets keep order", "x in a set is instant; x in a list checks every item", "Lists can't hold numbers"]
+    answer: 1
+    why: Sets (like dict keys) find items instantly; a list is searched one item at a time.
+flashcards:
+  - front: How do you check if a list xs has any duplicates?
+    back: len(set(xs)) != len(xs)
+  - front: How do you make an empty set?
+    back: set()  (not {}, which is an empty dict)
+  - front: What do a & b, a | b and a - b mean for sets?
+    back: in both, in either, in a but not b.

@@ -1,0 +1,22 @@
+questions:
+  - q: Why don't we measure speed only with a stopwatch?
+    choices: ["Stopwatches are inaccurate", "The same code runs at different speeds on different computers; we care how the work grows", "Python can't be timed"]
+    answer: 1
+    why: Growth with input size is the same on every computer, so it's a fair way to compare ideas.
+  - q: What does n usually stand for?
+    choices: ["The number of lines of code", "The size of the input", "The number of seconds"]
+    answer: 1
+    why: n is how big the input is, like the length of a list.
+  - q: A loop inside a loop, each over n items. If n doubles, the work becomes about...
+    choices: ["Twice as much", "Four times as much", "The same"]
+    answer: 1
+    why: n × n with n doubled is (2n) × (2n) = 4n².
+  - q: Which case do we usually describe?
+    choices: ["The best case", "The worst case", "Only tiny inputs"]
+    answer: 1
+    why: The worst case tells you the most the code could ever need.
+flashcards:
+  - front: What does "how fast is this code" mean in interviews?
+    back: How the number of steps grows as the input size n grows, usually in the worst case.
+  - front: One loop over n vs a loop inside a loop over n?
+    back: One loop grows like n; nested loops grow like n × n.

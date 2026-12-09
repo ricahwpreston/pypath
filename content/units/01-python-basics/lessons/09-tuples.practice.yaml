@@ -1,0 +1,45 @@
+practice:
+  - type: predict
+    code: |
+      pair = ("Ana", 92)
+      name, score = pair
+      print(name)
+      print(score + 1)
+      print(len(pair))
+    answer: |
+      Ana
+      93
+      2
+  - type: fill
+    prompt: |
+      Replace ____ so `split_time` returns a tuple of (hours, minutes) for a number of minutes, like 135 → (2, 15).
+    code: |
+      def split_time(total_minutes):
+          hours = total_minutes // 60
+          minutes = total_minutes % 60
+          return ____
+    tests: |
+      check(split_time(135), (2, 15))
+      check(split_time(60), (1, 0))
+      check(split_time(5), (0, 5))
+    solution: |
+      def split_time(total_minutes):
+          hours = total_minutes // 60
+          minutes = total_minutes % 60
+          return hours, minutes
+  - type: fix
+    prompt: |
+      This should return the point moved one step to the right (x + 1), but it tries to change the tuple. Return a new tuple instead.
+    code: |
+      def move_right(point):
+          point[0] = point[0] + 1
+          return point
+    tests: |
+      check(move_right((3, 5)), (4, 5))
+      check(move_right((0, 0)), (1, 0))
+    solution: |
+      def move_right(point):
+          x, y = point
+          return (x + 1, y)
+  - type: write
+    problem: first-and-last

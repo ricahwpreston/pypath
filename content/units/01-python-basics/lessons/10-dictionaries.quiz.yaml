@@ -1,0 +1,28 @@
+questions:
+  - q: "d = {'a': 1}. What does d.get('b', 0) return?"
+    choices: ["None", "0", "KeyError"]
+    answer: 1
+    why: get returns the default you give when the key is missing.
+  - q: "d = {'a': 1}. What does d['b'] do?"
+    choices: ["Returns None", "Returns 0", "Raises KeyError"]
+    answer: 2
+    why: Square brackets on a missing key raise KeyError. Use get() or check with in.
+  - q: "ages = {'Ana': 20}. What is 20 in ages?"
+    choices: ["True", "False"]
+    answer: 1
+    why: in checks the keys, not the values. 'Ana' in ages would be True.
+  - q: Which can be a dictionary key?
+    choices: ["[1, 2]", "(1, 2)", "{'a': 1}"]
+    answer: 1
+    why: Keys must be unchangeable. Tuples are, lists and dicts aren't.
+  - q: Why are dictionaries useful in interviews?
+    choices: ["They keep items sorted", "They find a value by key instantly, without searching", "They use less memory than lists"]
+    answer: 1
+    why: Looking up a key takes about the same time whether the dict has 10 or 10 million keys.
+flashcards:
+  - front: Write the counting pattern for items in a list xs.
+    back: "counts = {} then for x in xs: counts[x] = counts.get(x, 0) + 1"
+  - front: How do you loop over keys and values of d together?
+    back: "for k, v in d.items():"
+  - front: d[k] vs d.get(k)?
+    back: d[k] raises KeyError if k is missing; d.get(k) returns None (or a default you give).

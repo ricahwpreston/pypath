@@ -1,0 +1,47 @@
+practice:
+  - type: predict
+    code: |
+      try:
+          print(int("42") + 1)
+          print(int("4.2"))
+          print("not reached")
+      except ValueError:
+          print("bad number")
+    answer: |
+      43
+      bad number
+  - type: fill
+    prompt: |
+      Replace ____ so `to_number` returns the number for text like `"12"`, or `None` if it isn't a whole number.
+    code: |
+      def to_number(text):
+          try:
+              return int(text)
+          except ____:
+              return None
+    tests: |
+      check(to_number("12"), 12)
+      check(to_number("abc"), None)
+      check(to_number("-3"), -3)
+    solution: |
+      def to_number(text):
+          try:
+              return int(text)
+          except ValueError:
+              return None
+  - type: fix
+    prompt: |
+      This crashes with `ZeroDivisionError` for an empty list. The average of no numbers should be 0. Fix it without try/except (check first).
+    code: |
+      def average(nums):
+          return sum(nums) / len(nums)
+    tests: |
+      check(average([4, 6]), 5.0)
+      check(average([]), 0)
+    solution: |
+      def average(nums):
+          if len(nums) == 0:
+              return 0
+          return sum(nums) / len(nums)
+  - type: write
+    problem: grade-label

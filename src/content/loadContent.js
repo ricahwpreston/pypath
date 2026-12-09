@@ -1,7 +1,6 @@
-import { parse } from 'yaml'
 import { parseLesson } from './parseLesson.js'
 import { parseProblem } from './parseProblem.js'
-import { parseQuiz, parsePractice } from './parseYamlFiles.js'
+import { parseQuiz, parsePractice, readYaml } from './parseYamlFiles.js'
 
 // Vite reads every content file when the site is built.
 // Adding a file in content/ is enough to add a lesson or problem.
@@ -15,10 +14,12 @@ let cached = null
 export function loadContent() {
   if (cached) return cached
 
-  const curriculum = parse(raw['/content/curriculum.yaml'] ?? '') ?? { units: [] }
-  const units = curriculum.units.map((unitId) => {
+  const errors = []
+  const curriculum = readYaml(raw['/content/curriculum.yaml'] ?? '', 'curriculum.yaml', errors)
+  const unitIds = curriculum.units ?? []
+  const units = unitIds.map((unitId) => {
     const base = `/content/units/${unitId}`
-    const unitInfo = parse(raw[`${base}/unit.yaml`] ?? '') ?? {}
+    const unitInfo = readYaml(raw[`${base}/unit.yaml`] ?? '', strip(`${base}/unit.yaml`), errors)
 
     const lessons = Object.keys(raw)
       .filter((p) => p.startsWith(`${base}/lessons/`) && p.endsWith('.md'))
@@ -37,8 +38,8 @@ export function loadContent() {
           path: strip(path),
           quizPath: strip(`${stem}.quiz.yaml`),
           practicePath: strip(`${stem}.practice.yaml`),
-          quiz: parseQuiz(raw[`${stem}.quiz.yaml`] ?? ''),
-          practice: parsePractice(raw[`${stem}.practice.yaml`] ?? ''),
+          quiz: parseQuiz(raw[`${stem}.quiz.yaml`] ?? '', strip(`${stem}.quiz.yaml`), errors),
+          practice: parsePractice(raw[`${stem}.practice.yaml`] ?? '', strip(`${stem}.practice.yaml`), errors),
           figures,
         }
       })
@@ -60,6 +61,7 @@ export function loadContent() {
 
   cached = {
     units,
+    errors,
     lessonById,
     problemById,
     findLesson: (unitId, slug) => units.find((u) => u.id === unitId)?.lessons.find((l) => l.slug === slug),

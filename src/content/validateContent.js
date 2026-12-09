@@ -20,7 +20,7 @@ function isEmpty(value) {
 // Checks every lesson and problem against the content rules.
 // Returns a list of plain messages; an empty list means everything is fine.
 export function validateContent(content) {
-  const messages = []
+  const messages = [...(content.errors || [])]
   const seen = new Map() // id -> path
 
   function claimId(id, path) {

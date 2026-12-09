@@ -1,0 +1,36 @@
+practice:
+  - type: predict
+    code: |
+      nums = [3, -1, 0, 8, -5]
+      print([n for n in nums if n > 0])
+      print([abs(n) for n in nums])
+    answer: |
+      [3, 8]
+      [3, 1, 0, 8, 5]
+  - type: fill
+    prompt: |
+      Replace ____ with a list comprehension that keeps only the words starting with a capital letter.
+    code: |
+      def capitalised(words):
+          return ____
+    tests: |
+      check(capitalised(["Manila", "city", "Naga"]), ["Manila", "Naga"])
+      check(capitalised(["all", "lower"]), [])
+      check(capitalised([]), [])
+    solution: |
+      def capitalised(words):
+          return [w for w in words if w[0].isupper()]
+  - type: fix
+    prompt: |
+      This should map each name to its length, like {"Ana": 3}, but it builds a set of pairs instead. Fix the brackets and the shape.
+    code: |
+      def name_lengths(names):
+          return {(n, len(n)) for n in names}
+    tests: |
+      check(name_lengths(["Ana", "Benjie"]), {"Ana": 3, "Benjie": 6})
+      check(name_lengths([]), {})
+    solution: |
+      def name_lengths(names):
+          return {n: len(n) for n in names}
+  - type: write
+    problem: count-evens

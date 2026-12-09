@@ -1,0 +1,28 @@
+questions:
+  - q: Which is fastest for large n?
+    choices: ["O(n)", "O(log n)", "O(n log n)"]
+    answer: 1
+    why: log n grows extremely slowly, about 20 for a million.
+  - q: A loop that halves n each round until it reaches 1 runs how many times?
+    choices: ["About n", "About log₂ n", "About n²"]
+    answer: 1
+    why: Counting how many halvings reach 1 is exactly what log₂ n means.
+  - q: What is the time complexity of sorted(nums)?
+    choices: ["O(n)", "O(n log n)", "O(n²)"]
+    answer: 1
+    why: Python's sort is O(n log n), which is the best possible for comparison sorting.
+  - q: A problem says n can be up to 1,000,000. Which approach is likely too slow?
+    choices: ["O(n)", "O(n log n)", "O(n²)"]
+    answer: 2
+    why: A million squared is a trillion steps, far too many for a time limit.
+  - q: Two nested loops over the same list of size n are...
+    choices: ["O(n)", "O(2n)", "O(n²)"]
+    answer: 2
+    why: For each of the n items, the inner loop does n steps, so n × n.
+flashcards:
+  - front: List the common complexities from fastest to slowest.
+    back: O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ)
+  - front: What does log₂ n count?
+    back: How many times you can halve n before reaching 1. About 20 for a million.
+  - front: If n can be 10⁶, what complexity do you need?
+    back: O(n) or O(n log n). O(n²) would be about 10¹² steps.

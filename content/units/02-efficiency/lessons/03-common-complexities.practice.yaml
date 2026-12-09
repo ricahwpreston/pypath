@@ -1,0 +1,53 @@
+practice:
+  - type: predict
+    code: |
+      n = 1000
+      rounds = 0
+      while n > 1:
+          n = n // 2
+          rounds += 1
+      print(rounds)
+    answer: |
+      9
+  - type: fill
+    prompt: |
+      Replace ____ so `halvings` returns how many times you can halve `n` (with //) until it's 1 or less. That count is roughly log₂ n.
+    code: |
+      def halvings(n):
+          count = 0
+          while ____:
+              n = n // 2
+              count += 1
+          return count
+    tests: |
+      check(halvings(8), 3)
+      check(halvings(1), 0)
+      check(halvings(1000000), 19)
+    solution: |
+      def halvings(n):
+          count = 0
+          while n > 1:
+              n = n // 2
+              count += 1
+          return count
+  - type: fix
+    prompt: |
+      `fastest` should return the faster of two complexities, given by name. The ranking list is in the wrong order. Fix the order so it runs from fastest to slowest.
+    code: |
+      def fastest(a, b):
+          ranking = ["O(1)", "O(n)", "O(log n)", "O(n²)", "O(n log n)", "O(2ⁿ)"]
+          if ranking.index(a) < ranking.index(b):
+              return a
+          return b
+    tests: |
+      check(fastest("O(n)", "O(log n)"), "O(log n)")
+      check(fastest("O(n²)", "O(n log n)"), "O(n log n)")
+      check(fastest("O(1)", "O(2ⁿ)"), "O(1)")
+    solution: |
+      def fastest(a, b):
+          ranking = ["O(1)", "O(log n)", "O(n)", "O(n log n)", "O(n²)", "O(2ⁿ)"]
+          if ranking.index(a) < ranking.index(b):
+              return a
+          return b
+  - type: write
+    problem: contains-duplicate

@@ -1,0 +1,47 @@
+practice:
+  - type: predict
+    code: |
+      nums = [5, 3, 5, 3, 5]
+      seen = set(nums)
+      copy = nums[1:]
+      print(len(seen), len(copy))
+    answer: |
+      2 4
+  - type: fill
+    prompt: |
+      Replace ____ so `running_max` returns the largest value using O(1) extra space (one variable, no sorting or copying).
+    code: |
+      def running_max(nums):
+          best = nums[0]
+          for x in nums:
+              if ____:
+                  best = x
+          return best
+    tests: |
+      check(running_max([4, 9, 2]), 9)
+      check(running_max([-3, -8]), -3)
+      check(running_max([7]), 7)
+    solution: |
+      def running_max(nums):
+          best = nums[0]
+          for x in nums:
+              if x > best:
+                  best = x
+          return best
+  - type: fix
+    prompt: |
+      `second_largest` should return the second-largest value, but it fails when the largest appears twice.
+      Fix it (a set removes duplicates first; that costs O(n) space, which is fine here).
+    code: |
+      def second_largest(nums):
+          ordered = sorted(nums)
+          return ordered[-2]
+    tests: |
+      check(second_largest([4, 9, 2]), 4)
+      check(second_largest([9, 9, 1]), 1)
+    solution: |
+      def second_largest(nums):
+          ordered = sorted(set(nums))
+          return ordered[-2]
+  - type: write
+    problem: best-time-to-buy

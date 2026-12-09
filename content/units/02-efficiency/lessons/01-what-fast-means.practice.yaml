@@ -1,0 +1,48 @@
+practice:
+  - type: predict
+    code: |
+      count = 0
+      for i in range(3):
+          for j in range(4):
+              count += 1
+      print(count)
+    answer: |
+      12
+  - type: fill
+    prompt: |
+      Replace ____ so `steps_for_pairs` returns how many times the inner line runs for a list of size n (a loop inside a loop, both over n).
+    code: |
+      def steps_for_pairs(n):
+          return ____
+    tests: |
+      check(steps_for_pairs(3), 9)
+      check(steps_for_pairs(10), 100)
+      check(steps_for_pairs(0), 0)
+    solution: |
+      def steps_for_pairs(n):
+          return n * n
+  - type: fix
+    prompt: |
+      This should count how many items are checked before finding `target` (counting the match itself), but it counts one too few. Fix it.
+    code: |
+      def checks_needed(items, target):
+          steps = 0
+          for x in items:
+              if x == target:
+                  return steps
+              steps += 1
+          return steps
+    tests: |
+      check(checks_needed([5, 6, 7], 7), 3)
+      check(checks_needed([5, 6, 7], 5), 1)
+      check(checks_needed([5, 6, 7], 9), 3)
+    solution: |
+      def checks_needed(items, target):
+          steps = 0
+          for x in items:
+              steps += 1
+              if x == target:
+                  return steps
+          return steps
+  - type: write
+    problem: sum-of-range

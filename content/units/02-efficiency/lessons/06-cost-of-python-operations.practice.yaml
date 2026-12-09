@@ -1,0 +1,40 @@
+practice:
+  - type: predict
+    code: |
+      lst = [10, 20, 30]
+      a = lst.pop()
+      b = lst.pop(0)
+      lst.append(40)
+      print(a, b, lst)
+    answer: |
+      30 10 [20, 40]
+  - type: fill
+    prompt: |
+      Replace ____ so `shout_all` joins the words in uppercase with a single space between them, using `join` (not `+` in a loop).
+    code: |
+      def shout_all(words):
+          return ____
+    tests: |
+      check(shout_all(["go", "team"]), "GO TEAM")
+      check(shout_all([]), "")
+      check(shout_all(["solo"]), "SOLO")
+    solution: |
+      def shout_all(words):
+          return " ".join(w.upper() for w in words)
+  - type: fix
+    prompt: |
+      This works but is O(n²): the `in` check searches a list every time. Change one line so the check is O(1) and the whole function is O(n). (The last test peeks at your code to confirm it uses a set.)
+    code: |
+      def remove_banned(words, banned):
+          banned_lookup = list(banned)
+          return [w for w in words if w not in banned_lookup]
+    tests: |
+      check(remove_banned(["a", "b", "c"], ["b"]), ["a", "c"])
+      check(remove_banned([], ["x"]), [])
+      check("set" in remove_banned.__code__.co_names, True)
+    solution: |
+      def remove_banned(words, banned):
+          banned_lookup = set(banned)
+          return [w for w in words if w not in banned_lookup]
+  - type: write
+    problem: contains-duplicate

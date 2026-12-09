@@ -1,0 +1,22 @@
+questions:
+  - q: "t = (4, 8). What happens with t[0] = 1?"
+    choices: ["t becomes (1, 8)", "TypeError", "t becomes (4, 8, 1)"]
+    answer: 1
+    why: Tuples can't be changed after they're made.
+  - q: "After a, b = 1, 2 and then a, b = b, a, what is a?"
+    choices: ["1", "2", "(2, 1)"]
+    answer: 1
+    why: The right side (b, a) is built first as (2, 1), then unpacked into a and b.
+  - q: What does a function with "return x, y" give back?
+    choices: ["Only x", "A tuple (x, y)", "An error"]
+    answer: 1
+    why: Commas make a tuple, so the function returns one tuple holding both values.
+  - q: Which of these is a tuple with one item?
+    choices: ["(5)", "(5,)", "[5]"]
+    answer: 1
+    why: The comma makes it a tuple. (5) is just the number 5.
+flashcards:
+  - front: Tuple vs list?
+    back: A tuple can't be changed after it's made; a list can. Tuples use (), lists use [].
+  - front: How do you swap a and b in one line?
+    back: a, b = b, a

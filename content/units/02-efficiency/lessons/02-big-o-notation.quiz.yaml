@@ -1,0 +1,22 @@
+questions:
+  - q: What is O(4n + 10) simplified?
+    choices: ["O(4n)", "O(n)", "O(n + 10)"]
+    answer: 1
+    why: Drop the constants, multiplying or added.
+  - q: What is O(n² + 500n) simplified?
+    choices: ["O(n²)", "O(500n)", "O(n² + n)"]
+    answer: 0
+    why: Keep only the biggest term; for large n, n² grows much faster.
+  - q: A function always does exactly 100 steps, whatever the input. Its time is...
+    choices: ["O(100)", "O(1)", "O(n)"]
+    answer: 1
+    why: The work doesn't grow with n, so it's constant time, O(1).
+  - q: One loop over a list of size n, then a separate loop over a list of size m. The time is...
+    choices: ["O(n)", "O(n + m)", "O(n × m)"]
+    answer: 1
+    why: The loops run one after the other on different inputs, so the work adds up.
+flashcards:
+  - front: The two rules for simplifying Big-O?
+    back: Drop constants (O(3n) → O(n)) and keep only the biggest term (O(n² + n) → O(n²)).
+  - front: What does O(1) mean?
+    back: The work doesn't grow as the input grows. It can still be many steps, just a fixed number.

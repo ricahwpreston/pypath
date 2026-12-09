@@ -1,0 +1,50 @@
+practice:
+  - type: predict
+    code: |
+      s = set()
+      for ch in "hello":
+          s.add(ch)
+      print(len(s))
+      print("l" in s, "z" in s)
+    answer: |
+      4
+      True False
+  - type: fill
+    prompt: |
+      Replace ____ so `common_items` returns a **sorted list** of the items that appear in both lists.
+    code: |
+      def common_items(a, b):
+          both = ____
+          return sorted(both)
+    tests: |
+      check(common_items([1, 2, 3], [2, 3, 4]), [2, 3])
+      check(common_items([1, 1, 5], [5, 5]), [5])
+      check(common_items([1], [2]), [])
+    solution: |
+      def common_items(a, b):
+          both = set(a) & set(b)
+          return sorted(both)
+  - type: fix
+    prompt: |
+      This should return the first number that appears twice (or None), but it never finds any. What's missing from the loop?
+    code: |
+      def first_repeat(nums):
+          seen = set()
+          for n in nums:
+              if n in seen:
+                  return n
+          return None
+    tests: |
+      check(first_repeat([4, 7, 2, 7, 4]), 7)
+      check(first_repeat([1, 2, 3]), None)
+      check(first_repeat([]), None)
+    solution: |
+      def first_repeat(nums):
+          seen = set()
+          for n in nums:
+              if n in seen:
+                  return n
+              seen.add(n)
+          return None
+  - type: write
+    problem: unique-count

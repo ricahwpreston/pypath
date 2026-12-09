@@ -1,0 +1,74 @@
+practice:
+  - type: predict
+    code: |
+      class Counter:
+          def __init__(self):
+              self.count = 0
+
+          def tick(self):
+              self.count += 1
+
+      a = Counter()
+      b = Counter()
+      a.tick()
+      a.tick()
+      b.tick()
+      print(a.count, b.count)
+    answer: |
+      2 1
+  - type: fill
+    prompt: |
+      Replace ____ so `full_name` returns the person's first and last name with a space between them.
+    code: |
+      class Person:
+          def __init__(self, first, last):
+              self.first = first
+              self.last = last
+
+          def full_name(self):
+              return ____
+    tests: |
+      check(Person("Ricah", "Preston").full_name(), "Ricah Preston")
+      check(Person("A", "B").full_name(), "A B")
+    solution: |
+      class Person:
+          def __init__(self, first, last):
+              self.first = first
+              self.last = last
+
+          def full_name(self):
+              return self.first + " " + self.last
+  - type: fix
+    prompt: |
+      `deposit` should add money to the account's balance, but the balance never changes. What's missing inside the method?
+    code: |
+      class Account:
+          def __init__(self, balance):
+              self.balance = balance
+
+          def deposit(self, amount):
+              balance = self.balance + amount
+              return balance
+
+      def after_deposit(start, amount):
+          acct = Account(start)
+          acct.deposit(amount)
+          return acct.balance
+    tests: |
+      check(after_deposit(100, 50), 150)
+      check(after_deposit(0, 0), 0)
+    solution: |
+      class Account:
+          def __init__(self, balance):
+              self.balance = balance
+
+          def deposit(self, amount):
+              self.balance = self.balance + amount
+              return self.balance
+
+      def after_deposit(start, amount):
+          acct = Account(start)
+          acct.deposit(amount)
+          return acct.balance
+  - type: write
+    problem: rectangle-class

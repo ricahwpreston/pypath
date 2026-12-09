@@ -1,7 +1,22 @@
 import { parse } from 'yaml'
 
-export function parseQuiz(yamlText) {
-  const data = parse(yamlText) ?? {}
+// Reads YAML text. If the file has a mistake, records a plain message in `errors`
+// (when given) and returns {} so one broken file can't break the whole site.
+export function readYaml(text, path = 'a YAML file', errors = null) {
+  try {
+    return parse(text) ?? {}
+  } catch (err) {
+    if (!errors) throw err
+    const line = err.linePos?.[0]?.line
+    errors.push(
+      `${path}: YAML problem${line ? ` on line ${line}` : ''} (text with : & { [ # or quotes inside usually needs "quotes" around it). ${err.message.split('\n')[0]}`,
+    )
+    return {}
+  }
+}
+
+export function parseQuiz(yamlText, path, errors) {
+  const data = readYaml(yamlText, path, errors)
   return { questions: data.questions ?? [], flashcards: data.flashcards ?? [] }
 }
 
@@ -9,7 +24,7 @@ export function parseQuiz(yamlText) {
 //   { type: "predict", code, answer }                   read code, guess the output
 //   { type: "fill" | "fix", prompt, code, tests, solution }
 //   { type: "write", problem }                          a full problem, by its id
-export function parsePractice(yamlText) {
-  const data = parse(yamlText) ?? {}
+export function parsePractice(yamlText, path, errors) {
+  const data = readYaml(yamlText, path, errors)
   return { practice: data.practice ?? [] }
 }

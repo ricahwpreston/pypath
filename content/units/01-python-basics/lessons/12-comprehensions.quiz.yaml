@@ -1,0 +1,22 @@
+questions:
+  - q: What is [x * 2 for x in range(3)]?
+    choices: ["[0, 2, 4]", "[2, 4, 6]", "[0, 1, 2]"]
+    answer: 0
+    why: range(3) gives 0, 1, 2, and each is doubled.
+  - q: What is [c for c in "a1b2" if c.isdigit()]?
+    choices: ["['a', 'b']", "['1', '2']", "[1, 2]"]
+    answer: 1
+    why: Only the characters that are digits are kept, and they're still strings.
+  - q: Where does the filter go in a list comprehension?
+    choices: ["At the start", "At the end, after the for", "Inside the brackets of range"]
+    answer: 1
+    why: The shape is [what to keep, for item in things, if condition].
+  - q: "What is {n: n * n for n in [1, 2]}?"
+    choices: ["{1: 1, 2: 4}", "[1, 4]", "{1, 4}"]
+    answer: 0
+    why: "Curly brackets with key: value build a dictionary."
+flashcards:
+  - front: "Rewrite as a comprehension - result = []; for x in xs: if x > 0: result.append(x)"
+    back: "result = [x for x in xs if x > 0]"
+  - front: What's the shape of a list comprehension?
+    back: "[what to keep for item in things if condition]"
