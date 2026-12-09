@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { applyTheme, getStoredTheme } from '../theme/theme.js'
+import { applyTheme } from '../theme/theme.js'
+import { useProgress } from '../progress/ProgressContext.jsx'
 import './Nav.css'
 
 const LINKS = [
@@ -11,7 +12,9 @@ const LINKS = [
 ]
 
 export default function Nav() {
-  const [theme, setTheme] = useState(getStoredTheme)
+  const { progress, update } = useProgress()
+  const theme = progress.settings.theme === 'light' ? 'light' : 'dark'
+  const setTheme = (value) => update((p) => ({ ...p, settings: { ...p.settings, theme: value } }))
 
   useEffect(() => {
     applyTheme(theme)

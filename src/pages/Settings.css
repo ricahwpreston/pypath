@@ -1,0 +1,103 @@
+.settings {
+  max-width: 760px;
+}
+
+.settings h1 {
+  font-size: 36px;
+  font-weight: 900;
+  margin: 0 0 16px;
+}
+
+.settings-group {
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px 22px;
+  margin-bottom: 20px;
+}
+
+.settings-group h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.text-input {
+  width: 100%;
+  max-width: 360px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: 700 16px var(--font-ui);
+  color: var(--text);
+  background: var(--panel-deep);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.settings-row > div {
+  flex: 1 1 220px;
+}
+
+.settings-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.radio-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-right: 20px;
+  font-weight: 700;
+}
+
+.radio-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+input[type='range'] {
+  width: 100%;
+  max-width: 360px;
+  accent-color: var(--accent);
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.file-button:focus-within {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.confirm-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: var(--border-w) solid var(--amber);
+  border-radius: var(--radius);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.confirm-box p {
+  margin: 0;
+  flex-basis: 100%;
+}
+
+.settings-message {
+  margin: 14px 0 0;
+  font-weight: 800;
+}

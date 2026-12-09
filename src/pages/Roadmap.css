@@ -1,0 +1,98 @@
+.roadmap h1 {
+  font-size: 36px;
+  font-weight: 900;
+  margin: 0 0 4px;
+}
+
+.roadmap-intro {
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+.roadmap-units {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.roadmap-unit {
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+}
+
+.roadmap-unit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.roadmap-unit h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.roadmap-summary {
+  margin: 8px 0 4px;
+  font-family: var(--font-read);
+  color: var(--text);
+}
+
+.roadmap-count {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.roadmap-lessons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--border-w) solid var(--border);
+}
+
+.roadmap-lessons li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 12px 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.roadmap-lessons li.is-next {
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+}
+
+.roadmap-lesson-number {
+  width: 2ch;
+  color: var(--faint);
+  font-weight: 800;
+}
+
+.roadmap-lessons a {
+  flex: 1 1 220px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.roadmap-minutes {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.roadmap-next {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+}

@@ -43,3 +43,8 @@ export function unitMastery(lessonIds, progress, metas) {
   }
   return LEVELS[lessonIds.length ? lowest : 0]
 }
+
+// The first lesson, in curriculum order, that you haven't completed yet (or null).
+export function nextLesson(content, progress) {
+  return content.allLessons().find((lesson) => !progress.lessons[lesson.id]?.completed) ?? null
+}
