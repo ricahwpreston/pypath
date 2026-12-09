@@ -1,0 +1,38 @@
+practice:
+  - type: predict
+    code: |
+      print(20 // 6)
+      print(20 % 6)
+      print(2 ** 4 == 16)
+    answer: |
+      3
+      2
+      True
+  - type: fill
+    prompt: |
+      Replace ____ so `is_even` returns `True` for even numbers and `False` for odd ones.
+    code: |
+      def is_even(n):
+          return ____
+    tests: |
+      check(is_even(4), True)
+      check(is_even(7), False)
+      check(is_even(0), True)
+    solution: |
+      def is_even(n):
+          return n % 2 == 0
+  - type: fix
+    prompt: |
+      This should return the last digit of a number, but it returns the number without its last digit instead. Swap in the right operator.
+    code: |
+      def last_digit(n):
+          return n // 10
+    tests: |
+      check(last_digit(2027), 7)
+      check(last_digit(40), 0)
+      check(last_digit(5), 5)
+    solution: |
+      def last_digit(n):
+          return n % 10
+  - type: write
+    problem: celsius-to-fahrenheit

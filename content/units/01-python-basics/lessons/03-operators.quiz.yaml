@@ -1,0 +1,28 @@
+questions:
+  - q: What is 17 % 5?
+    choices: ["3", "2", "3.4"]
+    answer: 1
+    why: 5 goes into 17 three times (15), with 2 left over. % gives the remainder.
+  - q: What is 9 // 2?
+    choices: ["4.5", "4", "5"]
+    answer: 1
+    why: // divides and drops the decimal part, so 4.5 becomes 4.
+  - q: Which expression checks that n is odd?
+    choices: ["n % 2 == 1", "n / 2 == 1", "n // 2 == 0"]
+    answer: 0
+    why: Odd numbers leave a remainder of 1 when divided by 2.
+  - q: What is 2 + 3 * 4?
+    choices: ["20", "14", "24"]
+    answer: 1
+    why: Multiplication happens before addition, so it's 2 + 12.
+  - q: What does True and False give?
+    choices: ["True", "False", "An error"]
+    answer: 1
+    why: and is only True when both sides are True.
+flashcards:
+  - front: How do you check if n is even?
+    back: n % 2 == 0
+  - front: What's the difference between / and //?
+    back: / always gives a float (7 / 2 = 3.5). // drops the decimals (7 // 2 = 3).
+  - front: How do you get the last digit of a number n?
+    back: n % 10

@@ -1,0 +1,41 @@
+practice:
+  - type: predict
+    code: |
+      def check_age(age):
+          if age >= 18:
+              return "adult"
+          print("checking...")
+          return "minor"
+
+      print(check_age(20))
+      print(check_age(12))
+    answer: |
+      adult
+      checking...
+      minor
+  - type: fill
+    prompt: |
+      `power` should raise `base` to `exponent`, and use 2 as the exponent when none is given. Replace ____ in the def line.
+    code: |
+      def power(base, ____):
+          return base ** exponent
+    tests: |
+      check(power(3), 9)
+      check(power(2, 5), 32)
+    solution: |
+      def power(base, exponent=2):
+          return base ** exponent
+  - type: fix
+    prompt: |
+      This function shows the right number on screen, but the tests say `got None`. Fix it.
+    code: |
+      def bigger_of_three(a, b, c):
+          print(max(a, b, c))
+    tests: |
+      check(bigger_of_three(1, 9, 4), 9)
+      check(bigger_of_three(-1, -5, -2), -1)
+    solution: |
+      def bigger_of_three(a, b, c):
+          return max(a, b, c)
+  - type: write
+    problem: is-leap-year

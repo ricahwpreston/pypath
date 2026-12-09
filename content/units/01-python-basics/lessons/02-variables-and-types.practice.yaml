@@ -1,0 +1,38 @@
+practice:
+  - type: predict
+    code: |
+      a = 3
+      b = a
+      a = 10
+      print(a, b)
+    answer: |
+      10 3
+  - type: fill
+    prompt: |
+      `text` holds a number written as text, like `"41"`. Replace ____ so the function returns that number plus 1, as a number.
+    code: |
+      def next_number(text):
+          return ____
+    tests: |
+      check(next_number("41"), 42)
+      check(next_number("0"), 1)
+    solution: |
+      def next_number(text):
+          return int(text) + 1
+  - type: fix
+    prompt: |
+      This should return the total cost of `count` items at `price` each, but there's a typo in a variable name.
+      Submit to see the error, then fix it.
+    code: |
+      def total_cost(price, count):
+          total = price * count
+          return totl
+    tests: |
+      check(total_cost(50, 3), 150)
+      check(total_cost(10, 0), 0)
+    solution: |
+      def total_cost(price, count):
+          total = price * count
+          return total
+  - type: write
+    problem: seconds-in-days

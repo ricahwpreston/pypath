@@ -1,0 +1,7 @@
+title: Python fundamentals
+summary: The building blocks of every program, from print and variables to loops, functions, lists, dictionaries and classes. Everything later in PyPath is made from these.
+goals:
+  - Read and write small Python programs with confidence.
+  - Use variables, conditions, loops and functions to solve a problem.
+  - Store data in lists, tuples, dictionaries and sets, and pick the right one.
+  - Read an error message and find the line that caused it.

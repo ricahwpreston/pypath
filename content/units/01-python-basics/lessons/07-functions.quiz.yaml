@@ -1,0 +1,24 @@
+questions:
+  - q: "def f(x, y=10): return x + y. What is f(5)?"
+    choices: ["5", "15", "An error"]
+    answer: 1
+    why: y uses its default of 10, so it's 5 + 10.
+  - q: What happens to lines after a return inside a function?
+    choices: ["They run after the return", "They never run", "They run only once"]
+    answer: 1
+    why: return stops the function immediately.
+  - q: A function prints the right answer but the test says "got None". Why?
+    choices: ["The test is broken", "The function prints instead of returning", "Python can't print numbers"]
+    answer: 1
+    why: Tests check the returned value. Without return, a function gives back None.
+  - q: In def greet(name), what is name?
+    choices: ["An argument", "A parameter", "A return value"]
+    answer: 1
+    why: The name in the def line is a parameter. The actual value you pass in a call is the argument.
+flashcards:
+  - front: print vs return?
+    back: print shows text on screen. return gives a value back to the caller (and stops the function). Tests check return.
+  - front: What is a default parameter?
+    back: A parameter with a value in the def line (like height=1) that's used when the caller leaves it out.
+  - front: What is a local variable?
+    back: A variable created inside a function. It only exists during that call.

@@ -1,0 +1,28 @@
+questions:
+  - q: What is "coding"[1]?
+    choices: ["c", "o", "d"]
+    answer: 1
+    why: Indexes start at 0, so index 1 is the second character, "o".
+  - q: What is "coding"[1:4]?
+    choices: ["odi", "odin", "codi"]
+    answer: 0
+    why: The slice starts at index 1 and stops before index 4, so it takes indexes 1, 2, 3.
+  - q: After name = "ana" and then name.upper(), what is name?
+    choices: ["ANA", "ana", "An error"]
+    answer: 1
+    why: Strings can't change. upper() gives back a new string, which was thrown away. Write name = name.upper().
+  - q: How do you get the last character of a string s?
+    choices: ["s[len(s)]", "s[-1]", "s[last]"]
+    answer: 1
+    why: s[-1] counts from the end. s[len(s)] is one past the end and raises IndexError.
+  - q: What does f"{2} + {3} = {2 + 3}" give?
+    choices: ["2 + 3 = 5", "{2} + {3} = {2 + 3}", "5"]
+    answer: 0
+    why: In an f-string, each {...} is replaced by its value, and you can put small expressions inside.
+flashcards:
+  - front: How do you reverse a string s?
+    back: s[::-1]
+  - front: In s[start:stop], is stop included?
+    back: No. The slice goes up to but not including stop.
+  - front: Do string methods change the original string?
+    back: No, strings are immutable. Methods return a new string, so store it.

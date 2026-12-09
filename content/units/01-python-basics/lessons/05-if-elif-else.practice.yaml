@@ -1,0 +1,66 @@
+practice:
+  - type: predict
+    code: |
+      n = 0
+      if n > 0:
+          print("positive")
+      elif n < 0:
+          print("negative")
+      else:
+          print("zero")
+      if "":
+          print("empty is truthy")
+      else:
+          print("empty is falsy")
+    answer: |
+      zero
+      empty is falsy
+  - type: fill
+    prompt: |
+      Replace ____ so `sign` returns `"positive"`, `"negative"` or `"zero"`.
+    code: |
+      def sign(n):
+          if n > 0:
+              return "positive"
+          elif ____:
+              return "negative"
+          else:
+              return "zero"
+    tests: |
+      check(sign(5), "positive")
+      check(sign(-2), "negative")
+      check(sign(0), "zero")
+    solution: |
+      def sign(n):
+          if n > 0:
+              return "positive"
+          elif n < 0:
+              return "negative"
+          else:
+              return "zero"
+  - type: fix
+    prompt: |
+      Tickets cost 0 for children under 5, 100 for anyone under 18, and 200 for adults. A 3-year-old is being charged 100.
+      The conditions are in the wrong order. Fix it.
+    code: |
+      def ticket_price(age):
+          if age < 18:
+              return 100
+          elif age < 5:
+              return 0
+          else:
+              return 200
+    tests: |
+      check(ticket_price(3), 0)
+      check(ticket_price(12), 100)
+      check(ticket_price(30), 200)
+    solution: |
+      def ticket_price(age):
+          if age < 5:
+              return 0
+          elif age < 18:
+              return 100
+          else:
+              return 200
+  - type: write
+    problem: grade-label

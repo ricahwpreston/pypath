@@ -1,0 +1,56 @@
+practice:
+  - type: predict
+    code: |
+      for i in range(5):
+          if i == 1:
+              continue
+          if i == 4:
+              break
+          print(i)
+    answer: |
+      0
+      2
+      3
+  - type: fill
+    prompt: |
+      Replace ____ so `count_letter` counts how many times `letter` appears in `text`, using a loop (no `.count()`).
+    code: |
+      def count_letter(text, letter):
+          count = 0
+          for ch in text:
+              if ____:
+                  count += 1
+          return count
+    tests: |
+      check(count_letter("banana", "a"), 3)
+      check(count_letter("banana", "z"), 0)
+      check(count_letter("", "a"), 0)
+    solution: |
+      def count_letter(text, letter):
+          count = 0
+          for ch in text:
+              if ch == letter:
+                  count += 1
+          return count
+  - type: fix
+    prompt: |
+      This should multiply all numbers from 1 to n (so 4 gives 1*2*3*4 = 24), but the answer is always wrong.
+      Step through it in your head: where does `result` start, and which numbers does range give?
+    code: |
+      def multiply_up_to(n):
+          result = 0
+          for i in range(1, n):
+              result *= i
+          return result
+    tests: |
+      check(multiply_up_to(4), 24)
+      check(multiply_up_to(1), 1)
+      check(multiply_up_to(5), 120)
+    solution: |
+      def multiply_up_to(n):
+          result = 1
+          for i in range(1, n + 1):
+              result *= i
+          return result
+  - type: write
+    problem: sum-to-n

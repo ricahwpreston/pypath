@@ -1,0 +1,28 @@
+questions:
+  - q: "nums = [4, 8, 15, 16]. What is nums[2]?"
+    choices: ["8", "15", "16"]
+    answer: 1
+    why: Indexes start at 0, so index 2 is the third item.
+  - q: What does a.append(5) return?
+    choices: ["The new list", "None", "5"]
+    answer: 1
+    why: append changes the list in place and returns None. Never write a = a.append(5).
+  - q: "a = [1, 2]; b = a; b.append(3). What is a?"
+    choices: ["[1, 2]", "[1, 2, 3]", "An error"]
+    answer: 1
+    why: b = a doesn't copy; both names point to the same list. Use a[:] to copy.
+  - q: What's the difference between nums.sort() and sorted(nums)?
+    choices: ["No difference", "sort() changes nums; sorted() returns a new list and leaves nums alone", "sorted() changes nums; sort() returns a new list"]
+    answer: 1
+    why: Methods like sort() change the list itself; the sorted() function builds a new one.
+  - q: A list has 6 items. What is the last valid index?
+    choices: ["6", "5", "-6"]
+    answer: 1
+    why: The last index is len - 1. (-1 also works, but -6 is the first item.)
+flashcards:
+  - front: How do you add x to the end of a list a?
+    back: a.append(x)
+  - front: How do you copy a list a?
+    back: a[:] or list(a). Writing b = a only gives the same list a second name.
+  - front: What's the last index of a list a?
+    back: len(a) - 1, or simply a[-1] for the last item.

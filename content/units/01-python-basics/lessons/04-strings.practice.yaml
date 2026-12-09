@@ -1,0 +1,38 @@
+practice:
+  - type: predict
+    code: |
+      s = "interview"
+      print(s[0], s[-1])
+      print(s[5:])
+      print(s.upper().count("I"))
+    answer: |
+      i w
+      view
+      2
+  - type: fill
+    prompt: |
+      A **palindrome** reads the same forwards and backwards ("level", "racecar"). Replace ____ so the function returns `True` for palindromes.
+    code: |
+      def is_palindrome(word):
+          return word == ____
+    tests: |
+      check(is_palindrome("level"), True)
+      check(is_palindrome("python"), False)
+      check(is_palindrome("a"), True)
+    solution: |
+      def is_palindrome(word):
+          return word == word[::-1]
+  - type: fix
+    prompt: |
+      This should return the first three letters of a word, but it returns four. Fix the slice.
+    code: |
+      def first_three(word):
+          return word[0:4]
+    tests: |
+      check(first_three("Python"), "Pyt")
+      check(first_three("abc"), "abc")
+    solution: |
+      def first_three(word):
+          return word[0:3]
+  - type: write
+    problem: make-greeting

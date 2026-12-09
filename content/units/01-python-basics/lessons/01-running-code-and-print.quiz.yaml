@@ -1,0 +1,22 @@
+questions:
+  - q: What does print("Score:", 90) show?
+    choices: ["Score:90", "Score: 90", "\"Score:\", 90"]
+    answer: 1
+    why: print puts a space between items separated by commas.
+  - q: What happens to a line that starts with #?
+    choices: ["It's printed", "Python skips it", "It causes an error"]
+    answer: 1
+    why: A # starts a comment, which is a note for humans that Python ignores.
+  - q: Why does Print("hi") fail?
+    choices: ["Python is case-sensitive, so Print is not print", "The quotes are wrong", "It doesn't fail"]
+    answer: 0
+    why: Python treats Print and print as different names, and only print exists.
+  - q: What does print() with nothing inside do?
+    choices: ["Causes an error", "Prints an empty line", "Prints the word None"]
+    answer: 1
+    why: An empty print() just moves to a new line.
+flashcards:
+  - front: What does print("a", 1) show?
+    back: a 1 (print adds a space between comma-separated items).
+  - front: What does # do in Python?
+    back: Starts a comment. Everything after it on that line is ignored.

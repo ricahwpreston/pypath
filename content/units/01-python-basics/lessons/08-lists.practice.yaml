@@ -1,0 +1,56 @@
+practice:
+  - type: predict
+    code: |
+      a = [3, 1, 2]
+      b = sorted(a)
+      a.append(0)
+      print(a)
+      print(b)
+      print(a[-1] + b[0])
+    answer: |
+      [3, 1, 2, 0]
+      [1, 2, 3]
+      1
+  - type: fill
+    prompt: |
+      Replace ____ so `doubled` returns a new list with every number times two.
+    code: |
+      def doubled(nums):
+          result = []
+          for n in nums:
+              ____
+          return result
+    tests: |
+      check(doubled([1, 2, 3]), [2, 4, 6])
+      check(doubled([]), [])
+      check(doubled([-5]), [-10])
+    solution: |
+      def doubled(nums):
+          result = []
+          for n in nums:
+              result.append(n * 2)
+          return result
+  - type: fix
+    prompt: |
+      This should return the largest number in the list without using `max()`, but it gets negative-only lists wrong.
+      Think about the starting value of `biggest`.
+    code: |
+      def largest(nums):
+          biggest = 0
+          for n in nums:
+              if n > biggest:
+                  biggest = n
+          return biggest
+    tests: |
+      check(largest([3, 9, 2]), 9)
+      check(largest([-4, -1, -7]), -1)
+      check(largest([5]), 5)
+    solution: |
+      def largest(nums):
+          biggest = nums[0]
+          for n in nums:
+              if n > biggest:
+                  biggest = n
+          return biggest
+  - type: write
+    problem: count-evens

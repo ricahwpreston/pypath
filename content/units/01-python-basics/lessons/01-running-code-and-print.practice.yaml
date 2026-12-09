@@ -1,0 +1,33 @@
+practice:
+  - type: predict
+    code: |
+      print("A")
+      # print("B")
+      print("C", 3)
+    answer: |
+      A
+      C 3
+  - type: fill
+    prompt: |
+      Replace ____ so the function gives back the text `Python` (with a capital P).
+    code: |
+      def language():
+          return ____
+    tests: |
+      check(language(), "Python")
+    solution: |
+      def language():
+          return "Python"
+  - type: fix
+    prompt: |
+      This program has a typo that stops it from running. Read the error after you Submit, find the line, and fix it.
+    code: |
+      def welcome():
+          return "Welcome to PyPath!
+    tests: |
+      check(welcome(), "Welcome to PyPath!")
+    solution: |
+      def welcome():
+          return "Welcome to PyPath!"
+  - type: write
+    problem: say-hello

@@ -1,0 +1,22 @@
+questions:
+  - q: With x = 7, which branch runs? "if x > 5" then "elif x > 3" then "else"
+    choices: ["The if branch only", "Both the if and the elif", "The else branch"]
+    answer: 0
+    why: Only the first true branch runs. x > 5 is True, so the elif is never checked.
+  - q: Which of these counts as False in an if?
+    choices: ["\"0\" (the text zero)", "[] (an empty list)", "-1"]
+    answer: 1
+    why: Empty collections are falsy. "0" is a non-empty string and -1 is a non-zero number, so both are truthy.
+  - q: Why might a score of 95 wrongly get a "B"?
+    choices: ["The check for >= 80 comes before >= 90", "95 is too big", "else is missing"]
+    answer: 0
+    why: Python stops at the first true condition, so the strictest check must come first.
+  - q: What do the indented lines under an if mean?
+    choices: ["They're comments", "They belong to that if block", "They always run"]
+    answer: 1
+    why: Indentation marks which lines are inside the block and only run when the condition is True.
+flashcards:
+  - front: How many branches of an if/elif/else chain can run?
+    back: At most one, the first whose condition is True.
+  - front: Name four falsy values.
+    back: 0, "" (empty string), [] (empty list), None. Also False and {}.

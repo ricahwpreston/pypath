@@ -1,0 +1,24 @@
+questions:
+  - q: After these two lines, what is x? x = 5 then x = x + 2
+    choices: ["5", "7", "x + 2"]
+    answer: 1
+    why: The right side is worked out first (5 + 2 = 7), then stored back in x.
+  - q: What is the type of 3.0?
+    choices: ["int", "float", "str"]
+    answer: 1
+    why: Any number with a decimal point is a float, even if it ends in .0.
+  - q: What does "5" + 1 do?
+    choices: ["Gives 6", "Gives \"51\"", "Raises a TypeError"]
+    answer: 2
+    why: Python won't add text to a number. Convert first with int("5") + 1.
+  - q: Which is a valid variable name?
+    choices: ["2nd_place", "second place", "second_place"]
+    answer: 2
+    why: Names can't start with a digit or contain spaces. Use underscores.
+flashcards:
+  - front: What does = mean in Python?
+    back: Store the value on the right in the variable on the left.
+  - front: Name Python's five basic types.
+    back: int (whole number), float (decimal), str (text), bool (True/False), None (nothing).
+  - front: How do you turn the text "42" into the number 42?
+    back: int("42")
