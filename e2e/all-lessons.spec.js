@@ -23,7 +23,12 @@ for (const url of lessons) {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     const diagrams = page.locator('.mermaid-diagram')
     const count = await diagrams.count()
-    for (let i = 0; i < count; i++) await expect(diagrams.nth(i).locator('svg')).toBeVisible()
+    for (let i = 0; i < count; i++) {
+      await expect(diagrams.nth(i).locator('svg')).toBeVisible()
+      // A diagram must fit its box: no sideways scrolling to read it.
+      const fits = await diagrams.nth(i).evaluate((box) => box.scrollWidth <= box.clientWidth + 1)
+      expect(fits, `diagram ${i + 1} is too wide; try flowchart TD or shorter labels`).toBe(true)
+    }
     await expect(page.getByText("This diagram couldn't be drawn")).toHaveCount(0)
     const images = page.locator('img.lesson-figure')
     for (let i = 0; i < (await images.count()); i++) {

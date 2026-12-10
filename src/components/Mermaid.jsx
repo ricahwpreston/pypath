@@ -42,7 +42,7 @@ export default function Mermaid({ chart }) {
       startOnLoad: false,
       theme: 'base',
       fontFamily: 'Nunito, sans-serif',
-      flowchart: { useMaxWidth: false, htmlLabels: true },
+      flowchart: { useMaxWidth: false, htmlLabels: true, wrappingWidth: 280, nodeSpacing: 36, rankSpacing: 48, padding: 14 },
       themeVariables: theme === 'light' ? LIGHT : DARK,
     })
     mermaid

@@ -42,10 +42,14 @@ for word in words:
 
 ```mermaid
 flowchart LR
-  K1["'Ana'"] --> V1["20"]
-  K2["'Ben'"] --> V2["22"]
-  K3["'Cara'"] --> V3["19"]
-  Q["ages['Ben']?"] -.->|jump straight there| V2
+  Q["ages['Ben']"] -->|"jump straight to the key 'Ben'"| D
+  subgraph D["ages (a dictionary)"]
+    direction TB
+    K1["'Ana' → 20"]
+    K2["'Ben' → 22"]
+    K3["'Cara' → 19"]
+  end
+  D -->|gives back| R["22"]
 ```
 
 ## Watch it

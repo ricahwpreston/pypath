@@ -53,9 +53,9 @@ for n in range(1, 4):
 
 ```mermaid
 flowchart TD
-  S["total = 0"] --> L{"more numbers<br/>in range?"}
-  L -->|yes: next i| B["total += i"]
-  B --> L
+  S["total = 0"] --> L{"Any numbers left<br/>in the range?"}
+  L -->|yes: take the next i| B["total += i"]
+  B -->|go back and check again| L
   L -->|no| E["print(total)"]
 ```
 

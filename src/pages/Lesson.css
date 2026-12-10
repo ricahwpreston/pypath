@@ -135,6 +135,7 @@
 }
 
 .mermaid-diagram {
+  text-align: center;
   margin: 12px 0;
   padding: 16px;
   background: var(--panel);
@@ -144,6 +145,7 @@
 }
 
 .mermaid-diagram svg {
+  display: inline-block;
   height: auto;
 }
 

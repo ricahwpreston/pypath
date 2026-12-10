@@ -26,6 +26,18 @@ Each has a video (checked to exist and match), a diagram, a step-through, a Run 
    - `npm run test:py` runs your answer keys through real Python.
    - `npx playwright test e2e/all-lessons.spec.js` opens every lesson in Chrome and checks the diagrams draw.
 
+## Drawing clear diagrams
+
+Diagrams are written as Mermaid text inside a ` ```mermaid ` block. A few rules keep them easy to read:
+
+- **Top to bottom for steps.** Use `flowchart TD` for anything with more than 4 steps; side-by-side (`flowchart LR`) only for 2 to 4 short boxes, or it runs off the page.
+- **Short box labels.** 2 to 6 words. Put the explanation in the lesson text, not in the box. Use `<br/>` to split a label onto two lines.
+- **Avoid arrows that loop back** across other boxes. Add a separate note box instead, for example `N["A test fails?<br/>Go back to 3. Plan"]`.
+- **Label decision arrows** (`-->|yes|`, `-->|no|`) and use `{ }` for a question box: `Q{"score >= 90?"}`.
+- **One idea per diagram.** If you need two, draw two.
+
+The browser test (`e2e/all-lessons.spec.js`) fails if a diagram is too wide to fit, and tells you which one.
+
 ## Checking videos
 
 Before adding a video, open it and make sure it's free, still online, and actually teaches the lesson's idea. Write in the `note` which part to watch, so the video supports the lesson instead of replacing it.

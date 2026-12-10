@@ -26,14 +26,13 @@ One more: **struggle is part of it.** When a problem feels hard and you have to 
 ## Picture it
 
 ```mermaid
-flowchart LR
-  L["Finish<br/>a lesson"] --> A["Review<br/>1 day"]
-  A -->|remembered| B["3 days"]
-  B -->|remembered| C["7 days"]
-  C -->|remembered| D["14 days<br/>Mastered"]
-  D -->|remembered| E["30 days"]
-  E -->|remembered| F["60 days"]
-  C -. "forgot: start again" .-> A
+flowchart TD
+  L["You finish a lesson"] --> A["Review after 1 day"]
+  A -->|remembered| B["Review after 3 days"]
+  B -->|remembered| C["Review after 7 days"]
+  C -->|remembered| D["Review after 14 days:<br/>Mastered"]
+  D -->|remembered| E["Then after 30, then 60 days"]
+  F["Forgot at any review?<br/>It comes back after 1 day"]
 ```
 
 ## Watch it

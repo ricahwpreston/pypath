@@ -56,7 +56,8 @@ while n > 1:
 
 ```mermaid
 flowchart TD
-  Q{"How are the loops arranged?"} -->|one after another| A["add: n + n → O(n)"]
+  Q["How are the loops arranged?"]
+  Q -->|one after another| A["add: n + n → O(n)"]
   Q -->|one inside another| M["multiply: n × n → O(n²)"]
   Q -->|n halves each round| L["O(log n)"]
   Q -->|hidden loop inside a loop| H["n × n → O(n²)"]

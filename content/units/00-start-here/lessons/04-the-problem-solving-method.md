@@ -29,11 +29,11 @@ In Taglish: *intindihin, halimbawa, plano, code, test, suriin.*
 ```mermaid
 flowchart TD
   U["1. Understand<br/>input → output?"] --> E["2. Examples<br/>small + odd cases"]
-  E --> P["3. Plan<br/>idea in words"]
+  E --> P["3. Plan<br/>the idea in words"]
   P --> C["4. Code"]
   C --> T["5. Test<br/>your examples"]
-  T -->|a test fails| P
   T -->|all pass| A["6. Analyze<br/>speed, improvements"]
+  N["A test fails?<br/>Go back to 3. Plan"]
 ```
 
 ## Watch it
