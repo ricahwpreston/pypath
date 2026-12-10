@@ -1,0 +1,55 @@
+practice:
+  - type: predict
+    code: |
+      head = build_list([10, 20, 30, 40])
+      slow = fast = head
+      while fast and fast.next:
+          slow = slow.next
+          fast = fast.next.next
+      print(slow.val, fast)
+    answer: |
+      30 None
+  - type: fill
+    prompt: |
+      Replace ____ so `fast` moves two nodes each step.
+    code: |
+      def middle_value(head):
+          slow = fast = head
+          while fast and fast.next:
+              slow = slow.next
+              fast = ____
+          return slow.val
+    tests: |
+      check(middle_value(build_list([1, 2, 3])), 2)
+      check(middle_value(build_list([1, 2, 3, 4])), 3)
+      check(middle_value(build_list([8])), 8)
+    solution: |
+      def middle_value(head):
+          slow = fast = head
+          while fast and fast.next:
+              slow = slow.next
+              fast = fast.next.next
+          return slow.val
+  - type: fix
+    prompt: |
+      `middle_value` crashes with AttributeError on some lists. Fix the loop condition.
+    code: |
+      def middle_value(head):
+          slow = fast = head
+          while fast.next:
+              slow = slow.next
+              fast = fast.next.next
+          return slow.val
+    tests: |
+      check(middle_value(build_list([1, 2])), 2)
+      check(middle_value(build_list([1, 2, 3, 4])), 3)
+      check(middle_value(build_list([1, 2, 3])), 2)
+    solution: |
+      def middle_value(head):
+          slow = fast = head
+          while fast and fast.next:
+              slow = slow.next
+              fast = fast.next.next
+          return slow.val
+  - type: write
+    problem: has-cycle

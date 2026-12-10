@@ -1,0 +1,18 @@
+questions:
+  - q: What do you return when you used a dummy head?
+    choices: ["dummy", "dummy.next", "head"]
+    answer: 1
+    why: The dummy is fake; the real list starts right after it, and the old head may have been removed.
+  - q: After prev.next = prev.next.next, should you move prev forward?
+    choices: ["Yes, always", "No, the new prev.next hasn't been checked yet"]
+    answer: 1
+    why: Moving would skip a node, which matters when two nodes in a row need removing.
+  - q: What problem does the dummy head solve?
+    choices: ["Special cases when the head itself changes", "Making the list sorted", "Finding the length"]
+    answer: 0
+    why: Every real node now has a node before it, so the same code works for the head.
+flashcards:
+  - front: Dummy head pattern?
+    back: dummy = ListNode(0, head); work from prev = dummy; return dummy.next.
+  - front: Remove the node after prev?
+    back: prev.next = prev.next.next (and don't move prev yet).

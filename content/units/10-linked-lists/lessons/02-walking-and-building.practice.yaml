@@ -1,0 +1,62 @@
+practice:
+  - type: predict
+    code: |
+      node = build_list([5, 6, 7])
+      while node:
+          print(node.val * 10)
+          node = node.next
+      print(node)
+    answer: |
+      50
+      60
+      70
+      None
+  - type: fill
+    prompt: |
+      `count_above` counts the nodes whose value is bigger than `x`. Replace ____ so the loop moves on to the next node.
+    code: |
+      def count_above(head, x):
+          count = 0
+          node = head
+          while node:
+              if node.val > x:
+                  count += 1
+              node = ____
+          return count
+    tests: |
+      check(count_above(build_list([1, 5, 9]), 4), 2)
+      check(count_above(None, 0), 0)
+    solution: |
+      def count_above(head, x):
+          count = 0
+          node = head
+          while node:
+              if node.val > x:
+                  count += 1
+              node = node.next
+          return count
+  - type: fix
+    prompt: |
+      `list_sum` should add up every value. It always misses the last one, and crashes on an empty list. Fix the loop.
+    code: |
+      def list_sum(head):
+          total = 0
+          node = head
+          while node.next:
+              total += node.val
+              node = node.next
+          return total
+    tests: |
+      check(list_sum(build_list([1, 2, 3])), 6)
+      check(list_sum(build_list([7])), 7)
+      check(list_sum(None), 0)
+    solution: |
+      def list_sum(head):
+          total = 0
+          node = head
+          while node:
+              total += node.val
+              node = node.next
+          return total
+  - type: write
+    problem: middle-node

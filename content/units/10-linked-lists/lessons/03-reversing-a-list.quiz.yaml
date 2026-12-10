@@ -1,0 +1,18 @@
+questions:
+  - q: Why save nxt = curr.next first?
+    choices: ["The next line overwrites curr.next, and the rest of the list would be lost", "To make it faster", "Python requires it"]
+    answer: 0
+    why: After curr.next = prev, nothing points to the rest except your saved copy.
+  - q: What do you return at the end?
+    choices: ["head", "prev", "curr"]
+    answer: 1
+    why: curr is None and the old head is now the tail; prev is the new first node.
+  - q: Extra space of the loop version?
+    choices: ["O(1)", "O(n)", "O(n²)"]
+    answer: 0
+    why: Three pointer variables, no new nodes.
+flashcards:
+  - front: The four lines inside the reverse loop?
+    back: nxt = curr.next; curr.next = prev; prev = curr; curr = nxt.
+  - front: Reverse a linked list, start and answer?
+    back: Start prev = None, curr = head. The answer is prev.

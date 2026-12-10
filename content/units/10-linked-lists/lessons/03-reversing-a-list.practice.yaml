@@ -1,0 +1,60 @@
+practice:
+  - type: predict
+    code: |
+      head = build_list([1, 2, 3])
+      prev, curr = None, head
+      nxt = curr.next
+      curr.next = prev
+      prev, curr = curr, nxt
+      print(to_list(prev), to_list(curr))
+    answer: |
+      [1] [2, 3]
+  - type: fill
+    prompt: |
+      Replace ____ so each node's arrow is turned around to point at the reversed part.
+    code: |
+      def reverse(head):
+          prev, curr = None, head
+          while curr:
+              nxt = curr.next
+              curr.next = ____
+              prev = curr
+              curr = nxt
+          return prev
+    tests: |
+      check(to_list(reverse(build_list([1, 2, 3]))), [3, 2, 1])
+      check(to_list(reverse(None)), [])
+    solution: |
+      def reverse(head):
+          prev, curr = None, head
+          while curr:
+              nxt = curr.next
+              curr.next = prev
+              prev = curr
+              curr = nxt
+          return prev
+  - type: fix
+    prompt: |
+      This reverse only ever returns the first node. It forgets to save the rest of the list before turning the arrow. Fix it.
+    code: |
+      def reverse(head):
+          prev, curr = None, head
+          while curr:
+              curr.next = prev
+              prev = curr
+              curr = curr.next
+          return prev
+    tests: |
+      check(to_list(reverse(build_list([1, 2, 3]))), [3, 2, 1])
+      check(to_list(reverse(build_list([5]))), [5])
+    solution: |
+      def reverse(head):
+          prev, curr = None, head
+          while curr:
+              nxt = curr.next
+              curr.next = prev
+              prev = curr
+              curr = nxt
+          return prev
+  - type: write
+    problem: reverse-linked-list
