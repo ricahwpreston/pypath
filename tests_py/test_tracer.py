@@ -81,3 +81,60 @@ def test_endless_recursion_stops_with_a_readable_result():
 def test_deque_is_drawn_like_a_list():
     out = trace_code("from collections import deque\nq = deque([1, 2])\n")
     assert out["steps"][-1]["vars"]["q"] == {"type": "deque", "items": [1, 2]}
+
+
+NODE_CLASS = """
+class Node:
+    def __init__(self, val, next=None):
+        self.val = val
+        self.next = next
+"""
+
+
+def test_linked_list_nodes_serialize_as_nested_objects():
+    from tracer import serialize
+    ns = {}
+    exec(NODE_CLASS, ns)
+    head = ns["Node"](1, ns["Node"](2, ns["Node"](3)))
+    data = serialize(head)
+    assert data["type"] == "object" and data["cls"] == "Node" and data["id"] == 1
+    second = data["fields"]["next"]
+    assert second["type"] == "object" and second["fields"]["val"] == 2
+    assert second["fields"]["next"]["fields"]["next"] is None
+
+
+def test_a_cycle_ends_with_a_ref_instead_of_recursing():
+    from tracer import serialize
+    ns = {}
+    exec(NODE_CLASS, ns)
+    a = ns["Node"](1)
+    b = ns["Node"](2, a)
+    a.next = b
+    data = serialize(a)
+    assert data["fields"]["next"]["fields"]["next"] == {"type": "ref", "id": 1, "cls": "Node"}
+
+
+def test_long_lists_are_cut_off_not_endless():
+    from tracer import serialize
+    ns = {}
+    exec(NODE_CLASS, ns)
+    head = None
+    for v in range(200):
+        head = ns["Node"](v, head)
+    node, count = serialize(head), 0
+    while isinstance(node, dict) and node.get("type") == "object":
+        count += 1
+        node = node["fields"]["next"]
+    assert count == 40
+    assert node["type"] == "other"
+
+
+def test_tree_nodes_serialize_with_left_and_right():
+    result = trace_code(
+        "class T:\n    def __init__(self, v, l=None, r=None):\n        self.val, self.left, self.right = v, l, r\n"
+        "root = T(1, T(2), T(3))\n"
+    )
+    root = result["steps"][-1]["vars"]["root"]
+    assert root["fields"]["left"]["fields"]["val"] == 2
+    assert root["fields"]["right"]["fields"]["val"] == 3
+    assert result["steps"][-1]["vars"]["T"] == {"type": "other", "repr": "class T"}

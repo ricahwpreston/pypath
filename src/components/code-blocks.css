@@ -262,3 +262,45 @@
   font-family: var(--font-ui);
   font-weight: 500;
 }
+
+/* Linked lists: boxes joined by arrows. Trees: indented lines. */
+.value-chain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 0;
+}
+
+.value-chain-node {
+  display: flex;
+  align-items: center;
+}
+
+.value-chain-node .value-box-value {
+  min-width: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--panel-deep);
+  text-align: center;
+}
+
+.value-chain-arrow {
+  padding: 0 6px;
+  color: var(--muted);
+}
+
+.value-chain-end {
+  color: var(--muted);
+  font-family: var(--font-code);
+}
+
+.value-tree {
+  margin: 0;
+  font: 400 14px/1.5 var(--font-code);
+  white-space: pre;
+  overflow-x: auto;
+}
