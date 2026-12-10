@@ -1,0 +1,49 @@
+practice:
+  - type: predict
+    code: |
+      nums = [4, 2, 7, 1]
+      k = 2
+      for i in range(len(nums) - k + 1):
+          print(nums[i:i + k])
+    answer: |
+      [4, 2]
+      [2, 7]
+      [7, 1]
+  - type: fill
+    prompt: |
+      `window_totals` returns the total of every window of size k, sliding by one each time. Replace ____ with the item that leaves the window.
+    code: |
+      def window_totals(nums, k):
+          total = sum(nums[:k])
+          totals = [total]
+          for i in range(k, len(nums)):
+              total += nums[i] - ____
+              totals.append(total)
+          return totals
+    tests: |
+      check(window_totals([1, 2, 3, 4], 2), [3, 5, 7])
+      check(window_totals([5, 5, 5], 3), [15])
+      check(window_totals([1, -1, 1, -1], 1), [1, -1, 1, -1])
+    solution: |
+      def window_totals(nums, k):
+          total = sum(nums[:k])
+          totals = [total]
+          for i in range(k, len(nums)):
+              total += nums[i] - nums[i - k]
+              totals.append(total)
+          return totals
+  - type: fix
+    prompt: |
+      `all_windows` should return every window of size k as a list. It always misses the last window. Fix the range.
+    code: |
+      def all_windows(nums, k):
+          return [nums[i:i + k] for i in range(len(nums) - k)]
+    tests: |
+      check(all_windows([1, 2, 3], 2), [[1, 2], [2, 3]])
+      check(all_windows([9], 1), [[9]])
+      check(all_windows([1, 2, 3], 3), [[1, 2, 3]])
+    solution: |
+      def all_windows(nums, k):
+          return [nums[i:i + k] for i in range(len(nums) - k + 1)]
+  - type: write
+    problem: max-sum-k

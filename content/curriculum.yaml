@@ -6,3 +6,4 @@ units:
   - 03-arrays-and-strings
   - 04-hash-maps-and-sets
   - 05-two-pointers
+  - 06-sliding-window
