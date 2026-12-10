@@ -1,6 +1,6 @@
 .roadmap h1 {
   font-size: 36px;
-  font-weight: 900;
+  font-weight: 400;
   margin: 0 0 4px;
 }
 
@@ -35,7 +35,7 @@
 .roadmap-unit h2 {
   margin: 0;
   font-size: 22px;
-  font-weight: 900;
+  font-weight: 500;
 }
 
 .roadmap-summary {
@@ -47,7 +47,7 @@
 .roadmap-count {
   margin: 0 0 12px;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--muted);
 }
 
@@ -75,12 +75,12 @@
 .roadmap-lesson-number {
   width: 2ch;
   color: var(--faint);
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .roadmap-lessons a {
   flex: 1 1 220px;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--text);
 }
 
@@ -91,8 +91,7 @@
 
 .roadmap-next {
   font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
+  font-weight: 600;
+  font-family: var(--font-code);
   color: var(--accent);
 }

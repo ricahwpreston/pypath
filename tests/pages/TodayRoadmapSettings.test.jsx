@@ -43,26 +43,31 @@ describe('nextLesson', () => {
 })
 
 describe('Today page', () => {
-  it('greets you and offers to continue the next lesson', () => {
+  it('greets you by name and offers to continue the next lesson', () => {
     renderAt('/', progressWith([], { settings: { ...defaultProgress().settings, name: 'Ricah' } }))
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      `Hi Ricah, you're on lesson 1 of ${content.units[0].lessons.length}`,
-    )
+    const h1 = screen.getByRole('heading', { level: 1 })
+    expect(h1).toHaveTextContent(/^Good (morning|afternoon|evening), Ricah\./)
+    expect(h1).toHaveTextContent('Pick up where you stopped.')
+    expect(screen.getByText(`Unit 0 · ${content.units[0].title} · Lesson 1 of ${content.units[0].lessons.length}`)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: first.title })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Continue lesson' })).toHaveAttribute('href', `/learn/${first.unitId}/${first.slug}`)
   })
 
-  it('uses "there" when no name is set', () => {
+  it('greets you without a name when none is set', () => {
     renderAt('/')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Hi there,')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Good (morning|afternoon|evening)\./)
   })
 
-  it("shows the current unit's lessons as a path with levels in words", () => {
+  it('shows every unit on your path, with lessons done and its level in words', () => {
     renderAt('/')
-    const path = screen.getByRole('list', { name: `Unit 0 lessons` })
+    const path = screen.getByRole('list', { name: 'Your path' })
     const items = within(path).getAllByRole('listitem')
-    expect(items).toHaveLength(content.units[0].lessons.length)
-    expect(items[0]).toHaveTextContent(first.title)
+    expect(items).toHaveLength(content.units.length)
+    expect(items[0]).toHaveTextContent(content.units[0].title)
+    expect(items[0]).toHaveTextContent(`0 of ${content.units[0].lessons.length} lessons`)
+    expect(items[0]).toHaveTextContent('you are here')
     expect(items[0]).toHaveTextContent('New')
+    expect(screen.getByRole('link', { name: 'Open roadmap' })).toHaveAttribute('href', '/roadmap')
   })
 
   it("shows today's goal in minutes", () => {
@@ -75,11 +80,11 @@ describe('Today page', () => {
     const { localDateString, addDays } = await import('../../src/lib/dates.js')
     const today = localDateString()
     const { unmount } = renderAt('/', progressWith([], { streak: { last: addDays(today, -1), count: 3 } }))
-    expect(screen.getByText(/Streak: 3 days\./)).toBeInTheDocument()
+    expect(screen.getByText('3-day streak')).toBeInTheDocument()
     unmount()
     window.localStorage.clear()
     renderAt('/', progressWith([], { streak: { last: addDays(today, -5), count: 3 } }))
-    expect(screen.queryByText(/Streak:/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/day streak/)).not.toBeInTheDocument()
   })
 
   it('shows reviews due with a button to start them', async () => {
@@ -88,13 +93,13 @@ describe('Today page', () => {
     const reviews = {}
     lessons.slice(0, 3).forEach((l) => (reviews[`${l.id}#card1`] = { lessonId: l.id, box: 0, due: today }))
     renderAt('/', progressWith([], { reviews }))
-    expect(screen.getByText('3 reviews due')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: '3 reviews due' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Start review' })).toHaveAttribute('href', '/review')
   })
 
   it('says when there are no reviews today', () => {
     renderAt('/')
-    expect(screen.getByText('No reviews today')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'No reviews today' })).toBeInTheDocument()
   })
 
   it("reviews done today count toward today's goal", async () => {
@@ -210,6 +215,22 @@ describe('Blocked storage', () => {
       ).toBeInTheDocument()
     } finally {
       Object.defineProperty(window, 'localStorage', original)
+    }
+  })
+})
+
+describe('Roadmap links to a unit', () => {
+  it('scrolls to the unit named in the link', () => {
+    const scrolled = []
+    const original = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = function () {
+      scrolled.push(this.id)
+    }
+    try {
+      renderAt(`/roadmap#unit-${content.units[1].id}`)
+      expect(scrolled).toEqual([`unit-${content.units[1].id}`])
+    } finally {
+      Element.prototype.scrollIntoView = original
     }
   })
 })

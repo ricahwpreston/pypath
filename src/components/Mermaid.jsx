@@ -1,49 +1,49 @@
-import { useEffect, useId, useState } from "react";
-import { useProgress } from "../progress/ProgressContext.jsx";
+import { useEffect, useId, useState } from 'react'
+import { useProgress } from '../progress/ProgressContext.jsx'
 
 // Diagram colors that match the site's theme.
 const DARK = {
-  fontSize: "16px",
-  background: "#172534",
-  primaryColor: "#111C27",
-  primaryBorderColor: "#5FD397",
-  primaryTextColor: "#EAF1F7",
-  secondaryColor: "#16302A",
-  tertiaryColor: "#172534",
-  lineColor: "#9FB3C6",
-  textColor: "#EAF1F7",
-  edgeLabelBackground: "#172534",
-};
+  fontSize: '16px',
+  background: '#141416',
+  primaryColor: '#1B1B1E',
+  primaryBorderColor: '#F5C518',
+  primaryTextColor: '#F2F2F0',
+  secondaryColor: '#241F0C',
+  tertiaryColor: '#141416',
+  lineColor: '#A3A3A8',
+  textColor: '#F2F2F0',
+  edgeLabelBackground: '#141416',
+}
 const LIGHT = {
-  fontSize: "16px",
-  background: "#FFFFFF",
-  primaryColor: "#F6F9FC",
-  primaryBorderColor: "#1E8F5A",
-  primaryTextColor: "#10202F",
-  secondaryColor: "#E3F5EC",
-  tertiaryColor: "#FFFFFF",
-  lineColor: "#4F6478",
-  textColor: "#10202F",
-  edgeLabelBackground: "#FFFFFF",
-};
+  fontSize: '16px',
+  background: '#FFFFFF',
+  primaryColor: '#FAFAF7',
+  primaryBorderColor: '#7A5C00',
+  primaryTextColor: '#121214',
+  secondaryColor: '#FBF3D0',
+  tertiaryColor: '#FFFFFF',
+  lineColor: '#55555C',
+  textColor: '#121214',
+  edgeLabelBackground: '#FFFFFF',
+}
 
 // Turns a diagram written as text (```mermaid) into a picture.
 export default function Mermaid({ chart }) {
-  const id = `mermaid-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
-  const { progress } = useProgress();
-  const theme = progress.settings.theme;
-  const [svg, setSvg] = useState("");
-  const [failed, setFailed] = useState(false);
+  const id = `mermaid-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const { progress } = useProgress()
+  const theme = progress.settings.theme
+  const [svg, setSvg] = useState('')
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
-    let cancelled = false;
+    let cancelled = false
     // Mermaid is big, so it's downloaded only when a page has a diagram.
-    import("mermaid")
+    import('mermaid')
       .then(({ default: mermaid }) => {
         mermaid.initialize({
           startOnLoad: false,
-          theme: "base",
-          fontFamily: "Nunito, sans-serif",
+          theme: 'base',
+          fontFamily: "'Space Grotesk', sans-serif",
           flowchart: {
             useMaxWidth: false,
             htmlLabels: true,
@@ -52,31 +52,21 @@ export default function Mermaid({ chart }) {
             rankSpacing: 48,
             padding: 14,
           },
-          themeVariables: theme === "light" ? LIGHT : DARK,
-        });
-        return mermaid.render(id, chart);
+          themeVariables: theme === 'light' ? LIGHT : DARK,
+        })
+        return mermaid.render(id, chart)
       })
       .then(({ svg: out }) => {
-        if (!cancelled) setSvg(out);
+        if (!cancelled) setSvg(out)
       })
       .catch(() => {
-        if (!cancelled) setFailed(true);
-      });
+        if (!cancelled) setFailed(true)
+      })
     return () => {
-      cancelled = true;
-    };
-  }, [chart, id, theme]);
+      cancelled = true
+    }
+  }, [chart, id, theme])
 
-  if (failed)
-    return (
-      <pre className="code-output-error">{`This diagram couldn't be drawn:\n${chart}`}</pre>
-    );
-  return (
-    <div
-      className="mermaid-diagram"
-      role="img"
-      aria-label="Diagram"
-      dangerouslySetInnerHTML={{ __html: svg }}
-    />
-  );
+  if (failed) return <pre className="code-output-error">{`This diagram couldn't be drawn:\n${chart}`}</pre>
+  return <div className="mermaid-diagram" role="img" aria-label="Diagram" dangerouslySetInnerHTML={{ __html: svg }} />
 }

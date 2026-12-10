@@ -4,7 +4,7 @@
 
 .settings h1 {
   font-size: 36px;
-  font-weight: 900;
+  font-weight: 400;
   margin: 0 0 16px;
 }
 
@@ -18,7 +18,7 @@
 .settings-group h2 {
   margin: 0 0 8px;
   font-size: 22px;
-  font-weight: 900;
+  font-weight: 500;
 }
 
 .text-input {
@@ -99,7 +99,7 @@ input[type='range'] {
 
 .settings-message {
   margin: 14px 0 0;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .settings-warning {

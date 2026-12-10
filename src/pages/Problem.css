@@ -1,7 +1,8 @@
 .problem-title {
   margin: 6px 0 4px;
-  font-size: 36px;
-  font-weight: 900;
+  font-size: 44px;
+  font-weight: 300;
+  letter-spacing: -1px;
 }
 
 .problem-meta {
@@ -10,7 +11,7 @@
   gap: 8px 20px;
   margin: 0 0 24px;
   color: var(--muted);
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .problem-columns {
@@ -41,7 +42,7 @@
 .problem h2 {
   font-family: var(--font-ui);
   font-size: 20px;
-  font-weight: 900;
+  font-weight: 500;
   margin: 24px 0 8px;
 }
 
@@ -94,13 +95,12 @@
 
 .problems-table th {
   font-size: 13px;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
+  font-family: var(--font-code);
   color: var(--muted);
 }
 
 .problems-table a {
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .table-scroll {

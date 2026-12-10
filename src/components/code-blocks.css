@@ -47,9 +47,8 @@
 .code-output-label {
   margin: 0 0 4px;
   font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
+  font-weight: 500;
+  font-family: var(--font-code);
   color: var(--muted);
 }
 
@@ -133,13 +132,13 @@
 }
 
 .step-counter {
-  font-weight: 800;
+  font-weight: 500;
   color: var(--muted);
 }
 
 .step-now {
   margin: 10px 0;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .step-panels {
@@ -159,9 +158,8 @@
 .step-panel-title {
   margin: 0 0 6px;
   font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
+  font-weight: 500;
+  font-family: var(--font-code);
   color: var(--muted);
 }
 
@@ -262,5 +260,5 @@
 .call-now {
   color: var(--accent);
   font-family: var(--font-ui);
-  font-weight: 800;
+  font-weight: 500;
 }

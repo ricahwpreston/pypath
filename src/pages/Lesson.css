@@ -5,9 +5,8 @@
 .lesson-crumb {
   margin: 0;
   font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
+  font-weight: 500;
+  font-family: var(--font-code);
   color: var(--muted);
 }
 
@@ -17,8 +16,9 @@
 
 .lesson-title {
   margin: 6px 0 4px;
-  font-size: 40px;
-  font-weight: 900;
+  font-size: 48px;
+  font-weight: 300;
+  letter-spacing: -1px;
   line-height: 1.15;
 }
 
@@ -45,7 +45,7 @@
   border: var(--border-w) solid var(--border);
   border-radius: 10px;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--muted);
   text-decoration: none;
 }
@@ -63,7 +63,7 @@
 
 .lesson-section h2 {
   font-size: 26px;
-  font-weight: 900;
+  font-weight: 500;
   margin: 20px 0 8px;
 }
 
@@ -186,5 +186,5 @@
 
 .lesson-done {
   margin: 0;
-  font-weight: 800;
+  font-weight: 500;
 }
