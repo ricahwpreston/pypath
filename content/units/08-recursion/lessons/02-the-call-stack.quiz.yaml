@@ -1,0 +1,24 @@
+questions:
+  - q: While factorial(3) waits for factorial(2), how many factorial frames are on the stack?
+    choices: ["1", "2", "3"]
+    answer: 1
+    why: factorial(3) is waiting below, and factorial(2) is running on top.
+  - q: In recursion, which call finishes first?
+    choices: ["The first call", "The deepest call (the base case)", "They finish together"]
+    answer: 1
+    why: Last in, first out. The base case returns first and the answers flow back up.
+  - q: A recursive function goes n levels deep but makes no lists. What is its extra space?
+    choices: ["O(1)", "O(n)", "O(n²)"]
+    answer: 1
+    why: Each level keeps a frame on the call stack.
+  - q: About how deep can recursion go in Python before a RecursionError?
+    choices: ["10", "About 1,000", "Unlimited"]
+    answer: 1
+    why: Python's default limit is about 1,000 frames.
+flashcards:
+  - front: What is a stack frame?
+    back: The memory for one function call, holding its own variables and where it's up to. Pushed on call, popped on return.
+  - front: Space used by recursion n levels deep?
+    back: O(n), one frame per level, even if no lists are made.
+  - front: Order of in/out prints in recursion?
+    back: In from the outermost call down; out from the deepest call back up.

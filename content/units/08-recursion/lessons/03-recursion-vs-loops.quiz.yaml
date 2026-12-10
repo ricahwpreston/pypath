@@ -1,0 +1,20 @@
+questions:
+  - q: Which job is better done with a loop in Python?
+    choices: ["Adding up 500,000 numbers one by one", "Visiting every folder inside folders", "Splitting a list in half again and again"]
+    answer: 0
+    why: Straight-line repetition that long would pass Python's recursion limit.
+  - q: A recursive function halves n each call. About how deep does it go for n = 1,000,000?
+    choices: ["1,000,000", "About 20", "1,000"]
+    answer: 1
+    why: log₂ of a million is about 20.
+  - q: Extra space of a loop that adds up n numbers into one variable?
+    choices: ["O(1)", "O(n)", "O(log n)"]
+    answer: 0
+    why: One running total, no matter how big n is.
+flashcards:
+  - front: When does a loop fit better than recursion?
+    back: Long, straight-line repetition (one step after another), especially with big n.
+  - front: When does recursion fit better than a loop?
+    back: When the problem branches (trees, backtracking) or splits in halves (merge sort, binary search).
+  - front: Depth of recursion that halves n each call?
+    back: About log₂ n levels.

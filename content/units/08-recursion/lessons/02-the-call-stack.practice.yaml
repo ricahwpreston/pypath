@@ -1,0 +1,55 @@
+practice:
+  - type: predict
+    code: |
+      def go(n):
+          print("in", n)
+          if n > 0:
+              go(n - 1)
+          print("out", n)
+
+      go(2)
+    answer: |
+      in 2
+      in 1
+      in 0
+      out 0
+      out 1
+      out 2
+  - type: fill
+    prompt: |
+      `count_digits(n)` returns how many digits a non-negative whole number has. Numbers below 10 have 1 digit. Replace ____ with the smaller number to recurse on.
+    code: |
+      def count_digits(n):
+          if n < 10:
+              return 1
+          return 1 + count_digits(____)
+    tests: |
+      check(count_digits(7), 1)
+      check(count_digits(472), 3)
+      check(count_digits(10), 2)
+      check(count_digits(0), 1)
+    solution: |
+      def count_digits(n):
+          if n < 10:
+              return 1
+          return 1 + count_digits(n // 10)
+  - type: fix
+    prompt: |
+      `halvings(n)` counts how many times you can halve n (with //) before it gets to 1 or less. For `halvings(0)` it never stops and hits a RecursionError. Fix the base case.
+    code: |
+      def halvings(n):
+          if n == 1:
+              return 0
+          return 1 + halvings(n // 2)
+    tests: |
+      check(halvings(8), 3)
+      check(halvings(1), 0)
+      check(halvings(0), 0)
+      check(halvings(9), 3)
+    solution: |
+      def halvings(n):
+          if n <= 1:
+              return 0
+          return 1 + halvings(n // 2)
+  - type: write
+    problem: sum-of-digits
