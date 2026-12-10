@@ -2,14 +2,16 @@
 
 A free, personal study site for learning Python data structures and algorithms from zero, at your own pace, for coding interviews.
 
-- **Units 0–2** so far: Start here · Python fundamentals · Thinking about efficiency (25 lessons, 19 problems).
-- Every lesson: explanation, diagram or figure, video, step-through, runnable code, quick check, practice ladder, cheat sheet.
+- **Units 0–9** so far (54 lessons, 64 problems):
+  0 Start here · 1 Python fundamentals · 2 Thinking about efficiency · 3 Arrays and strings · 4 Hash maps and sets · 5 Two pointers · 6 Sliding window · 7 Stacks and queues · 8 Recursion · 9 Sorting and binary search.
+- Every lesson: explanation, diagram or figure, video, step-through (with the call stack when functions call functions), runnable code, quick check, practice ladder, cheat sheet.
+- **Review page**: flashcards and solved problems come back on a schedule (at most 20 a day), so you keep what you learned. Today shows how many are due.
 - Python runs in your browser (Pyodide). Progress is saved in your browser; back it up from Settings.
 
 Docs:
 
 - Design: `docs/superpowers/specs/2026-12-09-pypath-design.md`
-- Build plan: `docs/superpowers/plans/2026-12-09-pypath-phase1.md`
+- Build plans: `docs/superpowers/plans/2026-12-09-pypath-phase1.md` (the site, Units 0–2) and `docs/superpowers/plans/2026-12-10-pypath-phase2.md` (Review page, call stack, Units 3–9)
 - Plain-language notes for each build step, with optional exercises: `docs/learn/README.md`
 
 ## Where things are
@@ -63,8 +65,8 @@ To get the latest changes later: in VS Code, **Source Control → Sync** (or run
 ```
 npm test            # site tests (Vitest)
 pip install pytest pyyaml
-npm run test:py     # Python tests: helpers and every answer key in content/
-npm run e2e         # opens the site in Chrome: runner, every lesson, a full walkthrough
+npm run test:py     # Python tests: helpers, every answer key and every lesson example in content/
+npm run e2e         # opens the site in Chrome: runner, every lesson, a full walkthrough, recursion limits
 ```
 
 `npm run e2e` uses the Chrome installed on your computer.
@@ -74,3 +76,11 @@ npm run e2e         # opens the site in Chrome: runner, every lesson, a full wal
 Lessons and problems are plain text files in `content/`. See `docs/learn/05-content-format.md` and `docs/learn/09-writing-lessons.md`. You can edit them in VS Code, or directly on github.com (open the file, click the pencil, then **Commit changes**). Once the site is connected to Vercel, every change you commit is published automatically in about a minute.
 
 After editing, run `npm test` and `npm run test:py`. If you made a typo in a YAML file, the test tells you the file and line.
+
+To check a diagram is easy to read, save pictures of a unit's diagrams (they go to `test-results/diagrams/`):
+
+```
+SHOT_UNIT=05-two-pointers SHOT_SLUGS=01-pointers-from-both-ends,04-palindromes npx playwright test e2e/diagram-shots.spec.js
+```
+
+(On Windows PowerShell, set the two names first: `$env:SHOT_UNIT="05-two-pointers"; $env:SHOT_SLUGS="04-palindromes"; npx playwright test e2e/diagram-shots.spec.js`.)

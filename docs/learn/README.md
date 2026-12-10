@@ -16,5 +16,8 @@ One plain-language note per build step. Each explains what was built and how it 
 | 8 | [Today, Roadmap and Settings](08-pages.md) | React context, safe import/reset, end-to-end tests |
 | 9 | [Writing lessons yourself](09-writing-lessons.md) | adding or editing a lesson, checking videos |
 | 10 | [Putting PyPath online](10-deploying.md) | GitHub, Vercel, branches, live updates |
+| 11 | [The Review page](11-reviews.md) | spaced review, a daily limit, review mode for problems |
+| 12 | [Seeing the call stack](12-call-stack.md) | how Python keeps track of functions calling functions |
+| 13 | [Loading faster and failing gently](13-faster-loading.md) | lazy loading, splitting files, a no-flash theme, blocked storage |
 
 Suggested order: read them in order once, then come back to 5 and 9 whenever you want to change the lessons.
