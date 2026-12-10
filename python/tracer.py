@@ -10,7 +10,8 @@ import io
 import sys
 import types
 
-from harness import CODE_FILE, describe_error
+from harness import CODE_FILE, describe_error, fresh_namespace
+from nodes import HELPERS
 
 MAX_DEPTH = 3
 
@@ -79,7 +80,9 @@ def _visible(names):
     return {
         name: serialize(value)
         for name, value in names.items()
-        if not name.startswith("__") and not isinstance(value, types.ModuleType)
+        if not name.startswith("__")
+        and not isinstance(value, types.ModuleType)
+        and HELPERS.get(name) is not value
     }
 
 
@@ -98,7 +101,7 @@ def trace_code(code, max_steps=500):
     steps = []
     error = None
     truncated = False
-    namespace = {"__name__": "__main__"}
+    namespace = fresh_namespace()
 
     def local_trace(frame, event, arg):
         if event == "line":

@@ -2,12 +2,13 @@ import { useSyncExternalStore } from 'react'
 import { createRunner } from './runPython.js'
 import harness from '../../python/harness.py?raw'
 import tracer from '../../python/tracer.py?raw'
+import nodes from '../../python/nodes.py?raw'
 
 // One Python runner shared by the whole site, created the first time a page needs it.
 let shared = null
 
 export function getRunner() {
-  if (!shared) shared = createRunner({ helpers: { harness, tracer } })
+  if (!shared) shared = createRunner({ helpers: { harness, tracer, nodes } })
   return shared
 }
 

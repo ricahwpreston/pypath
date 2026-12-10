@@ -11,7 +11,14 @@ import contextlib
 import io
 import traceback
 
+from nodes import HELPERS
+
 CODE_FILE = "<your code>"
+
+
+def fresh_namespace():
+    """Where learner code runs: empty except for the ListNode/TreeNode helpers."""
+    return {"__name__": "__main__", **HELPERS}
 TESTS_FILE = "<tests>"
 
 
@@ -50,7 +57,7 @@ def run_code(user_code):
     """Run code and return what it printed and any error."""
     out = io.StringIO()
     error = None
-    namespace = {"__name__": "__main__"}
+    namespace = fresh_namespace()
     with contextlib.redirect_stdout(out):
         try:
             exec(compile(user_code, CODE_FILE, "exec"), namespace)
@@ -69,7 +76,7 @@ def _test_lines(tests_code):
 def run_tests(user_code, tests_code):
     """Run the learner's code, then each test line. See module docstring."""
     out = io.StringIO()
-    namespace = {"__name__": "__main__"}
+    namespace = fresh_namespace()
     results = []
     error = None
 
