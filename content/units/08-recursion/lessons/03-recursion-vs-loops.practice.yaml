@@ -1,0 +1,53 @@
+practice:
+  - type: predict
+    code: |
+      def up_to(n):
+          if n == 0:
+              return []
+          return up_to(n - 1) + [n]
+
+      nums = []
+      for i in range(1, 4):
+          nums.append(i)
+
+      print(up_to(3), nums)
+    answer: |
+      [1, 2, 3] [1, 2, 3]
+  - type: fill
+    prompt: |
+      This is the loop version of a recursive product function. Replace ____ so `product(nums)` multiplies all the numbers (the product of an empty list is 1).
+    code: |
+      def product(nums):
+          result = 1
+          for x in nums:
+              ____
+          return result
+    tests: |
+      check(product([2, 3, 4]), 24)
+      check(product([]), 1)
+      check(product([5]), 5)
+    solution: |
+      def product(nums):
+          result = 1
+          for x in nums:
+              result *= x
+          return result
+  - type: fix
+    prompt: |
+      `count_vowels(s)` counts vowels using recursion, but it crashes on every input. Add the missing base case.
+    code: |
+      def count_vowels(s):
+          first = 1 if s[0] in "aeiou" else 0
+          return first + count_vowels(s[1:])
+    tests: |
+      check(count_vowels("banana"), 3)
+      check(count_vowels(""), 0)
+      check(count_vowels("xyz"), 0)
+    solution: |
+      def count_vowels(s):
+          if s == "":
+              return 0
+          first = 1 if s[0] in "aeiou" else 0
+          return first + count_vowels(s[1:])
+  - type: write
+    problem: reverse-string-rec

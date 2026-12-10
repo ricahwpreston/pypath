@@ -1,0 +1,60 @@
+practice:
+  - type: predict
+    code: |
+      calls = 0
+      def fib(n):
+          global calls
+          calls += 1
+          if n < 2:
+              return n
+          return fib(n - 1) + fib(n - 2)
+
+      print(fib(5), calls)
+    answer: |
+      5 15
+  - type: fill
+    prompt: |
+      Replace ____ so the memoized `fib` returns a stored answer straight away when it has one.
+    code: |
+      def fib(n, memo):
+          if n in memo:
+              return ____
+          if n < 2:
+              return n
+          memo[n] = fib(n - 1, memo) + fib(n - 2, memo)
+          return memo[n]
+    tests: |
+      check(fib(10, {}), 55)
+      check(fib(0, {}), 0)
+      check(fib(60, {}), 1548008755920)
+    solution: |
+      def fib(n, memo):
+          if n in memo:
+              return memo[n]
+          if n < 2:
+              return n
+          memo[n] = fib(n - 1, memo) + fib(n - 2, memo)
+          return memo[n]
+  - type: fix
+    prompt: |
+      This `fib` checks the memo but never saves anything into it, so it's still exponentially slow (`fib(60)` would take ages). Fix it so each answer is stored.
+    code: |
+      def fib(n, memo):
+          if n in memo:
+              return memo[n]
+          if n < 2:
+              return n
+          return fib(n - 1, memo) + fib(n - 2, memo)
+    tests: |
+      check(fib(10, {}), 55)
+      check(fib(60, {}), 1548008755920)
+    solution: |
+      def fib(n, memo):
+          if n in memo:
+              return memo[n]
+          if n < 2:
+              return n
+          memo[n] = fib(n - 1, memo) + fib(n - 2, memo)
+          return memo[n]
+  - type: write
+    problem: fib-memo

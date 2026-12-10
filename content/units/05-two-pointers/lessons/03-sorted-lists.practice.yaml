@@ -1,0 +1,85 @@
+practice:
+  - type: predict
+    code: |
+      nums = [2, 5, 8, 11]
+      target = 16
+      left, right = 0, 3
+      moves = []
+      while left < right:
+          total = nums[left] + nums[right]
+          if total == target:
+              break
+          if total < target:
+              left += 1
+              moves.append("L")
+          else:
+              right -= 1
+              moves.append("R")
+      print(moves, left, right)
+    answer: |
+      ['L'] 1 3
+  - type: fill
+    prompt: |
+      `count_pairs_below` counts pairs (i < j) in a **sorted** list whose sum is less than `target`. When `nums[left] + nums[right] < target`, every index from `left + 1` to `right` pairs with `left`. Replace ____ with how many pairs that is.
+    code: |
+      def count_pairs_below(nums, target):
+          count = 0
+          left, right = 0, len(nums) - 1
+          while left < right:
+              if nums[left] + nums[right] < target:
+                  count += ____
+                  left += 1
+              else:
+                  right -= 1
+          return count
+    tests: |
+      check(count_pairs_below([1, 2, 3, 4], 6), 4)
+      check(count_pairs_below([5, 6], 5), 0)
+      check(count_pairs_below([], 3), 0)
+      check(count_pairs_below([1, 1, 1], 3), 3)
+    solution: |
+      def count_pairs_below(nums, target):
+          count = 0
+          left, right = 0, len(nums) - 1
+          while left < right:
+              if nums[left] + nums[right] < target:
+                  count += right - left
+                  left += 1
+              else:
+                  right -= 1
+          return count
+  - type: fix
+    prompt: |
+      `merge` should combine two sorted lists into one sorted list. Some numbers go missing at the end. Fix it.
+    code: |
+      def merge(a, b):
+          i = j = 0
+          merged = []
+          while i < len(a) and j < len(b):
+              if a[i] <= b[j]:
+                  merged.append(a[i])
+                  i += 1
+              else:
+                  merged.append(b[j])
+                  j += 1
+          return merged
+    tests: |
+      check(merge([1, 4], [2, 3, 9]), [1, 2, 3, 4, 9])
+      check(merge([], [5]), [5])
+      check(merge([1, 2], []), [1, 2])
+    solution: |
+      def merge(a, b):
+          i = j = 0
+          merged = []
+          while i < len(a) and j < len(b):
+              if a[i] <= b[j]:
+                  merged.append(a[i])
+                  i += 1
+              else:
+                  merged.append(b[j])
+                  j += 1
+          merged.extend(a[i:])
+          merged.extend(b[j:])
+          return merged
+  - type: write
+    problem: pair-sum-sorted

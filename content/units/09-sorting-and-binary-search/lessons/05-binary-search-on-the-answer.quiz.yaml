@@ -1,0 +1,20 @@
+questions:
+  - q: What must be true about works(x) for binary search on the answer?
+    choices: ["Once it's yes, every bigger x is also yes", "It must be O(1)", "It must return a number"]
+    answer: 0
+    why: Then all the no's come first and the yes's after, and you can binary search for the switch.
+  - q: Koko's speeds can be from 1 to 1,000,000,000. About how many checks does binary search need?
+    choices: ["About 30", "About 1,000", "1,000,000,000"]
+    answer: 0
+    why: log₂ of a billion is about 30.
+  - q: How do you divide 7 by 3 rounding up, using whole numbers?
+    choices: ["7 // 3", "(7 + 3 - 1) // 3", "7 / 3"]
+    answer: 1
+    why: (7 + 2) // 3 = 3. Adding speed - 1 first makes any leftover count as a full hour.
+flashcards:
+  - front: When can you binary search on the answer?
+    back: '"Min (or max) x such that …" where a yes/no check flips only once along the range of x.'
+  - front: Three decisions for binary search on the answer?
+    back: What you're searching for, the range (smallest and biggest possible), and the yes/no check.
+  - front: Whole-number division rounded up?
+    back: (a + b - 1) // b

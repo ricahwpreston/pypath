@@ -1,0 +1,24 @@
+questions:
+  - q: Why is plain recursive Fibonacci so slow?
+    choices: ["It works out the same smaller answers again and again", "Addition is slow in Python", "It uses a loop"]
+    answer: 0
+    why: The call tree repeats the same calls, and it roughly doubles at each level.
+  - q: With memoization, how many times is fib(k) actually worked out, for each k?
+    choices: ["Once", "Twice", "k times"]
+    answer: 0
+    why: After the first time, it's looked up in the memo.
+  - q: Time of memoized fib(n)?
+    choices: ["O(2ⁿ)", "O(n)", "O(n²)"]
+    answer: 1
+    why: n different answers, each found once with O(1) work.
+  - q: What does @cache from functools do?
+    choices: ["Remembers the function's answers for each set of arguments", "Makes the function run in parallel", "Deletes old variables"]
+    answer: 0
+    why: It's automatic memoization.
+flashcards:
+  - front: Memoization in three steps?
+    back: If the answer is in memo, return it. Otherwise work it out. Store it in memo, then return it.
+  - front: Shortcut for memoization in Python?
+    back: from functools import cache, then @cache on the line above the function.
+  - front: Plain vs memoized Fibonacci time?
+    back: Plain O(2ⁿ); memoized O(n).

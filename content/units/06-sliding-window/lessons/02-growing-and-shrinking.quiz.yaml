@@ -1,0 +1,24 @@
+questions:
+  - q: left = 3 and right = 6. How many items are in the window?
+    choices: ["3", "4", "6"]
+    answer: 1
+    why: Both ends are included, so right - left + 1 = 4.
+  - q: Why does the grow-and-shrink window take O(n) even with a while loop inside the for loop?
+    choices: ["Each item enters once and leaves at most once", "The while loop runs only once", "Python optimises it"]
+    answer: 0
+    why: left only moves forward, so across the whole run it moves at most n times.
+  - q: For the shortest window with total at least target, when do you record the answer?
+    choices: ["After shrinking", "Inside the while loop, before shrinking", "Only at the end"]
+    answer: 1
+    why: The window reaches the goal before you shrink it; after shrinking it may not.
+  - q: Why can this pattern fail when the list has negative numbers?
+    choices: ["Growing the window no longer always makes the total bigger", "Python can't add negatives", "The window gets too big"]
+    answer: 0
+    why: The shrink decision assumes removing items makes the total smaller.
+flashcards:
+  - front: Template for the longest window that follows a rule?
+    back: For each right, add nums[right]; while the rule is broken, remove nums[left] and left += 1; then best = max(best, right - left + 1).
+  - front: Template for the shortest window that reaches a goal?
+    back: For each right, add nums[right]; while the goal is reached, record right - left + 1, then remove nums[left] and left += 1.
+  - front: Length of the window nums[left..right]?
+    back: right - left + 1

@@ -12,6 +12,7 @@ import pytest
 import yaml
 
 from harness import run_code, run_tests
+from time_limit import run_tests_limited
 
 CONTENT = Path(__file__).resolve().parent.parent / "content"
 
@@ -55,18 +56,22 @@ def test_there_is_content():
 def test_problem_answer_key(path):
     s = sections(path.read_text(encoding="utf-8"))
     tests = code_block(s.get("Tests"))
-    solved = run_tests(code_block(s.get("Solution")), tests)
+    # Python in the browser is slower, so the answer must finish well inside its 5 s limit.
+    solved = run_tests_limited(code_block(s.get("Solution")), tests, seconds=2)
+    assert not solved["timed_out"], "the solution is too slow for the browser's 5-second limit"
     assert solved["ok"], [r["message"] for r in solved["results"] if not r["passed"]] or solved["error"]
     assert solved["results"], "problem has no tests"
-    starter = run_tests(code_block(s.get("Starter")), tests)
+    # A starter may be wrong, or right but too slow (it times out in the browser too).
+    starter = run_tests_limited(code_block(s.get("Starter")), tests, seconds=5)
     assert not starter["ok"], "the starter code already passes every test"
 
 
 @pytest.mark.parametrize("item", list(practice_items({"fill", "fix"})))
 def test_fill_and_fix_answer_key(item):
-    solved = run_tests(item["solution"], item["tests"])
+    solved = run_tests_limited(item["solution"], item["tests"], seconds=2)
+    assert not solved["timed_out"], "the solution is too slow for the browser's 5-second limit"
     assert solved["ok"], [r["message"] for r in solved["results"] if not r["passed"]] or solved["error"]
-    given = run_tests(item["code"], item["tests"])
+    given = run_tests_limited(item["code"], item["tests"], seconds=5)
     assert not given["ok"], "the given code already passes every test"
 
 
@@ -75,3 +80,25 @@ def test_predict_answer(item):
     result = run_code(item["code"])
     assert result["error"] is None, result["error"]
     assert result["stdout"].rstrip("\n") == str(item["answer"]).rstrip("\n")
+
+
+LESSONS = sorted(CONTENT.glob("units/*/lessons/*.md"))
+# Lessons whose example code is meant to end with an error, to show what it looks like.
+SHOWS_AN_ERROR = {"units/01-python-basics/lessons/14-errors-and-tracebacks.md"}
+
+
+def lesson_blocks():
+    for path in LESSONS:
+        name = str(path.relative_to(CONTENT))
+        text = path.read_text(encoding="utf-8")
+        for i, m in enumerate(re.finditer(r"```python (run|step)\n(.*?)```", text, re.S)):
+            yield pytest.param(name, m.group(2), id=f"{name}#{m.group(1)}{i + 1}")
+
+
+@pytest.mark.parametrize("name,code", list(lesson_blocks()))
+def test_lesson_example_runs(name, code):
+    result = run_code(code)
+    if name in SHOWS_AN_ERROR:
+        return
+    assert result["error"] is None, result["error"]
+    assert result["stdout"].strip(), "example prints nothing, so the learner sees no result"

@@ -1,0 +1,46 @@
+practice:
+  - type: predict
+    code: |
+      nums = [2, 5, 1]
+      prefix = [0]
+      for x in nums:
+          prefix.append(prefix[-1] + x)
+      print(prefix)
+      print(prefix[3] - prefix[1])
+    answer: |
+      [0, 2, 7, 8]
+      6
+  - type: fill
+    prompt: |
+      `prefix` is a prefix-sum list (with 0 in front). Replace ____ so `range_sum` returns `nums[left] + ... + nums[right]`, both ends included.
+    code: |
+      def range_sum(prefix, left, right):
+          return ____
+    tests: |
+      check(range_sum([0, 3, 4, 8, 10], 1, 2), 5)
+      check(range_sum([0, 3, 4, 8, 10], 0, 3), 10)
+      check(range_sum([0, 3, 4, 8, 10], 2, 2), 4)
+    solution: |
+      def range_sum(prefix, left, right):
+          return prefix[right + 1] - prefix[left]
+  - type: fix
+    prompt: |
+      `build_prefix` should return the prefix-sum list with a 0 in front. It crashes with IndexError. Fix the size of the list it makes.
+    code: |
+      def build_prefix(nums):
+          prefix = [0] * len(nums)
+          for i in range(len(nums)):
+              prefix[i + 1] = prefix[i] + nums[i]
+          return prefix
+    tests: |
+      check(build_prefix([3, 1, 4]), [0, 3, 4, 8])
+      check(build_prefix([]), [0])
+      check(build_prefix([-2, 2]), [0, -2, 0])
+    solution: |
+      def build_prefix(nums):
+          prefix = [0] * (len(nums) + 1)
+          for i in range(len(nums)):
+              prefix[i + 1] = prefix[i] + nums[i]
+          return prefix
+  - type: write
+    problem: range-sum-queries

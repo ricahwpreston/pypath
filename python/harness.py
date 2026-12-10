@@ -28,6 +28,10 @@ def _line_in_your_code(exc):
 
 def describe_error(exc):
     """A short message like 'NameError: name 'y' is not defined (line 2)'."""
+    if isinstance(exc, RecursionError):
+        line = _line_in_your_code(exc)
+        where = f" (line {line})" if line is not None else ""
+        return f"RecursionError: too many calls inside calls{where}. Is the base case missing?"
     if isinstance(exc, SyntaxError):
         text = f"{type(exc).__name__}: {exc.msg}"
     else:

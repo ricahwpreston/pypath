@@ -1,0 +1,8 @@
+title: Arrays and strings
+summary: The everyday tools for list and string problems, which make up a large share of interview questions. Walk a list by position, change it in place, answer range questions instantly with prefix sums, build strings the fast way, and work with grids.
+goals:
+  - Loop over a list by value, by index, or both, and compare neighbours without going out of range.
+  - Change a list in place and know when a function is changing the caller's list.
+  - Build a prefix-sum list and use it to answer "sum from i to j" in O(1).
+  - Build strings with split and join instead of repeated +.
+  - Read, loop over and create 2D lists (grids) without the shared-row bug.

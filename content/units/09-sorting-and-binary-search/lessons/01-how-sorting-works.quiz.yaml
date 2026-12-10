@@ -1,0 +1,24 @@
+questions:
+  - q: What is the base case of merge sort?
+    choices: ["A list with 0 or 1 items", "A list with 2 items", "An already sorted list of any size"]
+    answer: 0
+    why: A list that short is already sorted, so it's returned as it is.
+  - q: About how many levels of splitting does merge sort need for 1,000 items?
+    choices: ["10", "500", "1,000"]
+    answer: 0
+    why: log₂ 1000 is about 10.
+  - q: Time of merge sort?
+    choices: ["O(n)", "O(n log n)", "O(n²)"]
+    answer: 1
+    why: About log n levels, and each level's merges touch all n items.
+  - q: What does "stable" mean for a sort?
+    choices: ["Items that tie keep their original order", "It never crashes", "It uses O(1) memory"]
+    answer: 0
+    why: Python's sorted() is stable, which matters when you sort by one thing after another.
+flashcards:
+  - front: Merge sort in three steps?
+    back: Split in half; merge sort each half; merge the two sorted halves.
+  - front: Why is merge sort O(n log n)?
+    back: Halving gives about log n levels, and each level does O(n) work merging.
+  - front: sorted(x) vs x.sort()?
+    back: sorted returns a new list; .sort() sorts the list in place and returns None. Both O(n log n) and stable.

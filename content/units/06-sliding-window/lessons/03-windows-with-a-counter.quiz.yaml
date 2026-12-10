@@ -1,0 +1,18 @@
+questions:
+  - q: "counts = {'x': 1}. A character x leaves the window. What should counts become?"
+    choices: ["{'x': 0}", "{}", "{'x': -1}"]
+    answer: 1
+    why: Delete keys that reach 0, so len(counts) is the number of different characters still inside.
+  - q: For "no repeated characters", which is enough to track the window?
+    choices: ["A set", "A list", "A single number"]
+    answer: 0
+    why: Each character is in the window at most once, so you only need yes/no.
+  - q: The window is "abc" and the next letter is "b". With the set method, what is the window after fixing it?
+    choices: ["\"cb\"", "\"b\"", "\"abcb\""]
+    answer: 0
+    why: Letters leave from the left (a, then b) until the old b is gone, leaving "c" plus the new "b".
+flashcards:
+  - front: Window counter, entering and leaving?
+    back: "Enter: counts[ch] = counts.get(ch, 0) + 1. Leave: counts[ch] -= 1, and del counts[ch] when it hits 0."
+  - front: Longest substring with no repeats, the shrink step?
+    back: While s[right] is in the window set, remove s[left] and left += 1; then add s[right].

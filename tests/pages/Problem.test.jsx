@@ -135,3 +135,65 @@ describe('problems list', () => {
     expect(screen.getByRole('link', { name: 'Say hello' }).closest('tr')).toHaveTextContent('Solved')
   })
 })
+
+describe('problems as reviews', () => {
+  const lessonUsing = (id) => content.allLessons().find((l) => l.practice.practice.some((i) => i.type === 'write' && i.problem === id))
+
+  it('the first solve adds exactly one review item; solving again adds no more', async () => {
+    installFakeRunner(allPass)
+    renderAt('/problems/say-hello')
+    await userEvent.click(screen.getByRole('button', { name: 'Submit' }))
+    await screen.findByText('All 1 tests passed')
+    await userEvent.click(screen.getByRole('button', { name: 'Submit' }))
+    await screen.findByText('All 1 tests passed')
+    const ids = Object.keys(saved().reviews).filter((id) => id.endsWith('#problem:say-hello'))
+    expect(ids).toEqual([`${lessonUsing('say-hello').id}#problem:say-hello`])
+    expect(saved().reviews[ids[0]].box).toBe(0)
+  })
+
+  function seedReview(code = 'def say_hello():\n    return "old answer"\n') {
+    const itemId = `${lessonUsing('say-hello').id}#problem:say-hello`
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        version: 1,
+        lessons: {},
+        problems: { 'say-hello': { status: 'solved', code, solvedWithoutHints: true, hintsUsed: 0 } },
+        reviews: { [itemId]: { lessonId: lessonUsing('say-hello').id, box: 1, due: '2000-01-01' } },
+        reviewLog: {},
+        streak: { last: null, count: 0 },
+        settings: {},
+      }),
+    )
+    return { itemId, code }
+  }
+
+  it('review mode starts from the starter code, not your saved answer', () => {
+    installFakeRunner(allPass)
+    const { itemId } = seedReview()
+    renderAt(`/problems/say-hello?review=${encodeURIComponent(itemId)}`)
+    expect(screen.getByText('Review: solve it again from scratch')).toBeInTheDocument()
+    expect(screen.getByLabelText('Your solution')).toHaveValue(problem.starter)
+  })
+
+  it('passing in review mode moves the item up and keeps your saved answer', async () => {
+    installFakeRunner(allPass)
+    const { itemId, code } = seedReview()
+    renderAt(`/problems/say-hello?review=${encodeURIComponent(itemId)}`)
+    await userEvent.type(screen.getByLabelText('Your solution'), '# new')
+    await userEvent.click(screen.getByRole('button', { name: 'Submit' }))
+    await screen.findByText('All 1 tests passed')
+    expect(saved().reviews[itemId].box).toBe(2)
+    expect(saved().problems['say-hello'].code).toBe(code)
+    expect(screen.getByRole('link', { name: 'Back to Review' })).toHaveAttribute('href', '/review')
+  })
+
+  it('opening the solution in review mode rates it Again', async () => {
+    installFakeRunner(oneFail)
+    const { itemId } = seedReview()
+    renderAt(`/problems/say-hello?review=${encodeURIComponent(itemId)}`)
+    await userEvent.click(screen.getByRole('button', { name: 'Show solution' }))
+    expect(saved().reviews[itemId].box).toBe(0)
+    expect(screen.getByText(/return "Hello, PyPath!"/)).toBeInTheDocument()
+  })
+})

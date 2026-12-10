@@ -1,0 +1,24 @@
+questions:
+  - q: A list has 10 items. How many windows of size 4 are there?
+    choices: ["6", "7", "10"]
+    answer: 1
+    why: n - k + 1 = 10 - 4 + 1 = 7.
+  - q: Sliding the window right by one, which item leaves (the new one is nums[i])?
+    choices: ["nums[i - 1]", "nums[i - k]", "nums[k]"]
+    answer: 1
+    why: The window holds the k items ending at i, so the one k places back drops out.
+  - q: Why not start best at 0 when looking for the biggest window total?
+    choices: ["All totals might be negative", "0 is not a number", "It's slower"]
+    answer: 0
+    why: Start from a real window's total so negative answers come out right.
+  - q: Time of the sliding fixed window for all windows?
+    choices: ["O(n × k)", "O(n)", "O(k)"]
+    answer: 1
+    why: Each step does one add and one subtract.
+flashcards:
+  - front: Update rule for a fixed-size window total?
+    back: total += nums[i] - nums[i - k] (one in, one out).
+  - front: How many windows of size k in a list of n?
+    back: n - k + 1
+  - front: Fixed window vs re-summing each window?
+    back: Sliding is O(n); re-summing with sum(nums[i:i + k]) is O(n × k).

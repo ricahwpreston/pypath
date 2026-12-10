@@ -1,0 +1,24 @@
+questions:
+  - q: "a = [1, 2]; b = a; b.append(3). What is a now?"
+    choices: ["[1, 2]", "[1, 2, 3]", "An error"]
+    answer: 1
+    why: a and b are two names for the same list, so the append shows through both.
+  - q: What does nums.sort() return?
+    choices: ["The sorted list", "None", "A copy of nums"]
+    answer: 1
+    why: sort changes the list in place and returns None. sorted(nums) is the one that returns a new list.
+  - q: Inside a function, which line changes the caller's list?
+    choices: ["nums = [0, 0]", "nums[0] = 0", "x = nums[0]; x = 0"]
+    answer: 1
+    why: Assigning to nums[0] changes the shared list. The others only change local names.
+  - q: In the write-index pattern, what is true about nums[:write] at every moment?
+    choices: ["It holds the items kept so far, in order", "It is always empty", "It holds the items that were removed"]
+    answer: 0
+    why: Each kept item is written at position write, then write moves forward.
+flashcards:
+  - front: Does passing a list to a function copy it?
+    back: No. The parameter is another name for the same list, so in-place changes are seen by the caller.
+  - front: How do you make a real copy of a list?
+    back: nums[:] or list(nums).
+  - front: Write-index pattern for keeping some items in place?
+    back: write = 0; for each kept item, nums[write] = item and write += 1. The answer is nums[:write].

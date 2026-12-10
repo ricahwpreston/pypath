@@ -1,0 +1,74 @@
+practice:
+  - type: predict
+    code: |
+      stack = []
+      for ch in "(()":
+          if ch == "(":
+              stack.append(ch)
+          else:
+              stack.pop()
+      print(len(stack))
+    answer: |
+      1
+  - type: fill
+    prompt: |
+      `max_depth` returns how deeply round brackets are nested, like `max_depth("(()(()))")` = 3. Instead of a real stack, it keeps the stack's **size** in `depth`. Replace ____ with what happens to `depth` on ")".
+    code: |
+      def max_depth(text):
+          depth = 0
+          deepest = 0
+          for ch in text:
+              if ch == "(":
+                  depth += 1
+                  deepest = max(deepest, depth)
+              elif ch == ")":
+                  ____
+          return deepest
+    tests: |
+      check(max_depth("(()(()))"), 3)
+      check(max_depth("()()"), 1)
+      check(max_depth("a"), 0)
+      check(max_depth("(1+(2*3)+((8)/4))+1"), 3)
+    solution: |
+      def max_depth(text):
+          depth = 0
+          deepest = 0
+          for ch in text:
+              if ch == "(":
+                  depth += 1
+                  deepest = max(deepest, depth)
+              elif ch == ")":
+                  depth -= 1
+          return deepest
+  - type: fix
+    prompt: |
+      `parens_ok` checks a string of round brackets only. It says "((" is fine. Find the missing check.
+    code: |
+      def parens_ok(text):
+          stack = []
+          for ch in text:
+              if ch == "(":
+                  stack.append(ch)
+              else:
+                  if not stack:
+                      return False
+                  stack.pop()
+          return True
+    tests: |
+      check(parens_ok("(())"), True)
+      check(parens_ok("(("), False)
+      check(parens_ok(")("), False)
+      check(parens_ok(""), True)
+    solution: |
+      def parens_ok(text):
+          stack = []
+          for ch in text:
+              if ch == "(":
+                  stack.append(ch)
+              else:
+                  if not stack:
+                      return False
+                  stack.pop()
+          return not stack
+  - type: write
+    problem: valid-brackets

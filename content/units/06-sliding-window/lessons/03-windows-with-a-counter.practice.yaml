@@ -1,0 +1,83 @@
+practice:
+  - type: predict
+    code: |
+      counts = {"a": 2, "b": 1}
+      counts["b"] -= 1
+      if counts["b"] == 0:
+          del counts["b"]
+      counts["c"] = counts.get("c", 0) + 1
+      print(counts, len(counts))
+    answer: |
+      {'a': 2, 'c': 1} 2
+  - type: fill
+    prompt: |
+      `longest_two_kinds` returns the length of the longest piece of `s` with at most 2 different characters. Replace ____ with the condition that means the window must shrink.
+    code: |
+      def longest_two_kinds(s):
+          counts = {}
+          left = 0
+          best = 0
+          for right, ch in enumerate(s):
+              counts[ch] = counts.get(ch, 0) + 1
+              while ____:
+                  out = s[left]
+                  counts[out] -= 1
+                  if counts[out] == 0:
+                      del counts[out]
+                  left += 1
+              best = max(best, right - left + 1)
+          return best
+    tests: |
+      check(longest_two_kinds("eceba"), 3)
+      check(longest_two_kinds("ccaabbb"), 5)
+      check(longest_two_kinds(""), 0)
+      check(longest_two_kinds("aaaa"), 4)
+    solution: |
+      def longest_two_kinds(s):
+          counts = {}
+          left = 0
+          best = 0
+          for right, ch in enumerate(s):
+              counts[ch] = counts.get(ch, 0) + 1
+              while len(counts) > 2:
+                  out = s[left]
+                  counts[out] -= 1
+                  if counts[out] == 0:
+                      del counts[out]
+                  left += 1
+              best = max(best, right - left + 1)
+          return best
+  - type: fix
+    prompt: |
+      Same task as before: longest piece with at most 2 different characters. This version never removes letters whose count drops to 0, so `len(counts)` never goes down and it crashes. Fix it.
+    code: |
+      def longest_two_kinds(s):
+          counts = {}
+          left = 0
+          best = 0
+          for right, ch in enumerate(s):
+              counts[ch] = counts.get(ch, 0) + 1
+              while len(counts) > 2:
+                  counts[s[left]] -= 1
+                  left += 1
+              best = max(best, right - left + 1)
+          return best
+    tests: |
+      check(longest_two_kinds("eceba"), 3)
+      check(longest_two_kinds("abc"), 2)
+    solution: |
+      def longest_two_kinds(s):
+          counts = {}
+          left = 0
+          best = 0
+          for right, ch in enumerate(s):
+              counts[ch] = counts.get(ch, 0) + 1
+              while len(counts) > 2:
+                  counts[s[left]] -= 1
+                  if counts[s[left]] == 0:
+                      del counts[s[left]]
+                  left += 1
+              best = max(best, right - left + 1)
+          return best
+  - type: write
+    problem: longest-no-repeat

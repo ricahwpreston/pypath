@@ -1,0 +1,18 @@
+questions:
+  - q: What does ",".isalnum() return?
+    choices: ["True", "False"]
+    answer: 1
+    why: isalnum is True only for letters and digits.
+  - q: Why do the skip loops need left < right?
+    choices: ["So the pointers can't run past each other on symbol-only text", "To make it faster", "Python requires it"]
+    answer: 0
+    why: On a string like "?!", without the check, left keeps moving off the end.
+  - q: Extra space of the two-pointer palindrome check?
+    choices: ["O(1)", "O(n)", "O(n²)"]
+    answer: 0
+    why: It reads the original string in place with two indexes.
+flashcards:
+  - front: Palindrome check ignoring case and symbols, in O(1) space?
+    back: Two pointers from both ends; skip non-isalnum characters; compare .lower(); move inward.
+  - front: Quick (O(n) space) palindrome check after cleaning?
+    back: cleaned == cleaned[::-1]

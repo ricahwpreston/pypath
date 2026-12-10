@@ -1,0 +1,7 @@
+title: Two pointers
+summary: Two indexes that move through a list together, from both ends or at different speeds. It replaces many nested loops with a single pass and often needs no extra memory at all.
+goals:
+  - Walk inward from both ends to reverse or compare a list in place.
+  - Use a slow and a fast pointer to keep some items and drop others in place.
+  - Use the sorted order of a list to decide which pointer to move.
+  - Check palindromes while skipping characters that don't count.

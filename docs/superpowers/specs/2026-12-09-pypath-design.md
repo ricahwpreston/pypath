@@ -317,14 +317,13 @@ Visual style, component structure, exact file names, wording of lessons within t
 **Look and feel**
 - References: **Duolingo** (progress that feels rewarding) and the **Muro construction template** (near-black background, large light-weight headings, one bright yellow accent, dark panels with thin borders, small bracketed nav labels).
 - Both light and dark themes, **dark by default**. Serif for lesson text, monospace for code.
-- Builder showed 3 visual directions on the "PyPath visual directions" canvas (https://claude.ai/artifact/NbcQxyvF4qyxdfMwAYESMC). **Owner picked C, "Bright path"**:
-  - Deep navy ground `#111C27`, panels `#172534`, borders `#2A3B4C`, text `#EAF1F7`, muted text `#9FB3C6`.
-  - Accent green `#5FD397` (pressed shade `#2A7C53`), amber `#FFB648` for streak/goal and "Practicing", blue `#9EC5F0` for review actions.
-  - Fonts: **Nunito** (UI, 700–900 for headings, uppercase button labels), **Literata** (lesson body text, the serif), **Fira Code** (code).
-  - Chunky buttons with a solid bottom shadow that shows they can be pressed; 14–18 px rounded corners; 2 px borders.
-  - Unit lessons shown as a winding path of circles (done = green check, current = larger with its card, upcoming = grey number), with the mastery level in words next to each.
-  - Today page: path on the left, "Today's goal", "Reviews due" and a small "Predict the output" warm-up on the right.
-  - A light theme is derived from the same palette; dark stays the default.
+- Builder showed 3 visual directions on the "PyPath visual directions" canvas (https://claude.ai/artifact/NbcQxyvF4qyxdfMwAYESMC). The owner first picked C, "Bright path"; on 2026-12-10 she switched to **A, "Workshop"**, which the site now uses:
+  - Near-black ground `#0B0B0C`, panels `#141416`, thin 1 px borders `#26262A`, text `#F2F2F0`, muted text `#A3A3A8`.
+  - One accent, yellow `#F5C518` (main buttons, progress bars, the current unit); green `#7DD3A0` only for "Mastered", blue `#7AB8FF` for "Proficient".
+  - Fonts: **Space Grotesk** (interface; large light-weight headings), **Source Serif 4** (lesson reading text), **JetBrains Mono** (code, small labels and dates).
+  - Flat buttons (yellow fill for the main action, yellow outline for review); 10–14 px rounded corners; the current page in the nav reads "[ Today ]".
+  - Today page: date and a big greeting, a "continue" card beside the review count, then "Your path" (every unit with lessons done and its level) beside "Today's goal" and "Code you'll see today".
+  - A light theme uses the same layout with a dark-gold accent; dark stays the default.
 
 **Design rules from the owner (adapted to PyPath)**
 1. Each page starts from what the learner came to do. Home's job is "continue my lesson / do today's reviews", so those sit at the top.

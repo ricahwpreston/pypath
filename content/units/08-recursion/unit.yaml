@@ -1,0 +1,7 @@
+title: Recursion
+summary: A function that solves a problem by calling itself on a smaller version of the same problem. It's the key to trees, graphs, backtracking and dynamic programming later on, so this unit builds it slowly, with the call stack visible at every step.
+goals:
+  - Write a recursive function with a base case and a recursive case that shrinks the problem.
+  - Follow the call stack to see what each call is waiting for.
+  - Turn simple recursion into a loop, and know when each one fits better.
+  - Make slow recursion fast by remembering answers (memoization).

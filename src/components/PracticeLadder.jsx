@@ -17,8 +17,18 @@ const KIND_LABELS = {
 }
 
 const sameOutput = (a, b) =>
-  a.replace(/\r/g, '').replace(/\s+$/g, '').split('\n').map((l) => l.trimEnd()).join('\n') ===
-  b.replace(/\r/g, '').replace(/\s+$/g, '').split('\n').map((l) => l.trimEnd()).join('\n')
+  a
+    .replace(/\r/g, '')
+    .replace(/\s+$/g, '')
+    .split('\n')
+    .map((l) => l.trimEnd())
+    .join('\n') ===
+  b
+    .replace(/\r/g, '')
+    .replace(/\s+$/g, '')
+    .split('\n')
+    .map((l) => l.trimEnd())
+    .join('\n')
 
 function PredictRung({ item, onPass }) {
   const { status, run, retry } = useRunner()
@@ -50,11 +60,15 @@ function PredictRung({ item, onPass }) {
         onChange={(e) => setGuess(e.target.value)}
       />
       <div className="code-block-actions">
-        <button type="button" className="btn btn-primary" onClick={check} disabled={!guess.trim() || status === 'failed'}>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={check}
+          disabled={!guess.trim() || status === 'failed'}
+        >
           Check my guess
         </button>
       </div>
-      <RunnerStatus status={status} onRetry={retry} />
       {result && (
         <div className="code-output" aria-live="polite">
           <p className={result.match ? 'test-summary is-right' : 'test-summary is-wrong'}>
@@ -96,7 +110,6 @@ function CodeRung({ item, onPass }) {
           </button>
         )}
       </div>
-      <RunnerStatus status={status} onRetry={retry} />
       <TestResults result={result} />
     </>
   )
@@ -106,34 +119,41 @@ export default function PracticeLadder({ lesson, problemById }) {
   const { progress, update } = useProgress()
   const items = lesson.practice.practice
   const ladder = progress.lessons[lesson.id]?.ladder || {}
+  const { status, retry } = useRunner()
 
   return (
-    <ol className="ladder">
-      {items.map((item, index) => {
-        const problem = item.type === 'write' ? problemById[item.problem] : null
-        const passed = item.type === 'write' ? progress.problems[item.problem]?.status === 'solved' : Boolean(ladder[index])
-        const pass = () => update((p) => markLadderPassed(p, lesson.id, index, items.length))
-        return (
-          <li key={index} className="ladder-rung" data-rung={String(index)}>
-            <div className="ladder-rung-head">
-              <h3>
-                Rung {index + 1}: {KIND_LABELS[item.type]}
-              </h3>
-              <span className={passed ? 'rung-status is-passed' : 'rung-status'}>{passed ? 'Passed' : 'Not passed yet'}</span>
-            </div>
-            {item.type === 'predict' && <PredictRung item={item} onPass={pass} />}
-            {(item.type === 'fill' || item.type === 'fix') && <CodeRung item={item} onPass={pass} />}
-            {item.type === 'write' && problem && (
-              <p>
-                Solve a full problem on your own.{' '}
-                <Link to={`/problems/${problem.id}`} aria-label={`Open problem: ${problem.title}`}>
-                  {problem.title}
-                </Link>
-              </p>
-            )}
-          </li>
-        )
-      })}
-    </ol>
+    <>
+      <RunnerStatus status={status} onRetry={retry} />
+      <ol className="ladder">
+        {items.map((item, index) => {
+          const problem = item.type === 'write' ? problemById[item.problem] : null
+          const passed =
+            item.type === 'write' ? progress.problems[item.problem]?.status === 'solved' : Boolean(ladder[index])
+          const pass = () => update((p) => markLadderPassed(p, lesson.id, index, items.length))
+          return (
+            <li key={index} className="ladder-rung" data-rung={String(index)}>
+              <div className="ladder-rung-head">
+                <h3>
+                  Rung {index + 1}: {KIND_LABELS[item.type]}
+                </h3>
+                <span className={passed ? 'rung-status is-passed' : 'rung-status'}>
+                  {passed ? 'Passed' : 'Not passed yet'}
+                </span>
+              </div>
+              {item.type === 'predict' && <PredictRung item={item} onPass={pass} />}
+              {(item.type === 'fill' || item.type === 'fix') && <CodeRung item={item} onPass={pass} />}
+              {item.type === 'write' && problem && (
+                <p>
+                  Solve a full problem on your own.{' '}
+                  <Link to={`/problems/${problem.id}`} aria-label={`Open problem: ${problem.title}`}>
+                    {problem.title}
+                  </Link>
+                </p>
+              )}
+            </li>
+          )
+        })}
+      </ol>
+    </>
   )
 }

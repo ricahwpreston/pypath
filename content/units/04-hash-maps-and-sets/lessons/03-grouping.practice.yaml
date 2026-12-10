@@ -1,0 +1,53 @@
+practice:
+  - type: predict
+    code: |
+      from collections import defaultdict
+      d = defaultdict(int)
+      d["x"] += 2
+      print(d["x"], d["y"])
+      print(len(d))
+    answer: |
+      2 0
+      2
+  - type: fill
+    prompt: |
+      `group_by_length` groups words by how many letters they have. Replace ____ with the key.
+    code: |
+      from collections import defaultdict
+
+      def group_by_length(words):
+          groups = defaultdict(list)
+          for w in words:
+              groups[____].append(w)
+          return dict(groups)
+    tests: |
+      check(group_by_length(["hi", "yo", "hey"]), {2: ["hi", "yo"], 3: ["hey"]})
+      check(group_by_length([]), {})
+    solution: |
+      from collections import defaultdict
+
+      def group_by_length(words):
+          groups = defaultdict(list)
+          for w in words:
+              groups[len(w)].append(w)
+          return dict(groups)
+  - type: fix
+    prompt: |
+      `group_by_first_letter` crashes with KeyError on the first word. Fix it (either `defaultdict` or `setdefault` is fine).
+    code: |
+      def group_by_first_letter(words):
+          groups = {}
+          for w in words:
+              groups[w[0]].append(w)
+          return groups
+    tests: |
+      check(group_by_first_letter(["ant", "bee", "ape"]), {"a": ["ant", "ape"], "b": ["bee"]})
+      check(group_by_first_letter([]), {})
+    solution: |
+      def group_by_first_letter(words):
+          groups = {}
+          for w in words:
+              groups.setdefault(w[0], []).append(w)
+          return groups
+  - type: write
+    problem: group-anagrams

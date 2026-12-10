@@ -23,7 +23,7 @@ Each has a video (checked to exist and match), a diagram, a step-through, a Run 
 5. **Write the ladder**: a `predict`, a `fill`, a `fix` (each `fill`/`fix` needs `tests` and a `solution`), and a `write` that names a problem id.
 6. **Check it**:
    - `npm test` checks the structure.
-   - `npm run test:py` runs your answer keys through real Python.
+   - `npm run test:py` runs your answer keys through real Python, and also every `python run` and `python step` example in the lessons (each must run without an error and print something). Answers must finish within 2 seconds, so they're safely inside the browser's 5-second limit. A starter that's correct but too slow counts as "not passing", which is fine: that's the lesson.
    - `npx playwright test e2e/all-lessons.spec.js` opens every lesson in Chrome and checks the diagrams draw.
 
 ## Drawing clear diagrams

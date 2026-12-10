@@ -1,30 +1,29 @@
 import { useEffect, useId, useState } from 'react'
-import mermaid from 'mermaid'
 import { useProgress } from '../progress/ProgressContext.jsx'
 
 // Diagram colors that match the site's theme.
 const DARK = {
   fontSize: '16px',
-  background: '#172534',
-  primaryColor: '#111C27',
-  primaryBorderColor: '#5FD397',
-  primaryTextColor: '#EAF1F7',
-  secondaryColor: '#16302A',
-  tertiaryColor: '#172534',
-  lineColor: '#9FB3C6',
-  textColor: '#EAF1F7',
-  edgeLabelBackground: '#172534',
+  background: '#141416',
+  primaryColor: '#1B1B1E',
+  primaryBorderColor: '#F5C518',
+  primaryTextColor: '#F2F2F0',
+  secondaryColor: '#241F0C',
+  tertiaryColor: '#141416',
+  lineColor: '#A3A3A8',
+  textColor: '#F2F2F0',
+  edgeLabelBackground: '#141416',
 }
 const LIGHT = {
   fontSize: '16px',
   background: '#FFFFFF',
-  primaryColor: '#F6F9FC',
-  primaryBorderColor: '#1E8F5A',
-  primaryTextColor: '#10202F',
-  secondaryColor: '#E3F5EC',
+  primaryColor: '#FAFAF7',
+  primaryBorderColor: '#7A5C00',
+  primaryTextColor: '#121214',
+  secondaryColor: '#FBF3D0',
   tertiaryColor: '#FFFFFF',
-  lineColor: '#4F6478',
-  textColor: '#10202F',
+  lineColor: '#55555C',
+  textColor: '#121214',
   edgeLabelBackground: '#FFFFFF',
 }
 
@@ -38,15 +37,25 @@ export default function Mermaid({ chart }) {
 
   useEffect(() => {
     let cancelled = false
-    mermaid.initialize({
-      startOnLoad: false,
-      theme: 'base',
-      fontFamily: 'Nunito, sans-serif',
-      flowchart: { useMaxWidth: false, htmlLabels: true, wrappingWidth: 280, nodeSpacing: 36, rankSpacing: 48, padding: 14 },
-      themeVariables: theme === 'light' ? LIGHT : DARK,
-    })
-    mermaid
-      .render(id, chart)
+    // Mermaid is big, so it's downloaded only when a page has a diagram.
+    import('mermaid')
+      .then(({ default: mermaid }) => {
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: 'base',
+          fontFamily: "'Space Grotesk', sans-serif",
+          flowchart: {
+            useMaxWidth: false,
+            htmlLabels: true,
+            wrappingWidth: 280,
+            nodeSpacing: 36,
+            rankSpacing: 48,
+            padding: 14,
+          },
+          themeVariables: theme === 'light' ? LIGHT : DARK,
+        })
+        return mermaid.render(id, chart)
+      })
       .then(({ svg: out }) => {
         if (!cancelled) setSvg(out)
       })

@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { loadContent, lessonMeta } from '../content/loadContent.js'
 import { useProgress } from '../progress/ProgressContext.jsx'
 import { lessonMastery, unitMastery, nextLesson } from '../progress/mastery.js'
@@ -9,6 +10,12 @@ export default function Roadmap() {
   const content = loadContent()
   const { progress } = useProgress()
   const upNext = nextLesson(content, progress)
+  const { hash } = useLocation()
+
+  // A link like /roadmap#unit-03-arrays-and-strings opens at that unit.
+  useEffect(() => {
+    if (hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView()
+  }, [hash])
 
   return (
     <main className="page roadmap">

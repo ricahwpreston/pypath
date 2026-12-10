@@ -3,3 +3,10 @@ units:
   - 00-start-here
   - 01-python-basics
   - 02-efficiency
+  - 03-arrays-and-strings
+  - 04-hash-maps-and-sets
+  - 05-two-pointers
+  - 06-sliding-window
+  - 07-stacks-and-queues
+  - 08-recursion
+  - 09-sorting-and-binary-search

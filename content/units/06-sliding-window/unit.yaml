@@ -1,0 +1,6 @@
+title: Sliding window
+summary: For questions about consecutive items (subarrays and substrings), keep a "window" that slides along the list and update it as items enter and leave, instead of re-checking every possible piece from scratch.
+goals:
+  - Slide a fixed-size window, updating its total in O(1) per step.
+  - Grow a window on the right and shrink it on the left to find the longest or shortest piece that follows a rule.
+  - Track what's inside a window with a set or a counter.

@@ -1,11 +1,11 @@
 .site-header {
-  border-bottom: var(--border-w) solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .site-header-inner {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 12px 24px;
+  padding: 14px 24px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -13,30 +13,40 @@
 }
 
 .logo {
-  font-size: 26px;
-  font-weight: 900;
-  letter-spacing: -0.5px;
-  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
   text-decoration: none;
+}
+
+.logo-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 500 13px/1 var(--font-code);
 }
 
 .main-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 2px 8px;
 }
 
 .nav-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 8px 16px;
-  border: var(--border-w) solid transparent;
-  border-radius: 12px;
+  padding: 8px 6px;
   font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
   color: var(--muted);
   text-decoration: none;
 }
@@ -45,22 +55,65 @@
   color: var(--text);
 }
 
+/* The current page reads "[ Today ]". */
 .nav-link[aria-current='page'] {
-  color: var(--accent);
-  background: var(--accent-soft);
-  border-color: var(--accent-press);
+  color: var(--text);
+}
+
+.nav-link[aria-current='page']::before {
+  content: '[\00a0';
+}
+
+.nav-link[aria-current='page']::after {
+  content: '\00a0]';
+}
+
+.nav-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-streak {
+  font: 400 13px/1 var(--font-code);
+  color: var(--muted);
 }
 
 .theme-toggle {
-  margin-left: auto;
   width: 44px;
   height: 44px;
-  border-radius: 12px;
-  border: var(--border-w) solid var(--border);
+  border-radius: 22px;
+  border: 1px solid var(--border);
   background: var(--panel);
   color: var(--text);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+}
+
+.nav-count {
+  margin-left: 6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 500 12px/20px var(--font-code);
+  text-align: center;
+}
+
+
+/* On phones: logo and theme button on one line, the page links below. */
+@media (max-width: 720px) {
+  .nav-end {
+    order: 2;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+  }
 }

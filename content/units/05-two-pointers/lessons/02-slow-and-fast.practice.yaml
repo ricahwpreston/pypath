@@ -1,0 +1,60 @@
+practice:
+  - type: predict
+    code: |
+      nums = [0, 5, 0, 7]
+      slow = 0
+      for fast in range(len(nums)):
+          if nums[fast] != 0:
+              nums[slow] = nums[fast]
+              slow += 1
+      print(slow)
+      print(nums)
+    answer: |
+      2
+      [5, 7, 0, 7]
+  - type: fill
+    prompt: |
+      `remove_value` removes every copy of `val` in place and returns how many items are kept. Replace ____ with the condition for keeping `nums[fast]`.
+    code: |
+      def remove_value(nums, val):
+          slow = 0
+          for fast in range(len(nums)):
+              if ____:
+                  nums[slow] = nums[fast]
+                  slow += 1
+          return slow
+    tests: |
+      nums = [3, 2, 2, 3]; k = remove_value(nums, 3); check((k, nums[:k]), (2, [2, 2]))
+      nums = [1]; k = remove_value(nums, 1); check(k, 0)
+      nums = []; check(remove_value(nums, 5), 0)
+    solution: |
+      def remove_value(nums, val):
+          slow = 0
+          for fast in range(len(nums)):
+              if nums[fast] != val:
+                  nums[slow] = nums[fast]
+                  slow += 1
+          return slow
+  - type: fix
+    prompt: |
+      `keep_positives` should move the positive numbers to the front in place and return how many there are. It returns the right count but the front of the list is wrong. Find the missing step.
+    code: |
+      def keep_positives(nums):
+          slow = 0
+          for fast in range(len(nums)):
+              if nums[fast] > 0:
+                  slow += 1
+          return slow
+    tests: |
+      nums = [-1, 4, 0, 6]; k = keep_positives(nums); check((k, nums[:k]), (2, [4, 6]))
+      nums = [2, 3]; k = keep_positives(nums); check(nums[:k], [2, 3])
+    solution: |
+      def keep_positives(nums):
+          slow = 0
+          for fast in range(len(nums)):
+              if nums[fast] > 0:
+                  nums[slow] = nums[fast]
+                  slow += 1
+          return slow
+  - type: write
+    problem: remove-duplicates-sorted

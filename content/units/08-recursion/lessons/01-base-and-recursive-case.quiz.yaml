@@ -1,0 +1,24 @@
+questions:
+  - q: What is the job of the base case?
+    choices: ["To stop the calls with a direct answer", "To make the problem bigger", "To print the result"]
+    answer: 0
+    why: Without it, the function would keep calling itself forever.
+  - q: Which recursive call makes progress toward a base case of n == 0?
+    choices: ["f(n)", "f(n + 1)", "f(n - 1)"]
+    answer: 2
+    why: Each call gets 1 closer to 0.
+  - q: "def g(n): if n <= 0: return 0; g(n - 1). What does g(3) return?"
+    choices: ["0", "None", "3"]
+    answer: 1
+    why: The recursive line doesn't say return, so for n = 3 the function ends without returning anything.
+  - q: What happens if the base case is never reached?
+    choices: ["Python returns 0", "A RecursionError", "The program speeds up"]
+    answer: 1
+    why: Python allows about 1000 calls inside calls before it stops with a RecursionError.
+flashcards:
+  - front: Two parts of every recursive function?
+    back: A base case (smallest input, direct answer) and a recursive case (call yourself on a smaller input and use the answer).
+  - front: Three questions for writing recursion?
+    back: What's the smallest input? How do I make it smaller? Trusting the smaller call, how do I build my answer?
+  - front: What does RecursionError usually mean?
+    back: The base case is missing, never reached, or the problem isn't getting smaller.

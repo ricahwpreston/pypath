@@ -1,0 +1,38 @@
+practice:
+  - type: predict
+    code: |
+      print("-".join(["a", "b", "c"]))
+      print("".join(["x", "y"]))
+      print(len("  one  two ".split()))
+    answer: |
+      a-b-c
+      xy
+      2
+  - type: fill
+    prompt: |
+      Replace ____ so `snake_case` turns a list of words into one lowercase string with `_` between the words, using `join`.
+    code: |
+      def snake_case(words):
+          return ____
+    tests: |
+      check(snake_case(["Total", "Score"]), "total_score")
+      check(snake_case(["x"]), "x")
+      check(snake_case([]), "")
+    solution: |
+      def snake_case(words):
+          return "_".join(w.lower() for w in words)
+  - type: fix
+    prompt: |
+      `show_scores` should return the scores separated by " | ", like `"90 | 85"`. It crashes with a TypeError. Fix it.
+    code: |
+      def show_scores(scores):
+          return " | ".join(scores)
+    tests: |
+      check(show_scores([90, 85]), "90 | 85")
+      check(show_scores([7]), "7")
+      check(show_scores([]), "")
+    solution: |
+      def show_scores(scores):
+          return " | ".join(str(s) for s in scores)
+  - type: write
+    problem: reverse-words

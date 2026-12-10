@@ -1,0 +1,48 @@
+practice:
+  - type: predict
+    code: |
+      from collections import Counter
+      c = Counter("aab")
+      print(c["a"], c["z"])
+      print(c.most_common(1))
+    answer: |
+      2 0
+      [('a', 2)]
+  - type: fill
+    prompt: |
+      Replace ____ so `count_words` returns a dict of how many times each word appears, using a plain dict and `get`.
+    code: |
+      def count_words(words):
+          counts = {}
+          for w in words:
+              counts[w] = ____
+          return counts
+    tests: |
+      check(count_words(["hi", "yo", "hi"]), {"hi": 2, "yo": 1})
+      check(count_words([]), {})
+    solution: |
+      def count_words(words):
+          counts = {}
+          for w in words:
+              counts[w] = counts.get(w, 0) + 1
+          return counts
+  - type: fix
+    prompt: |
+      `count_letters` crashes with KeyError on the very first letter. Fix it so it still uses a plain dict.
+    code: |
+      def count_letters(text):
+          counts = {}
+          for ch in text:
+              counts[ch] += 1
+          return counts
+    tests: |
+      check(count_letters("aba"), {"a": 2, "b": 1})
+      check(count_letters(""), {})
+    solution: |
+      def count_letters(text):
+          counts = {}
+          for ch in text:
+              counts[ch] = counts.get(ch, 0) + 1
+          return counts
+  - type: write
+    problem: valid-anagram

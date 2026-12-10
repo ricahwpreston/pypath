@@ -6,6 +6,19 @@ import { addDays } from '../lib/dates.js'
 
 export const STORAGE_KEY = 'pypath-progress'
 export const IMPORT_ERROR = "That file isn't a PyPath progress file. Your current progress was kept."
+export const STORAGE_BLOCKED = "Your browser is blocking storage, so progress won't be saved after you close this tab."
+
+// Some browsers (private mode, strict privacy settings) throw as soon as you
+// touch localStorage. Returns null then, and progress lives in memory only.
+export function safeStorage() {
+  try {
+    const storage = window.localStorage
+    storage.getItem(STORAGE_KEY)
+    return storage
+  } catch {
+    return null
+  }
+}
 
 export function defaultProgress() {
   return {
@@ -16,6 +29,8 @@ export function defaultProgress() {
     problems: {},
     // itemId -> { lessonId, box, due }
     reviews: {},
+    // date -> how many reviews were done that day
+    reviewLog: {},
     streak: { last: null, count: 0 },
     settings: { theme: 'dark', fontSize: 15, name: '', goalWeekday: 60, goalSaturday: 180 },
   }
@@ -42,7 +57,8 @@ function withDefaults(value) {
   }
 }
 
-export function loadProgress(storage = window.localStorage) {
+export function loadProgress(storage = safeStorage()) {
+  if (!storage) return defaultProgress()
   let parsed
   try {
     parsed = JSON.parse(storage.getItem(STORAGE_KEY))
@@ -57,7 +73,8 @@ export function loadProgress(storage = window.localStorage) {
   return fallback
 }
 
-export function saveProgress(progress, storage = window.localStorage) {
+export function saveProgress(progress, storage = safeStorage()) {
+  if (!storage) return
   try {
     storage.setItem(STORAGE_KEY, JSON.stringify(progress))
   } catch {

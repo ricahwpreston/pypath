@@ -1,0 +1,24 @@
+questions:
+  - q: In the slow/fast pattern, which pointer looks at every item?
+    choices: ["slow", "fast", "both equally"]
+    answer: 1
+    why: fast moves every step; slow moves only when an item is kept.
+  - q: After the loop, where are the kept items?
+    choices: ["nums[slow:]", "nums[:slow]", "nums[:fast]"]
+    answer: 1
+    why: Every kept item was written at position slow, which then moved forward.
+  - q: Why can slow never overwrite an item fast hasn't read yet?
+    choices: ["slow is always at or behind fast", "Python stops it", "Because the list is sorted"]
+    answer: 0
+    why: slow moves at most once per step of fast, so it never gets ahead.
+  - q: Extra space used by the slow/fast pattern?
+    choices: ["O(n)", "O(1)", "O(log n)"]
+    answer: 1
+    why: It reuses the same list; only two indexes are added.
+flashcards:
+  - front: Slow/fast pointer template?
+    back: "slow = 0; for fast in range(len(nums)): if keep(nums[fast]): nums[slow] = nums[fast]; slow += 1. Kept items are nums[:slow]."
+  - front: Removing duplicates from a sorted list, what's the keep test?
+    back: nums[fast] != nums[slow - 1] (different from the last item kept), starting with slow = 1.
+  - front: What do in-place "remove" problems usually return?
+    back: The count of kept items (slow). The rest of the list doesn't matter.

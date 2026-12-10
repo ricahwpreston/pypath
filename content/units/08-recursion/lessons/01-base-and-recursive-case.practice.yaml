@@ -1,0 +1,46 @@
+practice:
+  - type: predict
+    code: |
+      def f(n):
+          if n == 0:
+              return ""
+          return str(n) + f(n - 1)
+
+      print(f(3))
+    answer: |
+      321
+  - type: fill
+    prompt: |
+      `sum_to(n)` returns 1 + 2 + ... + n using recursion. Replace ____ with the answer for the base case, n = 0.
+    code: |
+      def sum_to(n):
+          if n == 0:
+              return ____
+          return n + sum_to(n - 1)
+    tests: |
+      check(sum_to(0), 0)
+      check(sum_to(4), 10)
+      check(sum_to(1), 1)
+    solution: |
+      def sum_to(n):
+          if n == 0:
+              return 0
+          return n + sum_to(n - 1)
+  - type: fix
+    prompt: |
+      `total(n)` should return 1 + 2 + ... + n, but it never stops calling itself. Fix the recursive call so the problem gets smaller.
+    code: |
+      def total(n):
+          if n == 0:
+              return 0
+          return n + total(n)
+    tests: |
+      check(total(3), 6)
+      check(total(0), 0)
+    solution: |
+      def total(n):
+          if n == 0:
+              return 0
+          return n + total(n - 1)
+  - type: write
+    problem: factorial

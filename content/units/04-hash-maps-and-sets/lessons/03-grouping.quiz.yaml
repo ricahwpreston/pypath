@@ -1,0 +1,24 @@
+questions:
+  - q: What does defaultdict(list) do for a key it hasn't seen?
+    choices: ["Raises KeyError", "Starts it as an empty list", "Returns None"]
+    answer: 1
+    why: The list in defaultdict(list) is called to make the starting value.
+  - q: Which is a valid dict key for grouping anagrams?
+    choices: ["sorted(word)", "''.join(sorted(word))", "list(word)"]
+    answer: 1
+    why: Lists can't be keys. Joining the sorted letters makes a string, which can.
+  - q: '"tea" and "eat" get the same key with "".join(sorted(w)). What is it?'
+    choices: ["'aet'", "'tea'", "'eat'"]
+    answer: 0
+    why: Sorting the letters of either word gives a, e, t.
+  - q: Why can reading groups["zzz"] on a defaultdict surprise you?
+    choices: ["It crashes", "It adds an empty 'zzz' group", "It deletes the dict"]
+    answer: 1
+    why: Any missing key you read gets created. Use "zzz" in groups to check without creating it.
+flashcards:
+  - front: The grouping recipe?
+    back: groups = defaultdict(list); for each item, groups[key(item)].append(item); answer is list(groups.values()).
+  - front: Key that puts anagrams together?
+    back: '"".join(sorted(word)) (or tuple(sorted(word))).'
+  - front: Grouping with a plain dict, no import?
+    back: groups.setdefault(key, []).append(item)

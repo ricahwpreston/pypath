@@ -1,0 +1,26 @@
+questions:
+  - q: What does key=len do in sorted(words, key=len)?
+    choices: ["Sorts the words by their length", "Removes short words", "Counts the words"]
+    answer: 0
+    why: Each word is compared by len(word) instead of alphabetically.
+  - q: Which key sorts pairs by their second item, and by their first item when the second items tie?
+    choices:
+      - "lambda p: p[1]"
+      - "lambda p: (p[1], p[0])"
+      - "lambda p: (p[0], p[1])"
+    answer: 1
+    why: Tuples compare item by item, so the second rule only matters when the first ties.
+  - q: Highest score first, ties by name A to Z. Which key?
+    choices:
+      - "lambda s: (s[1], s[0]) with reverse=True"
+      - "lambda s: (-s[1], s[0])"
+      - "lambda s: -s[0]"
+    answer: 1
+    why: Negating the score flips only that part; names still go A to Z.
+flashcards:
+  - front: Sort by a rule instead of the item itself?
+    back: "sorted(items, key=lambda x: rule(x)). Add reverse=True for biggest first."
+  - front: How do you break ties when sorting?
+    back: Return a tuple from the key, like (main_rule, tie_breaker).
+  - front: One part high-to-low, another low-to-high?
+    back: "Negate the number part, e.g. key=lambda s: (-s.score, s.name)."
