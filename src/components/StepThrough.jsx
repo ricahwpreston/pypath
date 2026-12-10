@@ -26,6 +26,9 @@ export default function StepThrough({ code }) {
   const current = step?.line ?? null
   const isLast = index === steps.length - 1
   const vars = step ? Object.entries(step.vars || {}) : []
+  // Only show the call stack when the code calls its own functions.
+  const usesCalls = steps.some((st) => (st.stack || []).length > 1)
+  const stack = [...(step?.stack || [])].reverse()
 
   return (
     <div className="code-block step-through">
@@ -98,6 +101,23 @@ export default function StepThrough({ code }) {
                 </table>
               )}
             </div>
+            {usesCalls && (
+              <div className="step-panel">
+                <h3 className="step-panel-title">Call stack</h3>
+                {stack.length === 0 ? (
+                  <p className="step-empty">No calls running.</p>
+                ) : (
+                  <ol className="call-stack" aria-label="Call stack">
+                    {stack.map((frame, i) => (
+                      <li key={i} className={i === 0 ? 'call-frame is-top' : 'call-frame'}>
+                        {frame.name === '<module>' ? 'main program' : `${frame.name}()`}, line {frame.line}
+                        {i === 0 && <span className="call-now"> · running now</span>}
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </div>
+            )}
             <div className="step-panel">
               <h3 className="step-panel-title">Printed so far</h3>
               <pre className="code-output-text" data-testid="step-stdout">

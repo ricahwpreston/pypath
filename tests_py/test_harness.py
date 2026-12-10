@@ -84,3 +84,8 @@ def test_run_code_error_keeps_output_so_far():
     assert out["ok"] is False
     assert out["stdout"] == "a\n"
     assert out["error"] == "ZeroDivisionError: division by zero (line 2)"
+
+
+def test_recursion_error_is_explained():
+    out = run_code("def f(n):\n    return f(n + 1)\n\nf(0)\n")
+    assert out["error"].startswith("RecursionError: too many calls inside calls (line 2). Is the base case missing?")

@@ -12,6 +12,7 @@ function plain(value) {
       .map((item) => (Array.isArray(item) ? `${plain(item[0])}: ${plain(item[1])}` : plain(item)))
       .join(', ')
     if (value.type === 'list') return `[${inner}]`
+    if (value.type === 'deque') return `deque([${inner}])`
     if (value.type === 'tuple') return `(${inner})`
     if (value.type === 'set') return `{${inner}}`
     if (value.type === 'dict') return `{${inner}}`
@@ -20,7 +21,7 @@ function plain(value) {
 }
 
 export default function ValueView({ name, value }) {
-  if (value && typeof value === 'object' && (value.type === 'list' || value.type === 'tuple')) {
+  if (value && typeof value === 'object' && (value.type === 'list' || value.type === 'tuple' || value.type === 'deque')) {
     const items = value.items || []
     return (
       <ol className="value-boxes" aria-label={`${name}: ${value.type} of ${items.length} item${items.length === 1 ? '' : 's'}`}>

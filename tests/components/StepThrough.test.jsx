@@ -77,3 +77,45 @@ describe('StepThrough', () => {
     expect(await screen.findByText(/ZeroDivisionError: division by zero \(line 1\)/)).toBeInTheDocument()
   })
 })
+
+describe('StepThrough call stack', () => {
+  it('shows the call stack with the running call on top', async () => {
+    installFakeRunner(() => ({
+      steps: [
+        { line: 6, vars: {}, stdout: '', stack: [{ name: '<module>', line: 6 }] },
+        {
+          line: 2,
+          vars: { n: 1 },
+          stdout: '',
+          stack: [
+            { name: '<module>', line: 6 },
+            { name: 'fact', line: 4 },
+            { name: 'fact', line: 4 },
+            { name: 'fact', line: 2 },
+          ],
+        },
+        { line: null, vars: { result: 6 }, stdout: '', stack: [] },
+      ],
+      error: null,
+      truncated: false,
+    }))
+    render(<StepThrough code={'def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)\n\nresult = fact(3)\n'} />)
+    await userEvent.click(screen.getByRole('button', { name: 'Run steps' }))
+    await screen.findByText('Step 1 of 3')
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }))
+    const stack = screen.getByRole('list', { name: 'Call stack' })
+    const frames = within(stack).getAllByRole('listitem')
+    expect(frames).toHaveLength(4)
+    expect(frames[0]).toHaveTextContent('fact(), line 2')
+    expect(frames[0]).toHaveTextContent('running now')
+    expect(frames[3]).toHaveTextContent('main program, line 6')
+  })
+
+  it('code without function calls shows no call stack panel', async () => {
+    installFakeRunner(() => trace)
+    render(<StepThrough code={code} />)
+    await userEvent.click(screen.getByRole('button', { name: 'Run steps' }))
+    await screen.findByText('Step 1 of 4')
+    expect(screen.queryByRole('list', { name: 'Call stack' })).not.toBeInTheDocument()
+  })
+})

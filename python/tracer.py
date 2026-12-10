@@ -4,6 +4,7 @@ This powers the "Step through it" view. Each step is the state *just before*
 a line runs; a last step with line None shows the state at the end.
 """
 
+import collections
 import contextlib
 import io
 import sys
@@ -24,6 +25,8 @@ def serialize(value, depth=0):
         return value
     if depth >= MAX_DEPTH:
         return {"type": "other", "repr": repr(value)[:80]}
+    if isinstance(value, collections.deque):
+        return {"type": "deque", "items": [serialize(v, depth + 1) for v in value]}
     if isinstance(value, list):
         return {"type": "list", "items": [serialize(v, depth + 1) for v in value]}
     if isinstance(value, tuple):
@@ -48,6 +51,16 @@ def _visible(names):
     }
 
 
+def _stack(frame):
+    """The chain of calls inside the learner's code, outermost first."""
+    frames = []
+    while frame is not None:
+        if frame.f_code.co_filename == CODE_FILE:
+            frames.append({"name": frame.f_code.co_name, "line": frame.f_lineno})
+        frame = frame.f_back
+    return list(reversed(frames))
+
+
 def trace_code(code, max_steps=500):
     out = io.StringIO()
     steps = []
@@ -59,7 +72,14 @@ def trace_code(code, max_steps=500):
         if event == "line":
             if len(steps) >= max_steps:
                 raise _StepLimit()
-            steps.append({"line": frame.f_lineno, "vars": _visible(frame.f_locals), "stdout": out.getvalue()})
+            steps.append(
+                {
+                    "line": frame.f_lineno,
+                    "vars": _visible(frame.f_locals),
+                    "stdout": out.getvalue(),
+                    "stack": _stack(frame),
+                }
+            )
         return local_trace
 
     def global_trace(frame, event, arg):
@@ -81,5 +101,5 @@ def trace_code(code, max_steps=500):
             error = describe_error(exc)
 
     if not truncated and error is None:
-        steps.append({"line": None, "vars": _visible(namespace), "stdout": out.getvalue()})
+        steps.append({"line": None, "vars": _visible(namespace), "stdout": out.getvalue(), "stack": []})
     return {"steps": steps, "error": error, "truncated": truncated}
