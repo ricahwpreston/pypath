@@ -1,0 +1,18 @@
+questions:
+  - q: Why isn't counting brackets enough?
+    choices: ["\"([)]\" has the right counts but is not balanced", "Counting is too slow", "Python can't count characters"]
+    answer: 0
+    why: Brackets must close in the reverse order they opened, and counts ignore order.
+  - q: You read "]" and the top of the stack is "(". What does that mean?
+    choices: ["Not balanced", "Push the ]", "Pop and continue"]
+    answer: 0
+    why: The most recent opener is a round one, so a square closer doesn't match it.
+  - q: The loop finishes without problems. What must still be true for the text to be balanced?
+    choices: ["The stack is empty", "The stack has one item", "The text is even length"]
+    answer: 0
+    why: Anything left on the stack was opened but never closed.
+flashcards:
+  - front: Bracket checking rules?
+    back: Opener → push. Closer → stack must not be empty and top must be its partner; pop. End → stack must be empty.
+  - front: Dict that maps closers to openers?
+    back: 'pairs = {")": "(", "]": "[", "}": "{"}'

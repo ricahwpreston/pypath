@@ -1,0 +1,20 @@
+questions:
+  - q: Ana, Ben and Cy join a queue in that order. Who leaves first?
+    choices: ["Ana", "Cy", "Ben"]
+    answer: 0
+    why: First in, first out.
+  - q: Why use deque instead of a list for a queue?
+    choices: ["popleft() is O(1), while list.pop(0) is O(n)", "Lists can't hold names", "deque sorts the items"]
+    answer: 0
+    why: Removing from the front of a list shifts every other item.
+  - q: "On a deque q, what does q.pop() remove?"
+    choices: ["The front item", "The back item"]
+    answer: 1
+    why: pop works on the right (back) end; popleft works on the front.
+flashcards:
+  - front: Queue operations with deque?
+    back: "from collections import deque; append(x) to join, popleft() to leave, q[0] to peek. All O(1)."
+  - front: What does FIFO mean?
+    back: First in, first out. The oldest item is taken first.
+  - front: How do you keep only recent items in a queue?
+    back: Append each new item; while the front item is too old, popleft().

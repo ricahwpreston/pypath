@@ -1,0 +1,56 @@
+practice:
+  - type: predict
+    code: |
+      stack = []
+      stack.append("a")
+      stack.append("b")
+      stack.append("c")
+      print(stack.pop(), stack.pop())
+      print(stack, stack[-1])
+    answer: |
+      c b
+      ['a'] a
+  - type: fill
+    prompt: |
+      `undo_all` takes a list of actions where "undo" removes the most recent action still kept. Return the actions that are left. Replace ____ with the stack operation for an undo.
+    code: |
+      def undo_all(actions):
+          kept = []
+          for a in actions:
+              if a == "undo":
+                  if kept:
+                      ____
+              else:
+                  kept.append(a)
+          return kept
+    tests: |
+      check(undo_all(["type", "bold", "undo"]), ["type"])
+      check(undo_all(["undo"]), [])
+      check(undo_all(["a", "b", "undo", "c"]), ["a", "c"])
+    solution: |
+      def undo_all(actions):
+          kept = []
+          for a in actions:
+              if a == "undo":
+                  if kept:
+                      kept.pop()
+              else:
+                  kept.append(a)
+          return kept
+  - type: fix
+    prompt: |
+      `peek` should return the top of the stack (the most recently added item), or None if the stack is empty. It returns the bottom instead, and crashes on an empty stack. Fix it.
+    code: |
+      def peek(stack):
+          return stack[0]
+    tests: |
+      check(peek([1, 2, 3]), 3)
+      check(peek(["x"]), "x")
+      check(peek([]), None)
+    solution: |
+      def peek(stack):
+          if not stack:
+              return None
+          return stack[-1]
+  - type: write
+    problem: eval-rpn

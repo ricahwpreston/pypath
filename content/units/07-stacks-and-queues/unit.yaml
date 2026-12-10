@@ -1,0 +1,7 @@
+title: Stacks and queues
+summary: Two simple ways to line things up. A stack hands back the newest item first (like undo), a queue the oldest first (like a line at the counter). They solve bracket matching, expression evaluation, "next bigger item" questions, and later, searching trees and graphs.
+goals:
+  - Use a Python list as a stack with append and pop.
+  - Use collections.deque as a queue with append and popleft.
+  - Check that brackets are matched and nested correctly with a stack.
+  - Answer "next greater item" questions in O(n) with a monotonic stack.

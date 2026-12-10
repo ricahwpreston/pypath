@@ -1,0 +1,24 @@
+questions:
+  - q: You push 1, then 2, then 3, then pop once. What do you get?
+    choices: ["1", "3", "2"]
+    answer: 1
+    why: Last in, first out. 3 went on last, so it comes off first.
+  - q: Which end of a Python list should be the top of the stack?
+    choices: ["The end (append and pop)", "The front (insert(0) and pop(0))"]
+    answer: 0
+    why: Both end operations are O(1); front operations shift every item, O(n).
+  - q: How do you look at the top item without removing it?
+    choices: ["stack.pop()", "stack[-1]", "stack[0]"]
+    answer: 1
+    why: Index -1 is the last item, which is the top.
+  - q: "Evaluating 8 2 - with a stack, you pop b first and a second. Which is right?"
+    choices: ["a - b = 6", "b - a = -6"]
+    answer: 0
+    why: 8 was pushed first, so it comes off second and is the left side of the minus.
+flashcards:
+  - front: Stack operations with a Python list?
+    back: push = append(x), pop = pop(), peek = stack[-1], empty = not stack. All O(1).
+  - front: What does LIFO mean?
+    back: Last in, first out. The newest item is taken first.
+  - front: Popping two numbers for a - b or a / b?
+    back: b = stack.pop() first, then a = stack.pop(), then compute a - b.
