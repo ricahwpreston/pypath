@@ -1,0 +1,55 @@
+practice:
+  - type: predict
+    code: |
+      letters = ["a", "b", "c"]
+      for i, ch in enumerate(letters):
+          if i > 0:
+              print(letters[i - 1] + ch)
+    answer: |
+      ab
+      bc
+  - type: fill
+    prompt: |
+      Replace ____ so `count_drops` counts how many times a number is **smaller** than the number just before it.
+    code: |
+      def count_drops(nums):
+          drops = 0
+          for i in range(1, len(nums)):
+              if ____:
+                  drops += 1
+          return drops
+    tests: |
+      check(count_drops([5, 3, 4, 1]), 2)
+      check(count_drops([1, 2, 3]), 0)
+      check(count_drops([]), 0)
+      check(count_drops([7]), 0)
+    solution: |
+      def count_drops(nums):
+          drops = 0
+          for i in range(1, len(nums)):
+              if nums[i] < nums[i - 1]:
+                  drops += 1
+          return drops
+  - type: fix
+    prompt: |
+      `same_as_next` should count positions where an item equals the item right after it. It crashes with IndexError. Fix the loop so it never reads past the end.
+    code: |
+      def same_as_next(items):
+          count = 0
+          for i in range(len(items)):
+              if items[i] == items[i + 1]:
+                  count += 1
+          return count
+    tests: |
+      check(same_as_next([1, 1, 2, 2, 2]), 3)
+      check(same_as_next(["a", "b"]), 0)
+      check(same_as_next([]), 0)
+    solution: |
+      def same_as_next(items):
+          count = 0
+          for i in range(len(items) - 1):
+              if items[i] == items[i + 1]:
+                  count += 1
+          return count
+  - type: write
+    problem: largest-step

@@ -1,0 +1,24 @@
+questions:
+  - q: What does "a  b ".split() return?
+    choices: ["['a', '', 'b', '']", "['a', 'b']", "['a  b ']"]
+    answer: 1
+    why: split() with nothing inside breaks on any run of spaces and drops empty pieces.
+  - q: Which line is correct?
+    choices: ["words.join(' ')", "' '.join(words)", "join(words, ' ')"]
+    answer: 1
+    why: join is a method of the separator string, and it takes the list.
+  - q: Why is building a long string with += in a loop slow?
+    choices: ["Each += copies everything built so far, so it's O(n²) overall", "+= only works on numbers", "Python limits string length"]
+    answer: 0
+    why: Strings can't change, so each + makes a new, longer string.
+  - q: How do you change the first letter of s = "cat" to "b"?
+    choices: ["s[0] = 'b'", "chars = list(s); chars[0] = 'b'; s = ''.join(chars)", "s.replace(0, 'b')"]
+    answer: 1
+    why: Strings can't be changed in place, but a list of characters can.
+flashcards:
+  - front: The split → work → join recipe?
+    back: Break the string into a list with split(), change the list, glue it back with "sep".join(list).
+  - front: split() vs split(" ")?
+    back: split() handles any amount of space and drops empty pieces; split(" ") keeps empty strings for double spaces.
+  - front: How do you join numbers?
+    back: Convert first, e.g. ", ".join(str(n) for n in nums).

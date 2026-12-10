@@ -1,0 +1,24 @@
+questions:
+  - q: A list has 6 items. What is the index of the last one?
+    choices: ["6", "5", "-6"]
+    answer: 1
+    why: Indexes start at 0, so the last one is len - 1 = 5. (nums[-1] also works.)
+  - q: Which loop gives you both the position and the item?
+    choices: ["for x in nums", "for i in range(len(nums))", "for i, x in enumerate(nums)"]
+    answer: 2
+    why: enumerate hands you (index, item) pairs.
+  - q: You compare nums[i - 1] with nums[i]. Where should i start?
+    choices: ["0", "1", "len(nums)"]
+    answer: 1
+    why: Starting at 1 means i - 1 is 0, the first real index. Starting at 0 would read nums[-1], the last item.
+  - q: What does range(4 - 1, -1, -1) produce?
+    choices: ["3, 2, 1, 0", "4, 3, 2, 1", "3, 2, 1"]
+    answer: 0
+    why: It starts at 3 and stops before -1, stepping down by 1.
+flashcards:
+  - front: Three ways to loop over a list, and what each gives you?
+    back: for x in nums (items), for i in range(len(nums)) (positions), for i, x in enumerate(nums) (both).
+  - front: Loop that compares each item with the one before it?
+    back: for i in range(1, len(nums)) and compare nums[i - 1] with nums[i].
+  - front: Why avoid nums.index(x) inside a loop?
+    back: It's O(n) each time and returns the first match, which is wrong when values repeat. Use enumerate.

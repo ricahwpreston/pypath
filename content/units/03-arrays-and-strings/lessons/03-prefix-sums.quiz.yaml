@@ -1,0 +1,24 @@
+questions:
+  - q: nums has 5 items. How many items does its prefix-sum list have?
+    choices: ["5", "6", "4"]
+    answer: 1
+    why: One running total per number, plus the 0 in front.
+  - q: Which gives nums[2] + nums[3] + nums[4]?
+    choices: ["prefix[4] - prefix[2]", "prefix[5] - prefix[2]", "prefix[5] - prefix[3]"]
+    answer: 1
+    why: Everything up to index 4 is prefix[5]; everything before index 2 is prefix[2].
+  - q: With a prefix list built, how long does each range question take?
+    choices: ["O(1)", "O(n)", "O(n²)"]
+    answer: 0
+    why: It's one subtraction, no matter how long the range is.
+  - q: Why put a 0 at the front of prefix?
+    choices: ["It makes sums starting at index 0 work without a special case", "Python lists must start with 0", "It makes the list sorted"]
+    answer: 0
+    why: prefix[0] = 0 is the sum of zero numbers, so prefix[r + 1] - prefix[0] works for ranges starting at 0.
+flashcards:
+  - front: How do you build a prefix-sum list?
+    back: prefix = [0]; for each x, prefix.append(prefix[-1] + x). It has n + 1 items.
+  - front: Sum of nums[l..r], both included, using prefix?
+    back: prefix[r + 1] - prefix[l]
+  - front: When should you think "prefix sums"?
+    back: Many questions about the sum of a range, or anything about subarray totals.

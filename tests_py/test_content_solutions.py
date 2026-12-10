@@ -75,3 +75,25 @@ def test_predict_answer(item):
     result = run_code(item["code"])
     assert result["error"] is None, result["error"]
     assert result["stdout"].rstrip("\n") == str(item["answer"]).rstrip("\n")
+
+
+LESSONS = sorted(CONTENT.glob("units/*/lessons/*.md"))
+# Lessons whose example code is meant to end with an error, to show what it looks like.
+SHOWS_AN_ERROR = {"units/01-python-basics/lessons/14-errors-and-tracebacks.md"}
+
+
+def lesson_blocks():
+    for path in LESSONS:
+        name = str(path.relative_to(CONTENT))
+        text = path.read_text(encoding="utf-8")
+        for i, m in enumerate(re.finditer(r"```python (run|step)\n(.*?)```", text, re.S)):
+            yield pytest.param(name, m.group(2), id=f"{name}#{m.group(1)}{i + 1}")
+
+
+@pytest.mark.parametrize("name,code", list(lesson_blocks()))
+def test_lesson_example_runs(name, code):
+    result = run_code(code)
+    if name in SHOWS_AN_ERROR:
+        return
+    assert result["error"] is None, result["error"]
+    assert result["stdout"].strip(), "example prints nothing, so the learner sees no result"

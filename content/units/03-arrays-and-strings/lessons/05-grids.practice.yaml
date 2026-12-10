@@ -1,0 +1,49 @@
+practice:
+  - type: predict
+    code: |
+      grid = [[1, 2],
+              [3, 4],
+              [5, 6]]
+      print(grid[1][0], len(grid), len(grid[0]))
+      print(grid[2])
+    answer: |
+      3 3 2
+      [5, 6]
+  - type: fill
+    prompt: |
+      Replace ____ so `count_value` counts how many cells in the grid are equal to `target`.
+    code: |
+      def count_value(grid, target):
+          total = 0
+          for row in grid:
+              for cell in row:
+                  if ____:
+                      total += 1
+          return total
+    tests: |
+      check(count_value([[1, 0], [0, 0]], 0), 3)
+      check(count_value([["x", "o"], ["o", "x"]], "x"), 2)
+      check(count_value([], 5), 0)
+    solution: |
+      def count_value(grid, target):
+          total = 0
+          for row in grid:
+              for cell in row:
+                  if cell == target:
+                      total += 1
+          return total
+  - type: fix
+    prompt: |
+      `make_grid` should return a new grid with `rows` rows and `cols` columns, every cell set to `fill`. Changing one cell changes a whole column. Fix it so every row is its own list.
+    code: |
+      def make_grid(rows, cols, fill):
+          return [[fill] * cols] * rows
+    tests: |
+      g = make_grid(2, 3, 0); check(g, [[0, 0, 0], [0, 0, 0]])
+      g = make_grid(2, 2, 0); g[0][0] = 9; check(g, [[9, 0], [0, 0]])
+      check(make_grid(0, 4, "."), [])
+    solution: |
+      def make_grid(rows, cols, fill):
+          return [[fill] * cols for _ in range(rows)]
+  - type: write
+    problem: row-sums

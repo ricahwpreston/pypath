@@ -1,0 +1,24 @@
+questions:
+  - q: "grid = [[1, 2, 3], [4, 5, 6]]. What is grid[0][2]?"
+    choices: ["3", "4", "2"]
+    answer: 0
+    why: Row 0 is [1, 2, 3], and column 2 of that row is 3.
+  - q: How many columns does a (non-empty) grid have?
+    choices: ["len(grid)", "len(grid[0])", "len(grid) * len(grid[0])"]
+    answer: 1
+    why: Each row has one item per column, so look at the length of a row.
+  - q: "g = [[0] * 2] * 2; g[0][0] = 1. What is g?"
+    choices: ["[[1, 0], [0, 0]]", "[[1, 0], [1, 0]]", "An error"]
+    answer: 1
+    why: Both rows are the same list, so the change shows in both.
+  - q: Visiting every cell of an r × c grid takes...
+    choices: ["O(r + c)", "O(r × c)", "O(r)"]
+    answer: 1
+    why: The inner loop runs c times for each of the r rows.
+flashcards:
+  - front: How do you read row r, column c of a grid?
+    back: grid[r][c]. Row first, then column.
+  - front: Safe way to make a rows × cols grid of zeros?
+    back: "[[0] * cols for _ in range(rows)]. Not [[0] * cols] * rows, which repeats one shared row."
+  - front: How do you check (r, c) is inside the grid?
+    back: 0 <= r < len(grid) and 0 <= c < len(grid[0])
