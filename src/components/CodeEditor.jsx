@@ -1,26 +1,28 @@
-import CodeMirror from '@uiw/react-codemirror'
-import { python } from '@codemirror/lang-python'
-import { EditorView } from '@codemirror/view'
-import { useProgress } from '../progress/ProgressContext.jsx'
+import { lazy, Suspense } from 'react'
 
-const extensions = [python(), EditorView.lineWrapping]
+// CodeMirror is large, so it downloads only on pages that have code to edit.
+const CodeMirrorEditor = lazy(() => import('./CodeMirrorEditor.jsx'))
 
 // A code editor with Python colors, line numbers and auto-indent.
-export default function CodeEditor({ value, onChange, label, minHeight = '80px', readOnly = false }) {
-  const { progress } = useProgress()
-  const theme = progress.settings.theme === 'light' ? 'light' : 'dark'
-  return (
-    <div className="code-editor" style={{ fontSize: `${progress.settings.fontSize}px` }}>
-      <CodeMirror
-        value={value}
-        onChange={onChange}
-        extensions={extensions}
-        theme={theme}
-        minHeight={minHeight}
-        readOnly={readOnly}
+// While the editor downloads, a plain text box shows the same code.
+export default function CodeEditor(props) {
+  const { value, onChange, label, readOnly = false } = props
+  const fallback = (
+    <div className="code-editor">
+      <textarea
+        className="code-editor-fallback"
         aria-label={label}
-        basicSetup={{ foldGutter: false, highlightActiveLine: !readOnly }}
+        value={value}
+        readOnly={readOnly}
+        spellCheck={false}
+        rows={Math.max(3, value.split('\n').length)}
+        onChange={(e) => onChange?.(e.target.value)}
       />
     </div>
+  )
+  return (
+    <Suspense fallback={fallback}>
+      <CodeMirrorEditor {...props} />
+    </Suspense>
   )
 }

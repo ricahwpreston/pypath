@@ -107,3 +107,26 @@ describe('progress store', () => {
     expect(p).toEqual(defaultProgress())
   })
 })
+
+describe('safeStorage', () => {
+  it('returns null when the browser blocks localStorage', async () => {
+    const { safeStorage } = await import('../../src/progress/store.js')
+    const original = Object.getOwnPropertyDescriptor(window, 'localStorage')
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      get() {
+        throw new Error('SecurityError')
+      },
+    })
+    try {
+      expect(safeStorage()).toBeNull()
+    } finally {
+      Object.defineProperty(window, 'localStorage', original)
+    }
+  })
+
+  it('load and save with no storage keep progress in memory', () => {
+    expect(loadProgress(null)).toEqual(defaultProgress())
+    expect(() => saveProgress(defaultProgress(), null)).not.toThrow()
+  })
+})

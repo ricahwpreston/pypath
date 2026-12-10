@@ -12,6 +12,13 @@
       rel="stylesheet"
     />
     <title>PyPath</title>
+    <script>
+      // Use the saved theme before the page draws, so light-theme users never see a dark flash.
+      try {
+        var saved = JSON.parse(localStorage.getItem('pypath-progress'))
+        if (saved && saved.settings && saved.settings.theme === 'light') document.documentElement.dataset.theme = 'light'
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

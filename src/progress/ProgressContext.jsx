@@ -1,11 +1,11 @@
 import { createContext, useCallback, useContext, useState } from 'react'
-import { loadProgress, saveProgress } from './store.js'
+import { loadProgress, safeStorage, saveProgress } from './store.js'
 
 // Shares your progress with every page. Any change is saved right away.
 const ProgressContext = createContext(null)
 
 export function ProgressProvider({ children, storage }) {
-  const store = storage ?? window.localStorage
+  const [store] = useState(() => (storage === undefined ? safeStorage() : storage))
   const [progress, setProgress] = useState(() => loadProgress(store))
 
   const update = useCallback(
@@ -19,7 +19,7 @@ export function ProgressProvider({ children, storage }) {
     [store],
   )
 
-  return <ProgressContext.Provider value={{ progress, update }}>{children}</ProgressContext.Provider>
+  return <ProgressContext.Provider value={{ progress, update, storageBlocked: store === null }}>{children}</ProgressContext.Provider>
 }
 
 export function useProgress() {

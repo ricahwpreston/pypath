@@ -187,3 +187,29 @@ describe('Settings page', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Progress reset.')
   })
 })
+
+describe('Blocked storage', () => {
+  it('the app still works and Settings explains progress will not be saved', () => {
+    const original = Object.getOwnPropertyDescriptor(window, 'localStorage')
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      get() {
+        throw new Error('SecurityError')
+      },
+    })
+    try {
+      installFakeRunner(() => ({ ok: true, stdout: '', error: null }))
+      render(
+        <MemoryRouter initialEntries={['/settings']}>
+          <AppRoutes />
+        </MemoryRouter>,
+      )
+      expect(screen.getByRole('heading', { name: 'Settings' })).toBeInTheDocument()
+      expect(
+        screen.getByText("Your browser is blocking storage, so progress won't be saved after you close this tab."),
+      ).toBeInTheDocument()
+    } finally {
+      Object.defineProperty(window, 'localStorage', original)
+    }
+  })
+})

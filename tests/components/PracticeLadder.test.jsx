@@ -118,3 +118,12 @@ describe('PracticeLadder', () => {
     expect(writeRung).toHaveTextContent('Passed')
   })
 })
+
+describe('PracticeLadder while Python loads', () => {
+  it('shows the loading message once, above the ladder', async () => {
+    const { LOADING_MESSAGE } = await import('../../src/runner/runPython.js')
+    installFakeRunner(() => ({}), 'loading')
+    setup()
+    expect(screen.getAllByText(LOADING_MESSAGE)).toHaveLength(1)
+  })
+})

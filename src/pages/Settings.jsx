@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { useProgress } from '../progress/ProgressContext.jsx'
-import { defaultProgress, exportProgress, importProgress } from '../progress/store.js'
+import { STORAGE_BLOCKED, defaultProgress, exportProgress, importProgress } from '../progress/store.js'
 import { localDateString } from '../lib/dates.js'
 import './Settings.css'
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
 
 export default function Settings() {
-  const { progress, update } = useProgress()
+  const { progress, update, storageBlocked } = useProgress()
   const { settings } = progress
   const [pendingFile, setPendingFile] = useState(null) // text of a chosen backup, waiting for "yes"
   const [confirmReset, setConfirmReset] = useState(false)
@@ -56,6 +56,7 @@ export default function Settings() {
   return (
     <main className="page settings">
       <h1>Settings</h1>
+      {storageBlocked && <p className="settings-warning" role="note">{STORAGE_BLOCKED}</p>}
 
       <section className="settings-group" aria-labelledby="you-heading">
         <h2 id="you-heading">You</h2>
