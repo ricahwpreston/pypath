@@ -1,0 +1,40 @@
+practice:
+  - type: predict
+    code: |
+      root = build_tree([1, 2, 3, None, 4])
+      print(root.left.val, root.right.val)
+      print(root.left.left, root.left.right.val)
+    answer: |
+      2 3
+      None 4
+  - type: fill
+    prompt: |
+      Replace ____ so `is_leaf` is True exactly when a node has no children.
+    code: |
+      def is_leaf(node):
+          return ____
+    tests: |
+      root = build_tree([1, 2, 3, None, 4])
+      check(is_leaf(root), False)
+      check(is_leaf(root.right), True)
+      check(is_leaf(root.left), False)
+    solution: |
+      def is_leaf(node):
+          return node.left is None and node.right is None
+  - type: fix
+    prompt: |
+      `left_child_value` should return the value of the root's left child, or None if there isn't one (or the tree is empty). It crashes. Fix it.
+    code: |
+      def left_child_value(root):
+          return root.left.val
+    tests: |
+      check(left_child_value(build_tree([5, 3, 8])), 3)
+      check(left_child_value(build_tree([5, None, 8])), None)
+      check(left_child_value(None), None)
+    solution: |
+      def left_child_value(root):
+          if root is None or root.left is None:
+              return None
+          return root.left.val
+  - type: write
+    problem: count-nodes

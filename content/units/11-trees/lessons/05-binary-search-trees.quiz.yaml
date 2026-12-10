@@ -1,0 +1,28 @@
+questions:
+  - q: In a BST, where are the values smaller than a node?
+    choices: ["Anywhere", "Only in its left subtree", "Only in its left child"]
+    answer: 1
+    why: The whole left subtree, not just the direct child.
+  - q: How long does searching a balanced BST take?
+    choices: ["O(1)", "O(log n)", "O(n²)"]
+    answer: 1
+    why: Each step drops half the remaining tree.
+  - q: You insert 1, 2, 3, 4, 5 in that order into an empty BST. What shape is it?
+    choices: ["Balanced", "A chain going right, so search is O(n)", "A chain going left"]
+    answer: 1
+    why: Each new value is bigger, so it always goes right.
+  - q: Which traversal prints a BST's values in sorted order?
+    choices: ["Pre-order", "In-order", "Level order"]
+    answer: 1
+    why: Left (smaller), node, right (bigger).
+  - q: "Is build_tree([5, 1, 6, None, None, 3, 7]) a BST?"
+    choices: ["Yes", "No, 3 is in 5's right subtree but smaller than 5"]
+    answer: 1
+    why: Every node passes the parent-child check, but the rule applies to whole subtrees.
+flashcards:
+  - front: The BST rule?
+    back: At every node, everything in the left subtree is smaller and everything in the right subtree is bigger.
+  - front: How do you validate a BST?
+    back: "Pass a range down: valid(node, low, high). Going left, high becomes node.val; going right, low becomes node.val."
+  - front: Cost of BST search?
+    back: O(h). About O(log n) if balanced, O(n) if it's a chain.

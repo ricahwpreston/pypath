@@ -1,0 +1,22 @@
+questions:
+  - q: Which structure does breadth-first search use?
+    choices: ["A stack", "A queue", "A set"]
+    answer: 1
+    why: First in, first out keeps the levels in order.
+  - q: Why read len(queue) at the start of each round?
+    choices: ["To stop the loop early", "It's exactly the number of nodes in the current level", "To avoid duplicates"]
+    answer: 1
+    why: Children added during the round belong to the next level.
+  - q: Why use deque instead of a list?
+    choices: ["popleft() is O(1); list.pop(0) is O(n)", "Lists can't hold nodes", "deque sorts the values"]
+    answer: 0
+    why: A list shifts every remaining item left after pop(0).
+  - q: "Level order of build_tree([1, 2, 3, None, 4])?"
+    choices: ["[[1], [2, 3], [4]]", "[[1], [2, 3, 4]]", "[[1, 2, 3, 4]]"]
+    answer: 0
+    why: 4 is the right child of 2, so it's on the third level.
+flashcards:
+  - front: BFS on a tree in one sentence?
+    back: Take nodes from the front of a queue and add their children to the back, so each level finishes before the next starts.
+  - front: How do you keep levels separate in BFS?
+    back: "At the start of each round, size = len(queue); handle exactly that many nodes."

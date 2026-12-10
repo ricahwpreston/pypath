@@ -1,0 +1,102 @@
+practice:
+  - type: predict
+    code: |
+      from collections import deque
+      root = build_tree([1, 2, 3, 4, None, None, 5])
+      queue = deque([root])
+      order = []
+      while queue:
+          node = queue.popleft()
+          order.append(node.val)
+          if node.left:
+              queue.append(node.left)
+          if node.right:
+              queue.append(node.right)
+      print(order)
+    answer: |
+      [1, 2, 3, 4, 5]
+  - type: fill
+    prompt: |
+      Replace ____ so each round of the `while` handles exactly one level, and `count_levels` returns how many levels there are.
+    code: |
+      from collections import deque
+
+      def count_levels(root):
+          if root is None:
+              return 0
+          queue = deque([root])
+          levels = 0
+          while queue:
+              for _ in range(____):
+                  node = queue.popleft()
+                  if node.left:
+                      queue.append(node.left)
+                  if node.right:
+                      queue.append(node.right)
+              levels += 1
+          return levels
+    tests: |
+      check(count_levels(build_tree([3, 9, 20, None, None, 15, 7])), 3)
+      check(count_levels(build_tree([1])), 1)
+      check(count_levels(None), 0)
+    solution: |
+      from collections import deque
+
+      def count_levels(root):
+          if root is None:
+              return 0
+          queue = deque([root])
+          levels = 0
+          while queue:
+              for _ in range(len(queue)):
+                  node = queue.popleft()
+                  if node.left:
+                      queue.append(node.left)
+                  if node.right:
+                      queue.append(node.right)
+              levels += 1
+          return levels
+  - type: fix
+    prompt: |
+      `level_sums` should return the sum of each level, top to bottom. It crashes on the first leaf. Fix it.
+    code: |
+      from collections import deque
+
+      def level_sums(root):
+          if root is None:
+              return []
+          queue = deque([root])
+          sums = []
+          while queue:
+              total = 0
+              for _ in range(len(queue)):
+                  node = queue.popleft()
+                  total += node.val
+                  queue.append(node.left)
+                  queue.append(node.right)
+              sums.append(total)
+          return sums
+    tests: |
+      check(level_sums(build_tree([1, 2, 3, 4])), [1, 5, 4])
+      check(level_sums(None), [])
+    solution: |
+      from collections import deque
+
+      def level_sums(root):
+          if root is None:
+              return []
+          queue = deque([root])
+          sums = []
+          while queue:
+              total = 0
+              for _ in range(len(queue)):
+                  node = queue.popleft()
+                  total += node.val
+                  if node.left:
+                      queue.append(node.left)
+                  if node.right:
+                      queue.append(node.right)
+              sums.append(total)
+          return sums
+  - type: write
+    problem: level-order

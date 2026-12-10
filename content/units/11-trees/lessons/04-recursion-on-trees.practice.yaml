@@ -1,0 +1,51 @@
+practice:
+  - type: predict
+    code: |
+      def f(node):
+          if node is None:
+              return 0
+          return node.val + max(f(node.left), f(node.right))
+
+      print(f(build_tree([1, 2, 3, 10])))
+    answer: |
+      13
+  - type: fill
+    prompt: |
+      Replace ____ so `size` returns the number of nodes.
+    code: |
+      def size(node):
+          if node is None:
+              return 0
+          return ____
+    tests: |
+      check(size(build_tree([1, 2, 3, None, 4])), 4)
+      check(size(None), 0)
+    solution: |
+      def size(node):
+          if node is None:
+              return 0
+          return 1 + size(node.left) + size(node.right)
+  - type: fix
+    prompt: |
+      `min_depth` should return the number of nodes on the **shortest root-to-leaf** path. For `[1, 2]` it returns 1, but node 1 isn't a leaf (it has a left child), so the answer is 2. Fix it.
+    code: |
+      def min_depth(node):
+          if node is None:
+              return 0
+          return 1 + min(min_depth(node.left), min_depth(node.right))
+    tests: |
+      check(min_depth(build_tree([1, 2])), 2)
+      check(min_depth(build_tree([3, 9, 20, None, None, 15, 7])), 2)
+      check(min_depth(None), 0)
+      check(min_depth(build_tree([1])), 1)
+    solution: |
+      def min_depth(node):
+          if node is None:
+              return 0
+          if node.left is None:
+              return 1 + min_depth(node.right)
+          if node.right is None:
+              return 1 + min_depth(node.left)
+          return 1 + min(min_depth(node.left), min_depth(node.right))
+  - type: write
+    problem: max-depth

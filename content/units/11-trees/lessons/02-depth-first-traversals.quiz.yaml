@@ -1,0 +1,22 @@
+questions:
+  - q: In-order visits nodes in which order?
+    choices: ["node, left, right", "left, node, right", "left, right, node"]
+    answer: 1
+    why: The node goes in the middle.
+  - q: Which traversal lists a binary search tree in sorted order?
+    choices: ["Pre-order", "In-order", "Post-order"]
+    answer: 1
+    why: Everything smaller is on the left, bigger on the right, so left-node-right is sorted.
+  - q: "Post-order of build_tree([1, 2, 3])?"
+    choices: ["[1, 2, 3]", "[2, 3, 1]", "[2, 1, 3]"]
+    answer: 1
+    why: Left (2), right (3), then the node (1).
+  - q: How much stack space does a recursive traversal use?
+    choices: ["O(1)", "O(h), the height of the tree", "O(n²)"]
+    answer: 1
+    why: One frame per level of the path currently being explored.
+flashcards:
+  - front: Pre-, in- and post-order?
+    back: "Pre: node, left, right. In: left, node, right. Post: left, right, node."
+  - front: Base case for recursive tree functions?
+    back: if node is None, return (or return 0, [] or whatever an empty tree's answer is).

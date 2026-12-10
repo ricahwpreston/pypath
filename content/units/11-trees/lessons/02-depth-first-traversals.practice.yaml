@@ -1,0 +1,62 @@
+practice:
+  - type: predict
+    code: |
+      def pre(node):
+          if node is None:
+              return []
+          return [node.val] + pre(node.left) + pre(node.right)
+
+      print(pre(build_tree([1, 2, 3, 4])))
+    answer: |
+      [1, 2, 4, 3]
+  - type: fill
+    prompt: |
+      Replace ____ so `postorder` appends each node's value **after** both of its subtrees.
+    code: |
+      def postorder(node, out):
+          if node is None:
+              return
+          postorder(node.left, out)
+          postorder(node.right, out)
+          ____
+
+      def post_list(root):
+          out = []
+          postorder(root, out)
+          return out
+    tests: |
+      check(post_list(build_tree([2, 1, 3])), [1, 3, 2])
+      check(post_list(None), [])
+    solution: |
+      def postorder(node, out):
+          if node is None:
+              return
+          postorder(node.left, out)
+          postorder(node.right, out)
+          out.append(node.val)
+
+      def post_list(root):
+          out = []
+          postorder(root, out)
+          return out
+  - type: fix
+    prompt: |
+      `count_leaves` crashes with AttributeError on every tree. Add the missing base case.
+    code: |
+      def count_leaves(node):
+          if node.left is None and node.right is None:
+              return 1
+          return count_leaves(node.left) + count_leaves(node.right)
+    tests: |
+      check(count_leaves(build_tree([1, 2, 3, 4])), 2)
+      check(count_leaves(build_tree([1])), 1)
+      check(count_leaves(None), 0)
+    solution: |
+      def count_leaves(node):
+          if node is None:
+              return 0
+          if node.left is None and node.right is None:
+              return 1
+          return count_leaves(node.left) + count_leaves(node.right)
+  - type: write
+    problem: inorder-values

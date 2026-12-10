@@ -1,0 +1,24 @@
+questions:
+  - q: What does height return for an empty tree?
+    choices: ["-1", "0", "1"]
+    answer: 1
+    why: PyPath counts nodes, and an empty tree has none.
+  - q: What is a leaf, exactly?
+    choices: ["A node with at most one child", "A node whose left and right are both None", "Any node at the bottom level"]
+    answer: 1
+    why: A node with one child still has a path going on below it.
+  - q: "For 'is there a root-to-leaf path summing to target', how does information move?"
+    choices: ["Down: pass the remaining target into each call", "Sideways between siblings", "Only up from the leaves"]
+    answer: 0
+    why: Subtract each node's value on the way down, then check at a leaf.
+  - q: Why can a very tall, one-sided tree break recursive code in Python?
+    choices: ["Recursion is slow", "Each level is one stack frame and Python stops at about 1,000", "Trees can't be one-sided"]
+    answer: 1
+    why: That's RecursionError, from Unit 8.
+flashcards:
+  - front: The tree recursion template?
+    back: "if node is None: return BASE. Otherwise combine f(node.left), f(node.right) and node.val."
+  - front: Height of a tree, recursively?
+    back: "0 for None; otherwise 1 + max(height(left), height(right))."
+  - front: Information flowing down vs up?
+    back: Down goes through parameters (remaining sum, depth, allowed range). Up goes through return values (height, size, found?).
