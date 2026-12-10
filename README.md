@@ -10,7 +10,31 @@ Docs:
 
 - Design: `docs/superpowers/specs/2026-12-09-pypath-design.md`
 - Build plan: `docs/superpowers/plans/2026-12-09-pypath-phase1.md`
-- Plain-language notes for each build step, with optional exercises: `docs/learn/`
+- Plain-language notes for each build step, with optional exercises: `docs/learn/README.md`
+
+## Where things are
+
+```
+content/            the lessons and problems (plain text you can edit)
+  curriculum.yaml     the order of the units
+  units/<unit>/       unit.yaml, lessons/, problems/
+src/                the website
+  pages/              one file per page: Today, Roadmap, Lesson, Problem, Settings…
+  components/         reusable pieces: code editor, step-through, quiz, practice ladder…
+  content/            reads and checks the files in content/
+  progress/           saving progress, review schedule, mastery levels
+  runner/             talks to Python in the browser
+  theme/              colors, fonts, buttons (tokens.css)
+python/             the Python checker (harness.py) and step-through recorder (tracer.py)
+public/             files served as-is: the Python worker, the icon
+tests/              site tests (npm test)
+tests_py/           Python tests and answer-key checks (npm run test:py)
+e2e/                real-browser tests (npm run e2e)
+docs/learn/         a plain-language note for each build step (start with docs/learn/README.md)
+docs/superpowers/   the design and the build plan
+```
+
+`/__runner-check?check=1` is a bare page for checking that Python loads; the browser tests use it.
 
 ## Run it on your laptop (Windows 11, VS Code)
 

@@ -1,4 +1,4 @@
-# Step 12: Putting PyPath online
+# Step 10: Putting PyPath online
 
 ## What happens from a change to a live site
 
