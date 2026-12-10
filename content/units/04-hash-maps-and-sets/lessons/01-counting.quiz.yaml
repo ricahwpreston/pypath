@@ -1,0 +1,24 @@
+questions:
+  - q: "counts = {}. What does counts.get('x', 0) return?"
+    choices: ["An error", "0", "None"]
+    answer: 1
+    why: get returns the default you give it when the key is missing.
+  - q: Why can't set(a) == set(b) check for anagrams?
+    choices: ["Sets ignore how many times a letter appears", "Sets can't hold letters", "It's too slow"]
+    answer: 0
+    why: '"aab" and "abb" both become {"a", "b"}, but they are not anagrams.'
+  - q: What does Counter("hello")["l"] return?
+    choices: ["1", "2", "True"]
+    answer: 1
+    why: The letter l appears twice.
+  - q: Counting every letter of a string of length n with a dict takes...
+    choices: ["O(n)", "O(n²)", "O(1)"]
+    answer: 0
+    why: Each letter is looked at once, and each dict update is O(1) on average.
+flashcards:
+  - front: Count with a plain dict?
+    back: counts[x] = counts.get(x, 0) + 1
+  - front: What does Counter give for a missing key?
+    back: 0, instead of a KeyError.
+  - front: One-line anagram check?
+    back: Counter(a) == Counter(b)

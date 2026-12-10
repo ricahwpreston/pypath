@@ -4,3 +4,4 @@ units:
   - 01-python-basics
   - 02-efficiency
   - 03-arrays-and-strings
+  - 04-hash-maps-and-sets

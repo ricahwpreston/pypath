@@ -1,0 +1,24 @@
+questions:
+  - q: The target is 10 and the current number is 3. Which number do you look for?
+    choices: ["3", "7", "13"]
+    answer: 1
+    why: need = target - x = 10 - 3 = 7.
+  - q: Why check for the partner before storing the current number?
+    choices: ["So a number can't pair with itself", "Because dicts must be checked first", "It makes the code shorter"]
+    answer: 0
+    why: If you store first, x could find itself when target is 2 × x.
+  - q: What is the time of the one-pass dict solution to Two Sum?
+    choices: ["O(n²)", "O(n log n)", "O(n)"]
+    answer: 2
+    why: One loop, and each dict lookup or insert is O(1) on average.
+  - q: You only need to know whether a pair exists, not where. Which is enough?
+    choices: ["A set", "A dict of value → index", "A sorted list"]
+    answer: 0
+    why: A set answers "have I seen it?"; you only need the dict when you also need positions.
+flashcards:
+  - front: The Two Sum one-pass pattern?
+    back: For each x, need = target - x. If need in seen, answer found; otherwise seen[x] = i.
+  - front: Set or dict for remembering what you've seen?
+    back: Set for yes/no; dict when you also need where (index) or how many.
+  - front: Time and space of one-pass Two Sum?
+    back: O(n) time, O(n) extra space.

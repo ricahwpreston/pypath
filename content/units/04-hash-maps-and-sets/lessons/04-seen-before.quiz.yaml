@@ -1,0 +1,20 @@
+questions:
+  - q: In the seen-before pattern, what's the right order for each item?
+    choices: ["remember, then check", "check, then remember", "sort, then check"]
+    answer: 1
+    why: If you remember first, every item looks like a repeat of itself.
+  - q: You need to know how far apart two equal values are. What do you store?
+    choices: ["A set of values", "A dict of value → last index", "A list of values"]
+    answer: 1
+    why: The gap is the current index minus the index where you last saw the value.
+  - q: What's wrong with "if x in nums[:i]" inside a loop?
+    choices: ["Nothing", "It's O(n) each time, so O(n²) overall", "It skips the first item"]
+    answer: 1
+    why: Slicing and searching a list both look at up to i items.
+flashcards:
+  - front: Seen-before pattern in three words?
+    back: Check, act, remember. In that order, for each item.
+  - front: Memory for "within k positions" questions?
+    back: A dict of value → last index; nearby if i - last[x] <= k.
+  - front: Time and space of the seen-before pattern?
+    back: O(n) time, O(n) extra space.

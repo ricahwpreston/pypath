@@ -1,0 +1,59 @@
+practice:
+  - type: predict
+    code: |
+      seen = {}
+      seen["a"] = 1
+      print("a" in seen, "b" in seen)
+      print(seen.get("b", -1))
+    answer: |
+      True False
+      -1
+  - type: fill
+    prompt: |
+      `has_pair_sum` returns True if any two different positions add up to `target`. Replace ____ with the partner to look for.
+    code: |
+      def has_pair_sum(nums, target):
+          seen = set()
+          for x in nums:
+              if ____ in seen:
+                  return True
+              seen.add(x)
+          return False
+    tests: |
+      check(has_pair_sum([1, 4, 6], 10), True)
+      check(has_pair_sum([5], 10), False)
+      check(has_pair_sum([5, 5], 10), True)
+      check(has_pair_sum([], 0), False)
+    solution: |
+      def has_pair_sum(nums, target):
+          seen = set()
+          for x in nums:
+              if target - x in seen:
+                  return True
+              seen.add(x)
+          return False
+  - type: fix
+    prompt: |
+      `pair_indexes` returns the two positions whose numbers add up to `target`. With `[3, 4]` and target 6 it wrongly returns `[0, 0]`: it uses the 3 twice. Fix the order of the steps.
+    code: |
+      def pair_indexes(nums, target):
+          seen = {}
+          for i, x in enumerate(nums):
+              seen[x] = i
+              if target - x in seen:
+                  return [seen[target - x], i]
+          return None
+    tests: |
+      check(pair_indexes([3, 4], 6), None)
+      check(pair_indexes([3, 4, 3], 6), [0, 2])
+      check(pair_indexes([1, 5], 6), [0, 1])
+    solution: |
+      def pair_indexes(nums, target):
+          seen = {}
+          for i, x in enumerate(nums):
+              if target - x in seen:
+                  return [seen[target - x], i]
+              seen[x] = i
+          return None
+  - type: write
+    problem: two-sum

@@ -1,0 +1,7 @@
+title: Hash maps and sets
+summary: The single most useful idea for interview problems. Dicts and sets answer "have I seen this?" and "how many?" in O(1), which turns many O(n²) solutions into O(n) ones.
+goals:
+  - Count things with a dict, get() and Counter.
+  - Find a partner value in one pass by remembering what you've already seen.
+  - Group items under a shared key with defaultdict.
+  - Use a set or dict to spot repeats, including "within k positions".
