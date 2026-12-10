@@ -1,0 +1,50 @@
+practice:
+  - type: predict
+    code: |
+      for word in ["level", "Level", "ab"]:
+          print(word, word == word[::-1])
+    answer: |
+      level True
+      Level False
+      ab False
+  - type: fill
+    prompt: |
+      `is_plain_palindrome` checks a word with no spaces or symbols, using two pointers. Replace ____ with the condition that means "not a palindrome".
+    code: |
+      def is_plain_palindrome(word):
+          left, right = 0, len(word) - 1
+          while left < right:
+              if ____:
+                  return False
+              left += 1
+              right -= 1
+          return True
+    tests: |
+      check(is_plain_palindrome("racecar"), True)
+      check(is_plain_palindrome("abca"), False)
+      check(is_plain_palindrome(""), True)
+      check(is_plain_palindrome("x"), True)
+    solution: |
+      def is_plain_palindrome(word):
+          left, right = 0, len(word) - 1
+          while left < right:
+              if word[left] != word[right]:
+                  return False
+              left += 1
+              right -= 1
+          return True
+  - type: fix
+    prompt: |
+      `letters_only` should keep just the letters and digits of `text`, in lowercase. It keeps the spaces and punctuation too. Fix the condition.
+    code: |
+      def letters_only(text):
+          return "".join(ch.lower() for ch in text if ch != " ")
+    tests: |
+      check(letters_only("A man, a plan!"), "amanaplan")
+      check(letters_only("R2-D2"), "r2d2")
+      check(letters_only("?!"), "")
+    solution: |
+      def letters_only(text):
+          return "".join(ch.lower() for ch in text if ch.isalnum())
+  - type: write
+    problem: valid-palindrome

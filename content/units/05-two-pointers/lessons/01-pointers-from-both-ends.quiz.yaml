@@ -1,0 +1,24 @@
+questions:
+  - q: Where do the two pointers start for a list of length n?
+    choices: ["0 and n", "0 and n - 1", "1 and n - 1"]
+    answer: 1
+    why: The last valid index is n - 1.
+  - q: How much extra memory does reversing in place with two pointers use?
+    choices: ["O(1)", "O(n)", "O(n²)"]
+    answer: 0
+    why: Just two index variables, no matter how long the list is.
+  - q: "What does a, b = b, a do?"
+    choices: ["Sets both to a", "Swaps the two values", "Makes a tuple and does nothing"]
+    answer: 1
+    why: The right side is worked out first, then both names are assigned at once.
+  - q: The pointers move toward each other one step each per loop. Roughly how many loops for a list of 100 items?
+    choices: ["100", "50", "10"]
+    answer: 1
+    why: They meet in the middle, so about n / 2 loops, which is still O(n).
+flashcards:
+  - front: Template for pointers from both ends?
+    back: "left, right = 0, len(items) - 1; while left < right: (work on both), left += 1, right -= 1."
+  - front: One-line swap in Python?
+    back: items[i], items[j] = items[j], items[i]
+  - front: Time and extra space of a both-ends pass?
+    back: O(n) time, O(1) extra space.

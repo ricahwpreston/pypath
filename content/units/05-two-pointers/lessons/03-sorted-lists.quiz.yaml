@@ -1,0 +1,24 @@
+questions:
+  - q: The list is sorted and nums[left] + nums[right] is bigger than the target. What do you do?
+    choices: ["left += 1", "right -= 1", "Move both"]
+    answer: 1
+    why: The only way to make the sum smaller is to swap the right number for a smaller one.
+  - q: Why can't you use this pair search on an unsorted list?
+    choices: ["Moving a pointer no longer reliably makes the sum bigger or smaller", "Python won't allow it", "It uses too much memory"]
+    answer: 0
+    why: The whole idea depends on left-to-right meaning small-to-big.
+  - q: Merging sorted lists of lengths n and m with two pointers takes...
+    choices: ["O(n × m)", "O(n + m)", "O((n + m) log(n + m))"]
+    answer: 1
+    why: Each step adds one item to the answer, and there are n + m items.
+  - q: Compared with the dict solution from Unit 4, what does the sorted two-pointer pair search save?
+    choices: ["Time", "Memory: O(1) instead of O(n)", "Nothing"]
+    answer: 1
+    why: Both are O(n) time, but two pointers need no dict.
+flashcards:
+  - front: Sorted list, find a pair with sum = target. How do the pointers move?
+    back: Start at both ends. Too small → left += 1. Too big → right -= 1. Equal → done.
+  - front: Merging two sorted lists?
+    back: One pointer in each; take the smaller and move that pointer; at the end extend with the leftovers. O(n + m).
+  - front: Strongest hint that two pointers will work?
+    back: The input is sorted.

@@ -1,0 +1,57 @@
+practice:
+  - type: predict
+    code: |
+      nums = [1, 2, 3, 4]
+      left, right = 0, len(nums) - 1
+      steps = 0
+      while left < right:
+          left += 1
+          right -= 1
+          steps += 1
+      print(steps, left, right)
+    answer: |
+      2 2 1
+  - type: fill
+    prompt: |
+      `pair_sums` returns the sum of each first-and-last pair, working inward. With an odd number of items, the middle one is left out. Replace ____ with the loop condition.
+    code: |
+      def pair_sums(nums):
+          result = []
+          left, right = 0, len(nums) - 1
+          while ____:
+              result.append(nums[left] + nums[right])
+              left += 1
+              right -= 1
+          return result
+    tests: |
+      check(pair_sums([1, 2, 3, 4]), [5, 5])
+      check(pair_sums([5, 0, 9]), [14])
+      check(pair_sums([7]), [])
+      check(pair_sums([]), [])
+    solution: |
+      def pair_sums(nums):
+          result = []
+          left, right = 0, len(nums) - 1
+          while left < right:
+              result.append(nums[left] + nums[right])
+              left += 1
+              right -= 1
+          return result
+  - type: fix
+    prompt: |
+      `swap_ends` should swap the first and last items of the list in place. It ends up with both ends holding the same value. Fix the swap.
+    code: |
+      def swap_ends(items):
+          if len(items) > 1:
+              items[0] = items[-1]
+              items[-1] = items[0]
+    tests: |
+      items = [1, 2, 3]; swap_ends(items); check(items, [3, 2, 1])
+      items = ["x"]; swap_ends(items); check(items, ["x"])
+      items = []; swap_ends(items); check(items, [])
+    solution: |
+      def swap_ends(items):
+          if len(items) > 1:
+              items[0], items[-1] = items[-1], items[0]
+  - type: write
+    problem: reverse-in-place
