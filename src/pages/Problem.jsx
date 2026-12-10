@@ -76,7 +76,7 @@ export default function Problem() {
       return
     }
     if (allTestsPassed(out)) {
-      update((p) => touchStreak(recordSolved(p, problem.id, content.allLessons(), today), today))
+      update((p) => touchStreak(recordSolved(p, problem.id, content.allLessons(), today, problem.unitId), today))
     } else {
       update((p) => {
         const current = p.problems[problem.id]?.status
