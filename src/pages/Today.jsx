@@ -3,6 +3,7 @@ import { loadContent, lessonMeta } from '../content/loadContent.js'
 import { useProgress } from '../progress/ProgressContext.jsx'
 import { lessonMastery, nextLesson, MASTERY_LABELS } from '../progress/mastery.js'
 import { localDateString, addDays } from '../lib/dates.js'
+import { describeItem, nextDueDate, todaysQueueFor } from '../progress/reviewQueue.js'
 import Button from '../components/Button.jsx'
 import './Today.css'
 
@@ -23,10 +24,37 @@ export default function Today() {
   const current = nextLesson(content, progress)
   const today = localDateString()
 
-  const minutesToday = content
-    .allLessons()
-    .filter((l) => progress.lessons[l.id]?.completedOn === today)
-    .reduce((sum, l) => sum + (l.minutes || 0), 0)
+  // Lessons finished today plus 1 minute per review done today.
+  const minutesToday =
+    content
+      .allLessons()
+      .filter((l) => progress.lessons[l.id]?.completedOn === today)
+      .reduce((sum, l) => sum + (l.minutes || 0), 0) + (progress.reviewLog?.[today] || 0)
+
+  const queue = todaysQueueFor(progress, today, content).items.map(([id]) => describeItem(id, content))
+  const reviewMinutes = queue.reduce((sum, d) => sum + (d.kind === 'problem' ? 5 : 1), 0)
+  const reviewFrom = [...new Set(queue.map((d) => d.lesson.title))]
+  const nextReview = nextDueDate(progress, today)
+
+  const reviewsCard = (
+    <section className="side-card" aria-labelledby="reviews-heading">
+      <h2 id="reviews-heading">{queue.length > 0 ? `${queue.length} review${queue.length === 1 ? '' : 's'} due` : 'No reviews today'}</h2>
+      {queue.length > 0 ? (
+        <>
+          <p className="side-note">
+            From {reviewFrom.slice(0, 3).join(', ')}
+            {reviewFrom.length > 3 && ` and ${reviewFrom.length - 3} more`}. About {reviewMinutes} minute
+            {reviewMinutes === 1 ? '' : 's'}.
+          </p>
+          <Button variant="review" to="/review" className="side-button">
+            Start review
+          </Button>
+        </>
+      ) : (
+        <p className="side-note">{nextReview ? `Next review: ${nextReview}.` : 'Finished lessons come back here for review.'}</p>
+      )}
+    </section>
+  )
   const isSaturday = new Date().getDay() === 6
   const goal = (isSaturday ? progress.settings.goalSaturday : progress.settings.goalWeekday) || 60
   const goalPercent = Math.min(100, Math.round((minutesToday / goal) * 100))
@@ -43,6 +71,7 @@ export default function Today() {
           <p>You finished every unit in this version.</p>
           <Button to="/problems">Practice more problems</Button>
         </div>
+        <div className="today-done-side">{reviewsCard}</div>
       </main>
     )
   }
@@ -117,6 +146,8 @@ export default function Today() {
               {streak > 0 && ` Streak: ${streak} day${streak === 1 ? '' : 's'}.`}
             </p>
           </section>
+
+          {reviewsCard}
 
           {warmUp && (
             <section className="side-card side-warmup" aria-labelledby="warmup-heading">

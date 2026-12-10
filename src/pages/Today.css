@@ -201,3 +201,12 @@
     padding-left: 0;
   }
 }
+
+.side-button {
+  margin-top: 12px;
+}
+
+.today-done-side {
+  margin-top: 20px;
+  max-width: 420px;
+}

@@ -82,6 +82,27 @@ describe('Today page', () => {
     expect(screen.queryByText(/Streak:/)).not.toBeInTheDocument()
   })
 
+  it('shows reviews due with a button to start them', async () => {
+    const { localDateString } = await import('../../src/lib/dates.js')
+    const today = localDateString()
+    const reviews = {}
+    lessons.slice(0, 3).forEach((l) => (reviews[`${l.id}#card1`] = { lessonId: l.id, box: 0, due: today }))
+    renderAt('/', progressWith([], { reviews }))
+    expect(screen.getByText('3 reviews due')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Start review' })).toHaveAttribute('href', '/review')
+  })
+
+  it('says when there are no reviews today', () => {
+    renderAt('/')
+    expect(screen.getByText('No reviews today')).toBeInTheDocument()
+  })
+
+  it("reviews done today count toward today's goal", async () => {
+    const { localDateString } = await import('../../src/lib/dates.js')
+    renderAt('/', progressWith([], { reviewLog: { [localDateString()]: 2 } }))
+    expect(screen.getByRole('img', { name: /Today's goal: 2 of \d+ minutes/ })).toBeInTheDocument()
+  })
+
   it('when every lesson is done it says so and links to Problems', () => {
     renderAt('/', progressWith(lessons.map((l) => l.id)))
     expect(screen.getByText('You finished every unit in this version.')).toBeInTheDocument()
