@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { loadContent } from '../content/loadContent.js'
 import { useProgress } from '../progress/ProgressContext.jsx'
 import { updateProblem, touchStreak } from '../progress/store.js'
 import { recordSolved } from '../progress/problems.js'
+import { rateReview } from '../progress/reviewQueue.js'
 import { localDateString } from '../lib/dates.js'
 import { useRunner } from '../runner/useRunner.js'
 import CodeEditor from '../components/CodeEditor.jsx'
@@ -25,17 +26,37 @@ export default function Problem() {
   const [result, setResult] = useState(null)
   const [busy, setBusy] = useState(false)
   const [confirmStuck, setConfirmStuck] = useState(false)
+  const [searchParams] = useSearchParams()
+  const reviewId = searchParams.get('review')
+  // Review mode: solve again from the starter; nothing here touches your saved answer.
+  const reviewMode = Boolean(reviewId && progress.reviews[reviewId])
+  const [review, setReview] = useState({ code: problem?.starter ?? '', hints: 0, solution: false, rated: false, submitted: false })
 
   if (!problem) return <NotFound />
 
   const record = progress.problems[problem.id] || {}
-  const code = record.code ?? problem.starter
-  const hintsUsed = record.hintsUsed || 0
-  const submitted = record.status === 'attempted' || record.status === 'solved'
-  const solutionShown = Boolean(record.solutionOpened)
+  const code = reviewMode ? review.code : (record.code ?? problem.starter)
+  const hintsUsed = reviewMode ? review.hints : record.hintsUsed || 0
+  const submitted = reviewMode ? review.submitted : record.status === 'attempted' || record.status === 'solved'
+  const solutionShown = reviewMode ? review.solution : Boolean(record.solutionOpened)
   const unitIndex = content.units.findIndex((u) => u.id === problem.unitId)
 
-  const save = (changes) => update((p) => updateProblem(p, problem.id, changes))
+  const saveRecord = (changes) => update((p) => updateProblem(p, problem.id, changes))
+  const rate = (rating) => {
+    if (review.rated) return
+    setReview((r) => ({ ...r, rated: true }))
+    update((p) => rateReview(p, reviewId, rating, localDateString()))
+  }
+  const save = (changes) => {
+    if (!reviewMode) return saveRecord(changes)
+    if ('code' in changes) setReview((r) => ({ ...r, code: changes.code }))
+    if ('hintsUsed' in changes) setReview((r) => ({ ...r, hints: changes.hintsUsed }))
+    if ('solutionOpened' in changes) {
+      setReview((r) => ({ ...r, solution: true }))
+      rate('again')
+    }
+    if ('notes' in changes) saveRecord({ notes: changes.notes })
+  }
 
   async function runCode() {
     setBusy(true)
@@ -49,8 +70,13 @@ export default function Problem() {
     setResult(out)
     setBusy(false)
     const today = localDateString()
+    if (reviewMode) {
+      setReview((r) => ({ ...r, submitted: true }))
+      if (allTestsPassed(out) && !review.solution) rate('good')
+      return
+    }
     if (allTestsPassed(out)) {
-      update((p) => touchStreak(recordSolved(p, problem.id, content.allLessons()), today))
+      update((p) => touchStreak(recordSolved(p, problem.id, content.allLessons(), today), today))
     } else {
       update((p) => {
         const current = p.problems[problem.id]?.status
@@ -67,6 +93,13 @@ export default function Problem() {
         <Link to="/problems">Problems</Link> · Unit {unitIndex} · {content.units[unitIndex]?.title}
       </p>
       <h1 className="problem-title">{problem.title}</h1>
+      {reviewMode && (
+        <div className="review-banner" role="note">
+          <strong>Review: solve it again from scratch</strong>
+          <span>Your saved answer is kept. Passing every test counts as Good; opening the solution counts as Again.</span>
+          {review.rated && <Link to="/review">Back to Review</Link>}
+        </div>
+      )}
       <p className="problem-meta">
         <span>{DIFFICULTY_LABELS[problem.difficulty]}</span>
         <span>Pattern: {problem.pattern}</span>
@@ -153,15 +186,20 @@ export default function Problem() {
             </>
           ) : (
             <div className="solution-actions">
-              <button type="button" className="btn btn-secondary" disabled={!submitted} onClick={() => save({ solutionOpened: true })}>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                disabled={!submitted && !reviewMode}
+                onClick={() => save({ solutionOpened: true })}
+              >
                 Show solution
               </button>
-              {!submitted && !confirmStuck && (
+              {!submitted && !reviewMode && !confirmStuck && (
                 <button type="button" className="btn btn-secondary" onClick={() => setConfirmStuck(true)}>
                   I'm stuck
                 </button>
               )}
-              {!submitted && <p className="quiz-note">The solution unlocks after your first Submit.</p>}
+              {!submitted && !reviewMode && <p className="quiz-note">The solution unlocks after your first Submit.</p>}
               {confirmStuck && (
                 <div className="stuck-confirm" role="group" aria-label="Show the solution now?">
                   <p>Show the solution now? You can still solve it yourself afterwards, but it won't count as solved without hints.</p>
