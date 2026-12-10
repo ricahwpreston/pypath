@@ -16,6 +16,8 @@ export function defaultProgress() {
     problems: {},
     // itemId -> { lessonId, box, due }
     reviews: {},
+    // date -> how many reviews were done that day
+    reviewLog: {},
     streak: { last: null, count: 0 },
     settings: { theme: 'dark', fontSize: 15, name: '', goalWeekday: 60, goalSaturday: 180 },
   }

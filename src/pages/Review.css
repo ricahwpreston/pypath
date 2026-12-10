@@ -1,0 +1,91 @@
+.review {
+  max-width: 760px;
+}
+
+.review h1 {
+  font-size: 36px;
+  font-weight: 900;
+  margin: 0 0 4px;
+}
+
+.review-progress {
+  margin: 0 0 20px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.review-card {
+  background: var(--panel);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.review-from {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.review-front {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.review-front p {
+  margin: 0;
+}
+
+.review-back {
+  width: 100%;
+  font-family: var(--font-read);
+  font-size: 19px;
+  line-height: 1.6;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--panel-deep);
+  border-left: 4px solid var(--blue);
+}
+
+.review-back p {
+  margin: 0;
+}
+
+.review-note {
+  margin: 0;
+  color: var(--muted);
+}
+
+.review-ratings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.review-ratings .btn {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 800;
+}
+
+.review-empty {
+  background: var(--panel);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  margin-bottom: 16px;
+}
+
+.review-big {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 900;
+}

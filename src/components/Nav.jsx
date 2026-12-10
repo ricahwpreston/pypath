@@ -2,11 +2,15 @@ import { useEffect } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { applyTheme } from '../theme/theme.js'
 import { useProgress } from '../progress/ProgressContext.jsx'
+import { loadContent } from '../content/loadContent.js'
+import { todaysQueueFor } from '../progress/reviewQueue.js'
+import { localDateString } from '../lib/dates.js'
 import './Nav.css'
 
 const LINKS = [
   { to: '/', label: 'Today', end: true },
   { to: '/roadmap', label: 'Roadmap' },
+  { to: '/review', label: 'Review' },
   { to: '/problems', label: 'Problems' },
   { to: '/settings', label: 'Settings' },
 ]
@@ -21,6 +25,7 @@ export default function Nav() {
   }, [theme])
 
   const next = theme === 'dark' ? 'light' : 'dark'
+  const dueCount = todaysQueueFor(progress, localDateString(), loadContent()).items.length
 
   return (
     <header className="site-header">
@@ -30,8 +35,19 @@ export default function Nav() {
         </Link>
         <nav aria-label="Main" className="main-nav">
           {LINKS.map((link) => (
-            <NavLink key={link.to} to={link.to} end={link.end} className="nav-link">
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.end}
+              className="nav-link"
+              aria-label={link.to === '/review' && dueCount > 0 ? `Review, ${dueCount} due` : undefined}
+            >
               {link.label}
+              {link.to === '/review' && dueCount > 0 && (
+                <span className="nav-count" aria-hidden="true">
+                  {dueCount}
+                </span>
+              )}
             </NavLink>
           ))}
         </nav>

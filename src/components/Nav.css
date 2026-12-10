@@ -64,3 +64,16 @@
   justify-content: center;
   cursor: pointer;
 }
+
+.nav-count {
+  margin-left: 6px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--blue);
+  color: var(--on-blue);
+  font-size: 13px;
+  line-height: 22px;
+  text-align: center;
+}
