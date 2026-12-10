@@ -1,0 +1,22 @@
+questions:
+  - q: When merging k sorted lists, what goes into the heap at the start?
+    choices: ["Every item of every list", "The first item of each list", "The last item of each list"]
+    answer: 1
+    why: The next smallest item overall is always at the front of some list.
+  - q: After popping an item, what do you push?
+    choices: ["Nothing", "The next item from the same list", "The smallest item from any list"]
+    answer: 1
+    why: That list's new front could be the next smallest.
+  - q: Why push (val, i, node) and not (val, node)?
+    choices: ["It's faster", "When values tie, Python would compare two nodes and crash", "heapq needs three items"]
+    answer: 1
+    why: The index i breaks ties before Python reaches the nodes.
+  - q: How long does merging N items from k lists take with a heap?
+    choices: ["O(N log k)", "O(N·k)", "O(k log N)"]
+    answer: 0
+    why: Each of the N items is pushed and popped once on a heap of at most k items.
+flashcards:
+  - front: Merge k sorted lists with a heap?
+    back: Heap of the k front items. Pop the smallest into the answer, push the next item from the same list. O(N log k).
+  - front: Why the middle index in (val, i, node)?
+    back: It's a tie-breaker, so Python never has to compare two nodes.

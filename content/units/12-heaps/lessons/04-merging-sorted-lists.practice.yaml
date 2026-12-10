@@ -1,0 +1,67 @@
+practice:
+  - type: predict
+    code: |
+      import heapq
+      lists = [[2, 6], [1, 9], [5]]
+      heap = [(lst[0], i) for i, lst in enumerate(lists)]
+      heapq.heapify(heap)
+      print(heapq.heappop(heap))
+      print(heap[0])
+    answer: |
+      (1, 1)
+      (2, 0)
+  - type: fill
+    prompt: |
+      Replace ____ so the heap only starts with the **first** item of each non-empty list, as `(value, list index, position)`.
+    code: |
+      import heapq
+
+      def merge_lists(lists):
+          heap = [____ for i, lst in enumerate(lists) if lst]
+          heapq.heapify(heap)
+          out = []
+          while heap:
+              value, i, pos = heapq.heappop(heap)
+              out.append(value)
+              if pos + 1 < len(lists[i]):
+                  heapq.heappush(heap, (lists[i][pos + 1], i, pos + 1))
+          return out
+    tests: |
+      check(merge_lists([[1, 4], [2, 5], [3]]), [1, 2, 3, 4, 5])
+      check(merge_lists([[], [2], []]), [2])
+      check(merge_lists([]), [])
+    solution: |
+      import heapq
+
+      def merge_lists(lists):
+          heap = [(lst[0], i, 0) for i, lst in enumerate(lists) if lst]
+          heapq.heapify(heap)
+          out = []
+          while heap:
+              value, i, pos = heapq.heappop(heap)
+              out.append(value)
+              if pos + 1 < len(lists[i]):
+                  heapq.heappush(heap, (lists[i][pos + 1], i, pos + 1))
+          return out
+  - type: fix
+    prompt: |
+      `smallest_node` should return the node with the smallest value from a list of linked-list nodes. It crashes with TypeError when two values are equal. Fix it with a tie-breaker.
+    code: |
+      import heapq
+
+      def smallest_node(nodes):
+          heap = [(node.val, node) for node in nodes]
+          heapq.heapify(heap)
+          return heap[0][-1]
+    tests: |
+      check(smallest_node([ListNode(4), ListNode(2), ListNode(2)]).val, 2)
+      check(smallest_node([ListNode(7)]).val, 7)
+    solution: |
+      import heapq
+
+      def smallest_node(nodes):
+          heap = [(node.val, i, node) for i, node in enumerate(nodes)]
+          heapq.heapify(heap)
+          return heap[0][-1]
+  - type: write
+    problem: merge-k-sorted

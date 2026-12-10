@@ -1,0 +1,22 @@
+questions:
+  - q: To keep the k largest items, which heap do you use?
+    choices: ["A max-heap of size k", "A min-heap of size k", "A min-heap of all n items"]
+    answer: 1
+    why: The weakest survivor sits at the top, ready to be thrown out.
+  - q: After processing everything, where is the kth largest?
+    choices: ["heap[0]", "heap[-1]", "heap[k]"]
+    answer: 0
+    why: It's the smallest of the k largest.
+  - q: How long does the size-k heap method take for n items?
+    choices: ["O(n log k)", "O(n²)", "O(k log n)"]
+    answer: 0
+    why: n pushes and pops on a heap that never grows past k.
+  - q: For "the k closest points", what do you push?
+    choices: ["Just the point", "(distance, point) tuples", "The distance only"]
+    answer: 1
+    why: The tuple ranks by distance but still remembers which point it was.
+flashcards:
+  - front: k largest with a heap?
+    back: Min-heap of size k. Push each item; if the size goes over k, pop. heap[0] is the kth largest.
+  - front: Why is the size-k heap better than sorting?
+    back: O(n log k) instead of O(n log n), only O(k) memory, and it works on a stream.

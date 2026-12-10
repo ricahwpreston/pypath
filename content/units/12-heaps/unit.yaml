@@ -1,0 +1,7 @@
+title: Heaps
+summary: A heap always knows its smallest item, and can hand it over or take a new item in O(log n). That makes it the tool for "top k", "next most urgent" and merging many sorted streams.
+goals:
+  - Explain how a heap stored in a list keeps its smallest item at index 0.
+  - Use heapq to push, pop and heapify, and make a max-heap with negative numbers.
+  - Find the k largest or k closest items with a heap of size k.
+  - Merge many sorted lists by always taking the smallest front item.
