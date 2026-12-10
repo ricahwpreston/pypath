@@ -38,6 +38,8 @@ docs/superpowers/   the design and the build plan
 
 ## Run it on your laptop (Windows 11, VS Code)
 
+New to the terminal? Every command used here is explained in `docs/learn/00-commands.md`.
+
 You need **Git**, **Node.js (LTS)** and **Python 3**. Keep the project **outside OneDrive** (for example `C:\Users\<you>\projects\pypath`), because OneDrive slows down folders with many small files.
 
 In VS Code's terminal, one line at a time:

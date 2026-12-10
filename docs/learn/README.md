@@ -2,6 +2,8 @@
 
 One plain-language note per build step. Each explains what was built and how it works, and ends with an optional "Your turn" exercise (about 15 minutes) so you can practise web development on your own site.
 
+**Start here:** [Every command you need](00-commands.md): moving around folders, running PyPath, Git, Python, and what to do when something goes wrong.
+
 | # | Note | You'll learn about |
 |---|---|---|
 | 1 | [The site skeleton](01-scaffold.md) | Vite, React components, routes, CSS variables |
