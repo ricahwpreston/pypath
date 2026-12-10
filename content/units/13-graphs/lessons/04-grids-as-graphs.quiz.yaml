@@ -1,0 +1,22 @@
+questions:
+  - q: In a grid graph, what are a cell's neighbours (usually)?
+    choices: ["All 8 surrounding cells", "Up, down, left and right, if inside the grid", "Every cell in the same row"]
+    answer: 1
+    why: Some problems allow diagonals, but four directions is the default.
+  - q: Why is a bounds check needed even though grid[-1] doesn't crash?
+    choices: ["It's slower without it", "Negative indexes wrap around to the other side, giving wrong neighbours", "It isn't needed"]
+    answer: 1
+    why: Python happily reads the last row, which isn't really next to row 0.
+  - q: For "how many minutes until all oranges rot", what kind of BFS?
+    choices: ["BFS from one rotten orange", "Multi-source BFS: every rotten orange starts in the queue together", "DFS"]
+    answer: 1
+    why: All rotting starts at minute 0, and each BFS level is one minute.
+  - q: Counting islands is like which graph problem?
+    choices: ["Shortest path", "Connected components", "Topological sort"]
+    answer: 1
+    why: Each island is one group of connected land cells.
+flashcards:
+  - front: Grid neighbours in code?
+    back: "for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]: nr, nc = r + dr, c + dc; check 0 <= nr < rows and 0 <= nc < cols."
+  - front: Multi-source BFS?
+    back: Start the queue with every source at once; each level of the BFS is one step (or minute) for all of them.

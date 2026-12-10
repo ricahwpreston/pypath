@@ -1,0 +1,22 @@
+questions:
+  - q: How do you check whether a and b are connected?
+    choices: ["parent[a] == parent[b]", "find(a) == find(b)", "a in parent"]
+    answer: 1
+    why: Only the roots identify the group.
+  - q: What does it mean when union(a, b) finds they already share a root?
+    choices: ["The edge closes a cycle", "There's a bug", "a equals b"]
+    answer: 0
+    why: They were already connected, so this edge adds a second route.
+  - q: How many groups are there after k successful unions of n items?
+    choices: ["n + k", "n - k", "k"]
+    answer: 1
+    why: Each successful union merges two groups into one.
+  - q: What is union-find good at?
+    choices: ["Shortest paths", "Answering 'are these connected?' while edges keep arriving", "Topological order"]
+    answer: 1
+    why: It tracks groups, not distances or order.
+flashcards:
+  - front: Union-find in three lines?
+    back: "parent = list(range(n)); find follows parent until parent[x] == x; union sets parent[find(a)] = find(b)."
+  - front: Path compression?
+    back: While finding, point nodes closer to the root (parent[x] = parent[parent[x]]) so later finds are faster.

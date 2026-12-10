@@ -1,0 +1,7 @@
+title: Graphs
+summary: Things connected to other things, like friends, roads, flights or courses that need other courses first. Trees and grids are special graphs, so this unit ties together almost everything so far, and it's where many medium interview problems live.
+goals:
+  - Store a graph as an adjacency list, from an edge list or a dict.
+  - Explore a graph with breadth-first and depth-first search, and find shortest paths by number of steps.
+  - Treat a grid as a graph and solve island and spreading problems.
+  - Order tasks with topological sort, group items with union-find, and find cheapest paths with Dijkstra.

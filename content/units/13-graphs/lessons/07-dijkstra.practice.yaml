@@ -1,0 +1,94 @@
+practice:
+  - type: predict
+    code: |
+      import heapq
+      graph = {0: [(1, 4), (2, 1)], 1: [], 2: [(1, 2)]}
+      dist = {0: 0}
+      heap = [(0, 0)]
+      while heap:
+          cost, node = heapq.heappop(heap)
+          if cost > dist[node]:
+              continue
+          for nxt, w in graph[node]:
+              if cost + w < dist.get(nxt, float("inf")):
+                  dist[nxt] = cost + w
+                  heapq.heappush(heap, (cost + w, nxt))
+      print(dist[1])
+    answer: |
+      3
+  - type: fill
+    prompt: |
+      Replace ____ so `cheapest` only records and pushes a route that is **cheaper** than the best known cost for `nxt`.
+    code: |
+      import heapq
+
+      def cheapest(graph, start):
+          dist = {start: 0}
+          heap = [(0, start)]
+          while heap:
+              cost, node = heapq.heappop(heap)
+              if cost > dist[node]:
+                  continue
+              for nxt, w in graph[node]:
+                  if ____:
+                      dist[nxt] = cost + w
+                      heapq.heappush(heap, (cost + w, nxt))
+          return dist
+    tests: |
+      check(cheapest({"A": [("B", 1), ("C", 5)], "B": [("C", 2)], "C": []}, "A"), {"A": 0, "B": 1, "C": 3})
+      check(cheapest({"A": []}, "A"), {"A": 0})
+    solution: |
+      import heapq
+
+      def cheapest(graph, start):
+          dist = {start: 0}
+          heap = [(0, start)]
+          while heap:
+              cost, node = heapq.heappop(heap)
+              if cost > dist[node]:
+                  continue
+              for nxt, w in graph[node]:
+                  if cost + w < dist.get(nxt, float("inf")):
+                      dist[nxt] = cost + w
+                      heapq.heappush(heap, (cost + w, nxt))
+          return dist
+  - type: fix
+    prompt: |
+      `cheapest_cost` uses a plain queue (BFS order), so it returns the first route found instead of the cheapest. Fix it to use a heap.
+    code: |
+      from collections import deque
+
+      def cheapest_cost(graph, start, goal):
+          queue = deque([(0, start)])
+          seen = {start}
+          while queue:
+              cost, node = queue.popleft()
+              if node == goal:
+                  return cost
+              for nxt, w in graph[node]:
+                  if nxt not in seen:
+                      seen.add(nxt)
+                      queue.append((cost + w, nxt))
+          return -1
+    tests: |
+      check(cheapest_cost({"A": [("C", 5), ("B", 1)], "B": [("C", 2)], "C": []}, "A", "C"), 3)
+      check(cheapest_cost({"A": [], "B": []}, "A", "B"), -1)
+    solution: |
+      import heapq
+
+      def cheapest_cost(graph, start, goal):
+          dist = {start: 0}
+          heap = [(0, start)]
+          while heap:
+              cost, node = heapq.heappop(heap)
+              if node == goal:
+                  return cost
+              if cost > dist[node]:
+                  continue
+              for nxt, w in graph[node]:
+                  if cost + w < dist.get(nxt, float("inf")):
+                      dist[nxt] = cost + w
+                      heapq.heappush(heap, (cost + w, nxt))
+          return -1
+  - type: write
+    problem: network-delay

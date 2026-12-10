@@ -1,0 +1,77 @@
+practice:
+  - type: predict
+    code: |
+      grid = [[1, 2, 3], [4, 5, 6]]
+      r, c = 1, 0
+      out = []
+      for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+          nr, nc = r + dr, c + dc
+          if 0 <= nr < len(grid) and 0 <= nc < len(grid[0]):
+              out.append(grid[nr][nc])
+      print(out)
+    answer: |
+      [1, 5]
+  - type: fill
+    prompt: |
+      Replace ____ with the bounds check so `neighbours` only returns cells inside the grid.
+    code: |
+      def neighbours(rows, cols, r, c):
+          out = []
+          for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+              nr, nc = r + dr, c + dc
+              if ____:
+                  out.append((nr, nc))
+          return out
+    tests: |
+      check(sorted(neighbours(2, 2, 0, 0)), [(0, 1), (1, 0)])
+      check(len(neighbours(3, 3, 1, 1)), 4)
+    solution: |
+      def neighbours(rows, cols, r, c):
+          out = []
+          for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+              nr, nc = r + dr, c + dc
+              if 0 <= nr < rows and 0 <= nc < cols:
+                  out.append((nr, nc))
+          return out
+  - type: fix
+    prompt: |
+      `land_count` should count land cells (1s) connected to `(r, c)`, which is land. It gives the wrong answer for cells on the top row or left column, because Python's negative indexes wrap around. Fix it.
+    code: |
+      def land_count(grid, r, c):
+          seen = set()
+
+          def dfs(r, c):
+              if r >= len(grid) or c >= len(grid[0]):
+                  return
+              if (r, c) in seen or grid[r][c] == 0:
+                  return
+              seen.add((r, c))
+              dfs(r + 1, c)
+              dfs(r - 1, c)
+              dfs(r, c + 1)
+              dfs(r, c - 1)
+
+          dfs(r, c)
+          return len(seen)
+    tests: |
+      check(land_count([[1, 0, 1], [0, 0, 1]], 0, 0), 1)
+      check(land_count([[1, 1], [0, 1]], 0, 0), 3)
+    solution: |
+      def land_count(grid, r, c):
+          seen = set()
+
+          def dfs(r, c):
+              if not (0 <= r < len(grid) and 0 <= c < len(grid[0])):
+                  return
+              if (r, c) in seen or grid[r][c] == 0:
+                  return
+              seen.add((r, c))
+              dfs(r + 1, c)
+              dfs(r - 1, c)
+              dfs(r, c + 1)
+              dfs(r, c - 1)
+
+          dfs(r, c)
+          return len(seen)
+  - type: write
+    problem: number-of-islands
