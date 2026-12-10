@@ -1,0 +1,83 @@
+practice:
+  - type: predict
+    code: |
+      nums = [2, 4, 6, 8, 10, 12]
+      low, high = 0, len(nums) - 1
+      mids = []
+      while low <= high:
+          mid = (low + high) // 2
+          mids.append(mid)
+          if nums[mid] == 10:
+              break
+          if nums[mid] < 10:
+              low = mid + 1
+          else:
+              high = mid - 1
+      print(mids)
+    answer: |
+      [2, 4]
+  - type: fill
+    prompt: |
+      Replace ____ with the middle index between `low` and `high`.
+    code: |
+      def contains(nums, target):
+          low, high = 0, len(nums) - 1
+          while low <= high:
+              mid = ____
+              if nums[mid] == target:
+                  return True
+              if nums[mid] < target:
+                  low = mid + 1
+              else:
+                  high = mid - 1
+          return False
+    tests: |
+      check(contains([1, 3, 5, 7], 5), True)
+      check(contains([1, 3, 5, 7], 4), False)
+      check(contains([], 1), False)
+      check(contains([9], 9), True)
+    solution: |
+      def contains(nums, target):
+          low, high = 0, len(nums) - 1
+          while low <= high:
+              mid = (low + high) // 2
+              if nums[mid] == target:
+                  return True
+              if nums[mid] < target:
+                  low = mid + 1
+              else:
+                  high = mid - 1
+          return False
+  - type: fix
+    prompt: |
+      This binary search misses targets that end up as the last item left to check (try 9 in `[1, 5, 9]`, or anything in a one-item list). Fix the loop condition.
+    code: |
+      def contains(nums, target):
+          low, high = 0, len(nums) - 1
+          while low < high:
+              mid = (low + high) // 2
+              if nums[mid] == target:
+                  return True
+              if nums[mid] < target:
+                  low = mid + 1
+              else:
+                  high = mid - 1
+          return False
+    tests: |
+      check(contains([1, 5, 9], 9), True)
+      check(contains([4], 4), True)
+      check(contains([1, 5, 9], 2), False)
+    solution: |
+      def contains(nums, target):
+          low, high = 0, len(nums) - 1
+          while low <= high:
+              mid = (low + high) // 2
+              if nums[mid] == target:
+                  return True
+              if nums[mid] < target:
+                  low = mid + 1
+              else:
+                  high = mid - 1
+          return False
+  - type: write
+    problem: binary-search

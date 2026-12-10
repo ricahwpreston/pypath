@@ -1,0 +1,24 @@
+questions:
+  - q: "nums = [1, 4, 4, 9]. What is bisect_left(nums, 4)?"
+    choices: ["1", "2", "3"]
+    answer: 0
+    why: The first position with a value >= 4 is index 1.
+  - q: Where would 5 be inserted to keep [1, 4, 4, 9] sorted?
+    choices: ["2", "3", "4"]
+    answer: 1
+    why: The first value >= 5 is 9, at index 3.
+  - q: In a lower-bound search, nums[mid] >= target. What do you do?
+    choices: ["Return mid", "Save mid as the answer and search left", "Search right"]
+    answer: 1
+    why: mid might be the boundary, but there could be an earlier position that also qualifies.
+  - q: How do you count how many times x appears in a sorted list?
+    choices: ["bisect_right(nums, x) - bisect_left(nums, x)", "nums.count(x) // 2", "bisect_left(nums, x)"]
+    answer: 0
+    why: Everything from the first >= x up to (not including) the first > x equals x.
+flashcards:
+  - front: Lower bound (first position >= target)?
+    back: answer = len(nums); on nums[mid] >= target, answer = mid and high = mid - 1; else low = mid + 1.
+  - front: bisect_left vs bisect_right?
+    back: "bisect_left: first index with value >= x. bisect_right: first index with value > x."
+  - front: Insert position for x in a sorted list?
+    back: The lower bound, bisect_left(nums, x).

@@ -1,0 +1,77 @@
+practice:
+  - type: predict
+    code: |
+      from bisect import bisect_left, bisect_right
+      nums = [1, 2, 2, 2, 3]
+      print(bisect_left(nums, 2), bisect_right(nums, 2))
+      print(bisect_left(nums, 4))
+    answer: |
+      1 4
+      5
+  - type: fill
+    prompt: |
+      `lower_bound` returns the first position where `nums[i] >= target`, or `len(nums)`. When `nums[mid] >= target`, it saves `mid` and keeps looking left. Replace ____ with the new `high`.
+    code: |
+      def lower_bound(nums, target):
+          low, high = 0, len(nums) - 1
+          answer = len(nums)
+          while low <= high:
+              mid = (low + high) // 2
+              if nums[mid] >= target:
+                  answer = mid
+                  high = ____
+              else:
+                  low = mid + 1
+          return answer
+    tests: |
+      check(lower_bound([1, 2, 2, 2, 3], 2), 1)
+      check(lower_bound([1, 3, 5], 4), 2)
+      check(lower_bound([1, 3, 5], 9), 3)
+      check(lower_bound([], 1), 0)
+    solution: |
+      def lower_bound(nums, target):
+          low, high = 0, len(nums) - 1
+          answer = len(nums)
+          while low <= high:
+              mid = (low + high) // 2
+              if nums[mid] >= target:
+                  answer = mid
+                  high = mid - 1
+              else:
+                  low = mid + 1
+          return answer
+  - type: fix
+    prompt: |
+      `first_index` should return the **first** position of `target` in a sorted list, or -1. It returns whichever copy it happens to land on. Fix it so it keeps looking left after a match.
+    code: |
+      def first_index(nums, target):
+          low, high = 0, len(nums) - 1
+          while low <= high:
+              mid = (low + high) // 2
+              if nums[mid] == target:
+                  return mid
+              if nums[mid] < target:
+                  low = mid + 1
+              else:
+                  high = mid - 1
+          return -1
+    tests: |
+      check(first_index([2, 2, 2, 2, 2], 2), 0)
+      check(first_index([1, 2, 2, 3], 2), 1)
+      check(first_index([1, 3], 2), -1)
+    solution: |
+      def first_index(nums, target):
+          low, high = 0, len(nums) - 1
+          found = -1
+          while low <= high:
+              mid = (low + high) // 2
+              if nums[mid] == target:
+                  found = mid
+                  high = mid - 1
+              elif nums[mid] < target:
+                  low = mid + 1
+              else:
+                  high = mid - 1
+          return found
+  - type: write
+    problem: first-last-position

@@ -1,0 +1,58 @@
+practice:
+  - type: predict
+    code: |
+      piles = [4, 9]
+      for speed in [1, 3, 5, 9]:
+          hours = sum((p + speed - 1) // speed for p in piles)
+          print(speed, hours)
+    answer: |
+      1 13
+      3 5
+      5 3
+      9 2
+  - type: fill
+    prompt: |
+      `hours_needed` works out how many hours it takes to eat every pile at `speed` bananas per hour, where a pile that isn't finished still takes a whole hour. Replace ____ with whole-number division of `p` by `speed` **rounded up**.
+    code: |
+      def hours_needed(piles, speed):
+          return sum(____ for p in piles)
+    tests: |
+      check(hours_needed([7], 3), 3)
+      check(hours_needed([6], 3), 2)
+      check(hours_needed([3, 6, 7, 11], 4), 8)
+      check(hours_needed([], 5), 0)
+    solution: |
+      def hours_needed(piles, speed):
+          return sum((p + speed - 1) // speed for p in piles)
+  - type: fix
+    prompt: |
+      `first_true(limit)` should return the smallest x from 1 to `limit` where `x * x >= 50`. It returns the biggest x that does **not** work instead. Fix what happens on a "yes".
+    code: |
+      def first_true(limit):
+          low, high = 1, limit
+          answer = limit
+          while low <= high:
+              mid = (low + high) // 2
+              if mid * mid >= 50:
+                  high = mid - 1
+              else:
+                  answer = mid
+                  low = mid + 1
+          return answer
+    tests: |
+      check(first_true(100), 8)
+      check(first_true(10), 8)
+    solution: |
+      def first_true(limit):
+          low, high = 1, limit
+          answer = limit
+          while low <= high:
+              mid = (low + high) // 2
+              if mid * mid >= 50:
+                  answer = mid
+                  high = mid - 1
+              else:
+                  low = mid + 1
+          return answer
+  - type: write
+    problem: min-speed

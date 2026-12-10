@@ -1,0 +1,8 @@
+title: Sorting and binary search
+summary: How sorting works and how to sort by anything you like, then the most powerful thing a sorted list gives you, binary search, which finds things in O(log n) and can even search for the best answer to a whole problem.
+goals:
+  - Explain merge sort (split, sort the halves, merge) and why it's O(n log n).
+  - Sort by any rule with sorted(..., key=...), including ties.
+  - Write binary search without off-by-one mistakes.
+  - Find the first and last position of a value, and where a new value would go.
+  - Binary search for the smallest answer that works.

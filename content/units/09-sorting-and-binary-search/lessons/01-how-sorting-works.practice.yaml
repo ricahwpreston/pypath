@@ -1,0 +1,74 @@
+practice:
+  - type: predict
+    code: |
+      def split_down(nums, depth=0):
+          print("  " * depth + str(nums))
+          if len(nums) > 1:
+              mid = len(nums) // 2
+              split_down(nums[:mid], depth + 1)
+              split_down(nums[mid:], depth + 1)
+
+      split_down([3, 1, 2])
+    answer: |
+      [3, 1, 2]
+        [3]
+        [1, 2]
+          [1]
+          [2]
+  - type: fill
+    prompt: |
+      Replace ____ with the middle position that splits `nums` into two halves.
+    code: |
+      def halves(nums):
+          mid = ____
+          return nums[:mid], nums[mid:]
+    tests: |
+      check(halves([1, 2, 3, 4]), ([1, 2], [3, 4]))
+      check(halves([1, 2, 3]), ([1], [2, 3]))
+      check(halves([7]), ([], [7]))
+    solution: |
+      def halves(nums):
+          mid = len(nums) // 2
+          return nums[:mid], nums[mid:]
+  - type: fix
+    prompt: |
+      This `merge_sort` never stops splitting and ends with a RecursionError. Add the base case.
+    code: |
+      def merge(a, b):
+          out = []
+          i = j = 0
+          while i < len(a) and j < len(b):
+              if a[i] <= b[j]:
+                  out.append(a[i])
+                  i += 1
+              else:
+                  out.append(b[j])
+                  j += 1
+          return out + a[i:] + b[j:]
+
+      def merge_sort(nums):
+          mid = len(nums) // 2
+          return merge(merge_sort(nums[:mid]), merge_sort(nums[mid:]))
+    tests: |
+      check(merge_sort([3, 1, 2]), [1, 2, 3])
+      check(merge_sort([]), [])
+    solution: |
+      def merge(a, b):
+          out = []
+          i = j = 0
+          while i < len(a) and j < len(b):
+              if a[i] <= b[j]:
+                  out.append(a[i])
+                  i += 1
+              else:
+                  out.append(b[j])
+                  j += 1
+          return out + a[i:] + b[j:]
+
+      def merge_sort(nums):
+          if len(nums) <= 1:
+              return nums
+          mid = len(nums) // 2
+          return merge(merge_sort(nums[:mid]), merge_sort(nums[mid:]))
+  - type: write
+    problem: merge-sort

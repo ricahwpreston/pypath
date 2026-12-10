@@ -1,0 +1,24 @@
+questions:
+  - q: About how many steps does binary search need for 1,000,000 sorted items?
+    choices: ["About 20", "About 1,000", "About 500,000"]
+    answer: 0
+    why: Each step halves what's left, and 2²⁰ is about a million.
+  - q: nums[mid] is smaller than the target. What's next?
+    choices: ["high = mid - 1", "low = mid + 1", "low = mid"]
+    answer: 1
+    why: The target can only be to the right of mid, and mid itself is already ruled out.
+  - q: When does the search stop without finding the target?
+    choices: ["When low > high", "When mid == 0", "After n steps"]
+    answer: 0
+    why: low > high means there's nothing left in the range.
+  - q: What must be true about the list?
+    choices: ["It must be sorted", "It must have an even length", "It must have no repeats"]
+    answer: 0
+    why: Throwing away half only works because the order tells you where the target can be.
+flashcards:
+  - front: Binary search loop?
+    back: low, high = 0, len - 1; while low <= high, mid = (low + high) // 2; equal → found; too small → low = mid + 1; too big → high = mid - 1.
+  - front: Time and space of binary search?
+    back: O(log n) time, O(1) space. Needs sorted data.
+  - front: Two classic binary search bugs?
+    back: "while low < high (misses the last item) and low = mid / high = mid (can loop forever)."

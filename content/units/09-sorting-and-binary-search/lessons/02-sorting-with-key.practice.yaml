@@ -1,0 +1,35 @@
+practice:
+  - type: predict
+    code: |
+      words = ["bb", "a", "ccc", "dd"]
+      print(sorted(words, key=len))
+      print(sorted(words, key=len, reverse=True))
+    answer: |
+      ['a', 'bb', 'dd', 'ccc']
+      ['ccc', 'bb', 'dd', 'a']
+  - type: fill
+    prompt: |
+      Replace ____ with a key so `by_last_letter` sorts words by their **last** letter.
+    code: |
+      def by_last_letter(words):
+          return sorted(words, key=____)
+    tests: |
+      check(by_last_letter(["cab", "dog", "bee"]), ["cab", "bee", "dog"])
+      check(by_last_letter([]), [])
+    solution: |
+      def by_last_letter(words):
+          return sorted(words, key=lambda w: w[-1])
+  - type: fix
+    prompt: |
+      `rank` should sort (name, score) pairs by score **highest first**, and break ties by name **A to Z**. With `reverse=True`, the tied names come out Z to A. Fix the key.
+    code: |
+      def rank(scores):
+          return sorted(scores, key=lambda s: (s[1], s[0]), reverse=True)
+    tests: |
+      check(rank([("cy", 90), ("ana", 95), ("ben", 90)]), [("ana", 95), ("ben", 90), ("cy", 90)])
+      check(rank([("x", 1)]), [("x", 1)])
+    solution: |
+      def rank(scores):
+          return sorted(scores, key=lambda s: (-s[1], s[0]))
+  - type: write
+    problem: sort-by-second
