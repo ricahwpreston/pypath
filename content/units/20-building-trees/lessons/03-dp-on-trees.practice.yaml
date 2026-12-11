@@ -1,0 +1,81 @@
+practice:
+  - type: predict
+    code: |
+      def best(node):
+          if node is None:
+              return (0, 0)
+          left, right = best(node.left), best(node.right)
+          return (node.val + left[1] + right[1], max(left) + max(right))
+
+      print(best(build_tree([5, 1, 1])))
+    answer: |
+      (5, 2)
+  - type: fill
+    prompt: |
+      Replace ____ so `diameter` records the longest path that bends at each node.
+    code: |
+      def diameter(root):
+          best = 0
+
+          def height(node):
+              nonlocal best
+              if node is None:
+                  return 0
+              left = height(node.left)
+              right = height(node.right)
+              best = max(best, ____)
+              return 1 + max(left, right)
+
+          height(root)
+          return best
+    tests: |
+      check(diameter(build_tree([1, 2, 3, 4, 5])), 3)
+      check(diameter(build_tree([1])), 0)
+    solution: |
+      def diameter(root):
+          best = 0
+
+          def height(node):
+              nonlocal best
+              if node is None:
+                  return 0
+              left = height(node.left)
+              right = height(node.right)
+              best = max(best, left + right)
+              return 1 + max(left, right)
+
+          height(root)
+          return best
+  - type: fix
+    prompt: |
+      `diameter` only measures the path through the root, but the longest path can bend lower down. Fix it to record the best bend at every node.
+    code: |
+      def diameter(root):
+          def height(node):
+              if node is None:
+                  return 0
+              return 1 + max(height(node.left), height(node.right))
+
+          if root is None:
+              return 0
+          return height(root.left) + height(root.right)
+    tests: |
+      check(diameter(build_tree([1, 2, None, 3, 4, 5, None, None, 6])), 4)
+      check(diameter(build_tree([1, 2, 3])), 2)
+    solution: |
+      def diameter(root):
+          best = 0
+
+          def height(node):
+              nonlocal best
+              if node is None:
+                  return 0
+              left = height(node.left)
+              right = height(node.right)
+              best = max(best, left + right)
+              return 1 + max(left, right)
+
+          height(root)
+          return best
+  - type: write
+    problem: rob-the-tree

@@ -1,0 +1,22 @@
+questions:
+  - q: Why are markers for empty children needed?
+    choices: ["To save space", "Without them, the same values could describe different shapes", "For sorting"]
+    answer: 1
+    why: '"1,2" alone could mean 2 is a left or a right child.'
+  - q: When loading, what do you do after creating a node?
+    choices: ["Load its right subtree, then its left", "Load its left subtree, then its right", "Load its parent"]
+    answer: 1
+    why: The same order it was saved in (preorder).
+  - q: A tree with 5 nodes is saved this way. How many # markers?
+    choices: ["5", "6", "10"]
+    answer: 1
+    why: Always one more than the number of nodes.
+  - q: What should serialize(None) return?
+    choices: ['""', '"#"', '"None"']
+    answer: 1
+    why: An empty tree is just one empty marker.
+flashcards:
+  - front: Serialize a tree?
+    back: Preorder of values with # for every None, joined by commas.
+  - front: Deserialize?
+    back: Iterate the parts; # → None; else a node whose left then right are loaded recursively.

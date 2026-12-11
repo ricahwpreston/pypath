@@ -205,6 +205,7 @@ topics:
         title: Tree construction
         target: 5
         use: Build a tree from lists like its traversals.
+        lesson: 20-building-trees/01-building-from-traversals
 
   - id: recursion
     title: Recursion
@@ -328,6 +329,7 @@ topics:
         title: DP on trees
         target: 5
         use: Each node's answer from its children's answers, with choices.
+        lesson: 20-building-trees/03-dp-on-trees
 
   - id: greedy
     title: Greedy

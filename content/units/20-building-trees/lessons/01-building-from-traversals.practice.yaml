@@ -1,0 +1,72 @@
+practice:
+  - type: predict
+    code: |
+      preorder = [1, 2, 4, 3]
+      inorder = [4, 2, 1, 3]
+      root = preorder[0]
+      mid = inorder.index(root)
+      print(root, inorder[:mid], inorder[mid + 1:])
+    answer: |
+      1 [4, 2] [3]
+  - type: fill
+    prompt: |
+      Replace ____ so `to_bst` makes the middle value the root of each part.
+    code: |
+      def to_bst(values):
+          if not values:
+              return None
+          mid = ____
+          node = TreeNode(values[mid])
+          node.left = to_bst(values[:mid])
+          node.right = to_bst(values[mid + 1:])
+          return node
+    tests: |
+      check(tree_to_list(to_bst([1, 2, 3])), [2, 1, 3])
+      check(to_bst([]), None)
+    solution: |
+      def to_bst(values):
+          if not values:
+              return None
+          mid = len(values) // 2
+          node = TreeNode(values[mid])
+          node.left = to_bst(values[:mid])
+          node.right = to_bst(values[mid + 1:])
+          return node
+  - type: fix
+    prompt: |
+      `build` rebuilds a tree from preorder and inorder, but it builds the right subtree before the left, so it takes the wrong preorder values. Fix the order.
+    code: |
+      def rebuild(preorder, inorder):
+          where = {v: i for i, v in enumerate(inorder)}
+          it = iter(preorder)
+
+          def build(lo, hi):
+              if lo > hi:
+                  return None
+              value = next(it)
+              node = TreeNode(value)
+              node.right = build(where[value] + 1, hi)
+              node.left = build(lo, where[value] - 1)
+              return node
+
+          return build(0, len(inorder) - 1)
+    tests: |
+      check(tree_to_list(rebuild([3, 9, 20, 15, 7], [9, 3, 15, 20, 7])), [3, 9, 20, None, None, 15, 7])
+      check(rebuild([], []), None)
+    solution: |
+      def rebuild(preorder, inorder):
+          where = {v: i for i, v in enumerate(inorder)}
+          it = iter(preorder)
+
+          def build(lo, hi):
+              if lo > hi:
+                  return None
+              value = next(it)
+              node = TreeNode(value)
+              node.left = build(lo, where[value] - 1)
+              node.right = build(where[value] + 1, hi)
+              return node
+
+          return build(0, len(inorder) - 1)
+  - type: write
+    problem: build-from-preorder-inorder

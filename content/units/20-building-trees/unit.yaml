@@ -1,0 +1,6 @@
+title: Building trees and tree DP
+summary: Two harder tree skills that come up in interviews. Building a tree back from lists (its traversals, or a saved string), and dynamic programming on trees, where every node combines answers from its children, sometimes with a choice to make.
+goals:
+  - Rebuild a binary tree from its preorder and inorder lists.
+  - Save a tree to a string and load it back.
+  - Solve tree problems where each node returns more than one number (DP on trees).
