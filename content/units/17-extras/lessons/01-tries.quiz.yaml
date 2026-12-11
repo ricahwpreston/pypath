@@ -1,0 +1,22 @@
+questions:
+  - q: What does each edge of a trie stand for?
+    choices: ["A whole word", "One letter", "A number"]
+    answer: 1
+    why: Words that share a beginning share a path.
+  - q: Why does each node need an is_word flag?
+    choices: ["To store 'app' and 'apple' and tell them apart from plain prefixes", "To sort the words", "To count letters"]
+    answer: 0
+    why: Otherwise every prefix of a word would look like a word.
+  - q: How long does looking up a word of length L take?
+    choices: ["O(L)", "O(number of words)", "O(L²)"]
+    answer: 0
+    why: One step per letter, however many words are stored.
+  - q: "Trie holds only 'apple'. What do search('app') and starts_with('app') return?"
+    choices: ["True, True", "False, True", "False, False"]
+    answer: 1
+    why: "'app' is a prefix but not a stored word."
+flashcards:
+  - front: Trie node?
+    back: A dict of children (letter → node) plus an is_word flag.
+  - front: search vs starts_with?
+    back: Both walk the letters and fail on a missing one; search returns node.is_word at the end, starts_with returns True.

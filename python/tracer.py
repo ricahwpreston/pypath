@@ -10,7 +10,8 @@ import io
 import sys
 import types
 
-from harness import CODE_FILE, describe_error
+from harness import CODE_FILE, describe_error, fresh_namespace
+from nodes import HELPERS
 
 MAX_DEPTH = 3
 
@@ -19,24 +20,61 @@ class _StepLimit(Exception):
     pass
 
 
-def serialize(value, depth=0):
-    """Turn a Python value into plain data the website can draw."""
+MAX_NODES = 40
+MAX_FIELDS = 8
+
+
+_CONTAINERS = (dict, list, tuple, set, frozenset, collections.deque)
+
+
+def _is_instance_of_own_class(value):
+    # Counter, OrderedDict and other container subclasses have a __dict__ too,
+    # but they should still be drawn as the containers they are.
+    return hasattr(value, "__dict__") and not isinstance(
+        value, (type, types.ModuleType, types.FunctionType, types.BuiltinFunctionType) + _CONTAINERS
+    )
+
+
+def serialize(value, depth=0, seen=None):
+    """Turn a Python value into plain data the website can draw.
+
+    Objects of your own classes (like linked list or tree nodes) keep their
+    links: a node met a second time becomes a "ref" to its id, so a list that
+    loops back on itself can be drawn without going round forever.
+    """
+    if seen is None:
+        seen = {}
     if value is None or isinstance(value, (bool, int, float, str)):
         return value
+    if isinstance(value, type):
+        return {"type": "other", "repr": f"class {value.__name__}"}
+    if _is_instance_of_own_class(value):
+        cls = type(value).__name__
+        if id(value) in seen:
+            return {"type": "ref", "id": seen[id(value)], "cls": cls}
+        if len(seen) >= MAX_NODES:
+            return {"type": "other", "repr": "…"}
+        seen[id(value)] = len(seen) + 1
+        node_id = seen[id(value)]
+        fields = {}
+        for name, field in list(vars(value).items())[:MAX_FIELDS]:
+            # Links between objects don't use up depth, so long chains still draw.
+            fields[name] = serialize(field, depth if _is_instance_of_own_class(field) else depth + 1, seen)
+        return {"type": "object", "cls": cls, "id": node_id, "fields": fields}
     if depth >= MAX_DEPTH:
         return {"type": "other", "repr": repr(value)[:80]}
     if isinstance(value, collections.deque):
-        return {"type": "deque", "items": [serialize(v, depth + 1) for v in value]}
+        return {"type": "deque", "items": [serialize(v, depth + 1, seen) for v in value]}
     if isinstance(value, list):
-        return {"type": "list", "items": [serialize(v, depth + 1) for v in value]}
+        return {"type": "list", "items": [serialize(v, depth + 1, seen) for v in value]}
     if isinstance(value, tuple):
-        return {"type": "tuple", "items": [serialize(v, depth + 1) for v in value]}
+        return {"type": "tuple", "items": [serialize(v, depth + 1, seen) for v in value]}
     if isinstance(value, (set, frozenset)):
-        return {"type": "set", "items": [serialize(v, depth + 1) for v in sorted(value, key=repr)]}
+        return {"type": "set", "items": [serialize(v, depth + 1, seen) for v in sorted(value, key=repr)]}
     if isinstance(value, dict):
         return {
             "type": "dict",
-            "items": [[serialize(k, depth + 1), serialize(v, depth + 1)] for k, v in value.items()],
+            "items": [[serialize(k, depth + 1, seen), serialize(v, depth + 1, seen)] for k, v in value.items()],
         }
     if isinstance(value, (types.FunctionType, types.BuiltinFunctionType)):
         return {"type": "function", "name": value.__name__}
@@ -47,7 +85,9 @@ def _visible(names):
     return {
         name: serialize(value)
         for name, value in names.items()
-        if not name.startswith("__") and not isinstance(value, types.ModuleType)
+        if not name.startswith("__")
+        and not isinstance(value, types.ModuleType)
+        and HELPERS.get(name) is not value
     }
 
 
@@ -66,7 +106,7 @@ def trace_code(code, max_steps=500):
     steps = []
     error = None
     truncated = False
-    namespace = {"__name__": "__main__"}
+    namespace = fresh_namespace()
 
     def local_trace(frame, event, arg):
         if event == "line":

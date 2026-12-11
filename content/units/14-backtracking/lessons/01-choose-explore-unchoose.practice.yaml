@@ -1,0 +1,90 @@
+practice:
+  - type: predict
+    code: |
+      out = []
+      def go(path):
+          if len(path) == 2:
+              out.append(path[:])
+              return
+          for x in [1, 2]:
+              path.append(x)
+              go(path)
+              path.pop()
+      go([])
+      print(out)
+    answer: |
+      [[1, 1], [1, 2], [2, 1], [2, 2]]
+  - type: fill
+    prompt: |
+      Replace ____ with the un-choose step so every binary string of length `n` is produced.
+    code: |
+      def binary_strings(n):
+          results = []
+
+          def backtrack(path):
+              if len(path) == n:
+                  results.append("".join(path))
+                  return
+              for bit in "01":
+                  path.append(bit)
+                  backtrack(path)
+                  ____
+
+          backtrack([])
+          return results
+    tests: |
+      check(binary_strings(2), ["00", "01", "10", "11"])
+      check(binary_strings(1), ["0", "1"])
+    solution: |
+      def binary_strings(n):
+          results = []
+
+          def backtrack(path):
+              if len(path) == n:
+                  results.append("".join(path))
+                  return
+              for bit in "01":
+                  path.append(bit)
+                  backtrack(path)
+                  path.pop()
+
+          backtrack([])
+          return results
+  - type: fix
+    prompt: |
+      `pairs` should list every pair `[a, b]` with `a` and `b` taken from `nums`. Every saved pair comes out empty. Fix it.
+    code: |
+      def pairs(nums):
+          results = []
+
+          def backtrack(path):
+              if len(path) == 2:
+                  results.append(path)
+                  return
+              for x in nums:
+                  path.append(x)
+                  backtrack(path)
+                  path.pop()
+
+          backtrack([])
+          return results
+    tests: |
+      check(pairs([1, 2]), [[1, 1], [1, 2], [2, 1], [2, 2]])
+      check(pairs([5]), [[5, 5]])
+    solution: |
+      def pairs(nums):
+          results = []
+
+          def backtrack(path):
+              if len(path) == 2:
+                  results.append(path[:])
+                  return
+              for x in nums:
+                  path.append(x)
+                  backtrack(path)
+                  path.pop()
+
+          backtrack([])
+          return results
+  - type: write
+    problem: letter-case-permutations

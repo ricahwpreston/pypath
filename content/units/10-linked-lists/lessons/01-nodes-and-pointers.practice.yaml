@@ -1,0 +1,38 @@
+practice:
+  - type: predict
+    code: |
+      head = ListNode(1, ListNode(2))
+      print(head.val, head.next.val)
+      print(head.next.next)
+    answer: |
+      1 2
+      None
+  - type: fill
+    prompt: |
+      `add_front` returns a new head with `val` in front of the old list. Replace ____ so the new node points to the old head.
+    code: |
+      def add_front(head, val):
+          return ListNode(val, ____)
+    tests: |
+      check(to_list(add_front(build_list([2, 3]), 1)), [1, 2, 3])
+      check(to_list(add_front(None, 9)), [9])
+    solution: |
+      def add_front(head, val):
+          return ListNode(val, head)
+  - type: fix
+    prompt: |
+      `second_value` should return the value of the second node, or None if the list has fewer than 2 nodes. It crashes on short lists. Fix it.
+    code: |
+      def second_value(head):
+          return head.next.val
+    tests: |
+      check(second_value(build_list([4, 5, 6])), 5)
+      check(second_value(build_list([4])), None)
+      check(second_value(None), None)
+    solution: |
+      def second_value(head):
+          if head is None or head.next is None:
+              return None
+          return head.next.val
+  - type: write
+    problem: list-length

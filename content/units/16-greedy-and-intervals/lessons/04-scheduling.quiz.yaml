@@ -1,0 +1,22 @@
+questions:
+  - q: To keep the most non-overlapping intervals, sort by...
+    choices: ["start", "end", "length"]
+    answer: 1
+    why: Finishing earliest leaves the most room for the rest.
+  - q: How do you count the rooms needed?
+    choices: ["Count all overlapping pairs", "Sweep through starts and ends; +1 per start, -1 per finished meeting; keep the maximum", "Count the intervals"]
+    answer: 1
+    why: The peak of the running count is the number of rooms.
+  - q: A meeting ends at 10 and another starts at 10. Do they need two rooms?
+    choices: ["Yes", "No, the room is free again at 10"]
+    answer: 1
+    why: That's why ends with ends[j] <= s are processed first.
+  - q: "'Remove the fewest intervals so none overlap' equals..."
+    choices: ["n minus the most you can keep", "the number of overlapping pairs", "the number of rooms"]
+    answer: 0
+    why: Keeping the most and removing the fewest are the same choice.
+flashcards:
+  - front: Meeting rooms needed?
+    back: Sort starts and ends; for each start, release rooms whose end <= start, add one; the answer is the peak.
+  - front: Most non-overlapping intervals?
+    back: "Sort by end; keep an interval if start >= last kept end."

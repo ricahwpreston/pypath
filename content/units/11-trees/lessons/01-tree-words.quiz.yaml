@@ -1,0 +1,24 @@
+questions:
+  - q: What is a leaf?
+    choices: ["The top node", "A node with no children", "A node with two children"]
+    answer: 1
+    why: Both left and right are None.
+  - q: How many children can a node in a binary tree have?
+    choices: ["Exactly 2", "0, 1 or 2", "Any number"]
+    answer: 1
+    why: Up to two; missing children are None.
+  - q: "build_tree([1, 2, 3]). What is root.right.val?"
+    choices: ["2", "3", "None"]
+    answer: 1
+    why: Level by level, left to right; 2 is the left child and 3 the right.
+  - q: Why does recursion fit trees so well?
+    choices: ["Each child is the root of a smaller tree of the same kind", "Trees are always small", "Python only allows recursion on trees"]
+    answer: 0
+    why: Solve the problem for each subtree, then combine.
+flashcards:
+  - front: Root, leaf, subtree?
+    back: Root is the top node; a leaf has no children; a subtree is a node plus everything below it.
+  - front: Depth vs height?
+    back: Depth of a node is its distance from the root. Height of a tree is the number of nodes on its longest root-to-leaf path.
+  - front: What does build_tree([3, 9, 20, None, None, 15, 7]) mean?
+    back: Levels left to right; None marks a missing child. 3 has children 9 and 20; 20 has 15 and 7.

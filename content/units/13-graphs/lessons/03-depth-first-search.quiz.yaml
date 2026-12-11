@@ -1,0 +1,22 @@
+questions:
+  - q: What does DFS use instead of BFS's queue?
+    choices: ["A heap", "A stack (or the call stack, with recursion)", "A sorted list"]
+    answer: 1
+    why: Last in, first out keeps it going deeper.
+  - q: How do you count connected components?
+    choices: ["Run DFS once from node 0", "Loop over every node; each unseen one starts a new group and gets a DFS", "Count the edges"]
+    answer: 1
+    why: Each DFS marks one whole group.
+  - q: When would you pick iterative DFS over recursive DFS?
+    choices: ["When the graph could be thousands of levels deep", "Never", "When the graph is undirected"]
+    answer: 0
+    why: Python's recursion limit is about 1,000.
+  - q: Does DFS find the shortest path?
+    choices: ["Yes, always", "No, only a path; use BFS for the fewest steps"]
+    answer: 1
+    why: DFS may wander down a long route first.
+flashcards:
+  - front: Recursive DFS on a graph?
+    back: "def dfs(node): seen.add(node); for nxt in graph[node]: if nxt not in seen: dfs(nxt)."
+  - front: Counting connected components?
+    back: For every node not yet seen, count += 1 and DFS (or BFS) from it.

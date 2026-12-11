@@ -1,0 +1,22 @@
+questions:
+  - q: How many orderings do 4 different items have?
+    choices: ["16", "24", "8"]
+    answer: 1
+    why: "4! = 4 × 3 × 2 × 1 = 24."
+  - q: At each level of the permutations tree, what are the choices?
+    choices: ["Include or skip", "Every item not used yet", "Only items after the last one chosen"]
+    answer: 1
+    why: Order matters, so any unused item can go next.
+  - q: What must be undone when backing up?
+    choices: ["Only path", "path and used[i]", "Nothing"]
+    answer: 1
+    why: Otherwise the item stays marked as used.
+  - q: How does permutations differ from subsets?
+    choices: ["Subsets care about order", "Permutations care about order and use every item", "They're the same"]
+    answer: 1
+    why: "[1, 2] and [2, 1] are one subset but two permutations."
+flashcards:
+  - front: Permutations with backtracking?
+    back: Loop over every index; skip used ones; mark used and append; recurse; pop and unmark.
+  - front: How many permutations of n items?
+    back: n! (n factorial). Grows very fast.

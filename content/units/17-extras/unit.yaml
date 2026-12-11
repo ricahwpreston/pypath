@@ -1,0 +1,6 @@
+title: Extras
+summary: Three small tools that show up in interviews often enough to know by heart, but don't need a whole unit each. Tries for prefixes and autocomplete, bit tricks for counting and xor puzzles, and number tricks like gcd and fast powers.
+goals:
+  - Build a trie and use it to look up words and prefixes.
+  - Read and change single bits with &, |, ^ and shifts, and know the xor tricks.
+  - Find a gcd with Euclid's algorithm and compute large powers modulo m quickly.

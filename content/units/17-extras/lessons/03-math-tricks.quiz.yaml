@@ -1,0 +1,22 @@
+questions:
+  - q: What is Euclid's rule for gcd?
+    choices: ["gcd(a, b) = gcd(b, a % b)", "gcd(a, b) = a * b", "gcd(a, b) = min(a, b)"]
+    answer: 0
+    why: Repeat until the second number is 0.
+  - q: How many multiplications does fast power need for an exponent near 10¹⁸?
+    choices: ["About 10¹⁸", "About 60 squarings plus at most 60 more multiplications", "Exactly 18"]
+    answer: 1
+    why: Each round halves the exponent, so about log₂(10¹⁸) ≈ 60 rounds.
+  - q: "What is lcm(4, 6)?"
+    choices: ["24", "12", "2"]
+    answer: 1
+    why: "4 × 6 // gcd(4, 6) = 24 // 2 = 12."
+  - q: Which Python call computes base ** exp % m quickly?
+    choices: ["math.pow(base, exp) % m", "pow(base, exp, m)", "base ** exp % m always"]
+    answer: 1
+    why: The three-argument pow uses fast power.
+flashcards:
+  - front: Euclid's algorithm?
+    back: "while b: a, b = b, a % b; return a."
+  - front: Fast power modulo m?
+    back: If the exponent's lowest bit is 1, multiply the result by base; square base; halve the exponent; take % m each time.

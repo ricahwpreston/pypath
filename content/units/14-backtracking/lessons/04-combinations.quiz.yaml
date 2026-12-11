@@ -1,0 +1,22 @@
+questions:
+  - q: What does the start index prevent?
+    choices: ["Infinite recursion", "The same combination in different orders, like [1, 2] and [2, 1]", "Empty answers"]
+    answer: 1
+    why: Each level only looks at items after the last one picked.
+  - q: In combination sum, why recurse with i instead of i + 1?
+    choices: ["So the same number can be used again", "It's faster", "To go backwards"]
+    answer: 0
+    why: Staying at i offers nums[i] again at the next level.
+  - q: "How many ways to choose 2 from 4?"
+    choices: ["6", "8", "12"]
+    answer: 0
+    why: "C(4, 2) = 4! / (2! × 2!) = 6."
+  - q: In combination sum, when do you stop exploring a branch?
+    choices: ["When remaining is 0 (save) or below 0 (give up)", "Never", "After 3 levels"]
+    answer: 0
+    why: Going further can only make the sum bigger.
+flashcards:
+  - front: Combinations template?
+    back: "backtrack(start): if len(path) == k save; for i in range(start, n): append, backtrack(i + 1), pop."
+  - front: i + 1 vs i in the recursive call?
+    back: i + 1 uses each item at most once; i lets the same item be picked again.

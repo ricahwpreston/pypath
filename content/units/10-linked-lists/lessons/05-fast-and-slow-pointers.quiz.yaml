@@ -1,0 +1,24 @@
+questions:
+  - q: Why does the loop check both fast and fast.next?
+    choices: ["So fast.next.next can't crash on None", "To make fast slower", "It doesn't need to"]
+    answer: 0
+    why: fast jumps two nodes; either jump could land on None.
+  - q: How do you know a list has a cycle?
+    choices: ["slow and fast end up on the same node", "fast reaches None", "slow.val == fast.val"]
+    answer: 0
+    why: In a loop, fast catches up to slow one node per step and lands on it.
+  - q: Extra space used by fast and slow pointers?
+    choices: ["O(1)", "O(n)", "O(log n)"]
+    answer: 0
+    why: Just two pointers. A set of seen nodes would also work, but uses O(n).
+  - q: To find the 2nd node from the end, how far ahead does fast start?
+    choices: ["1 node", "2 nodes", "Half the list"]
+    answer: 1
+    why: Keep a gap of k nodes; when fast falls off the end, slow is k from the end.
+flashcards:
+  - front: Fast and slow pointer loop?
+    back: slow = fast = head; while fast and fast.next, slow = slow.next and fast = fast.next.next.
+  - front: How do you detect a cycle in a linked list in O(1) space?
+    back: Move slow by 1 and fast by 2; if slow is fast at some point, there's a cycle.
+  - front: Compare nodes or values for cycle detection?
+    back: Nodes, with is. Different nodes can have equal values.

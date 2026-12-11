@@ -1,0 +1,102 @@
+practice:
+  - type: predict
+    code: |
+      from itertools import permutations
+      print(len(list(permutations([1, 2, 3, 4]))))
+      print(list(permutations("ab")))
+    answer: |
+      24
+      [('a', 'b'), ('b', 'a')]
+  - type: fill
+    prompt: |
+      Replace ____ so an index already in the path is skipped.
+    code: |
+      def orders(items):
+          used = [False] * len(items)
+          results = []
+
+          def backtrack(path):
+              if len(path) == len(items):
+                  results.append("".join(path))
+                  return
+              for i in range(len(items)):
+                  if ____:
+                      continue
+                  used[i] = True
+                  path.append(items[i])
+                  backtrack(path)
+                  path.pop()
+                  used[i] = False
+
+          backtrack([])
+          return results
+    tests: |
+      check(orders("ab"), ["ab", "ba"])
+      check(len(orders("abcd")), 24)
+    solution: |
+      def orders(items):
+          used = [False] * len(items)
+          results = []
+
+          def backtrack(path):
+              if len(path) == len(items):
+                  results.append("".join(path))
+                  return
+              for i in range(len(items)):
+                  if used[i]:
+                      continue
+                  used[i] = True
+                  path.append(items[i])
+                  backtrack(path)
+                  path.pop()
+                  used[i] = False
+
+          backtrack([])
+          return results
+  - type: fix
+    prompt: |
+      `orders` finds only the first ordering, because it never marks an index as free again. Fix it.
+    code: |
+      def orders(items):
+          used = [False] * len(items)
+          results = []
+
+          def backtrack(path):
+              if len(path) == len(items):
+                  results.append(path[:])
+                  return
+              for i in range(len(items)):
+                  if used[i]:
+                      continue
+                  used[i] = True
+                  path.append(items[i])
+                  backtrack(path)
+                  path.pop()
+
+          backtrack([])
+          return results
+    tests: |
+      check(orders([1, 2]), [[1, 2], [2, 1]])
+      check(len(orders([1, 2, 3])), 6)
+    solution: |
+      def orders(items):
+          used = [False] * len(items)
+          results = []
+
+          def backtrack(path):
+              if len(path) == len(items):
+                  results.append(path[:])
+                  return
+              for i in range(len(items)):
+                  if used[i]:
+                      continue
+                  used[i] = True
+                  path.append(items[i])
+                  backtrack(path)
+                  path.pop()
+                  used[i] = False
+
+          backtrack([])
+          return results
+  - type: write
+    problem: permutations

@@ -1,0 +1,24 @@
+questions:
+  - q: What does the last node's next hold?
+    choices: ["0", "None", "The head"]
+    answer: 1
+    why: None marks the end of the chain (unless the list has a cycle).
+  - q: How long does it take to reach the 1,000th node from the head?
+    choices: ["O(1)", "O(k), following next about 1,000 times", "O(log n)"]
+    answer: 1
+    why: There are no indexes; you walk one link at a time.
+  - q: Which is O(1) in a linked list but O(n) in a Python list?
+    choices: ["Adding at the front", "Reading the last item", "Finding the length"]
+    answer: 0
+    why: A new node pointing to the old head; nothing has to shift.
+  - q: "head = ListNode(5). What is head.next?"
+    choices: ["5", "None", "An error"]
+    answer: 1
+    why: The default for next is None.
+flashcards:
+  - front: What two things does a linked list node hold?
+    back: Its value (val) and a reference to the next node (next), which is None at the end.
+  - front: How do you add x at the front of a linked list?
+    back: head = ListNode(x, head). O(1).
+  - front: Why use a separate variable to walk a list?
+    back: So you don't lose the head. Walk with node = head; node = node.next.

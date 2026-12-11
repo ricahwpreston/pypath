@@ -45,3 +45,26 @@ Before adding a video, open it and make sure it's free, still online, and actual
 ## Your turn (optional, about 15 minutes)
 
 Find a sentence in any Unit 0 lesson that felt confusing when you read it. Rewrite it in your own words (Taglish is welcome), save, and refresh the lesson. Then run `npm test` to be sure nothing broke. If it's clearer for you, it will be clearer for future-you on review day too.
+
+## Linked lists and trees in problems
+
+Every run (your code, the tests, the step-through) already has these, no import needed, just like on LeetCode:
+
+| Name | What it is |
+|---|---|
+| `ListNode(val, next=None)` | a linked list node |
+| `TreeNode(val, left=None, right=None)` | a binary tree node |
+| `build_list([1, 2, 3])` | makes 1 → 2 → 3 and gives back the first node (`[]` gives `None`) |
+| `build_list([1, 2, 3], cycle_at=0)` | the same, but the last node links back to node 0 (a cycle) |
+| `to_list(head)` | the values as a Python list; says so if the list loops forever |
+| `build_tree([3, 9, 20, None, None, 15, 7])` | a tree from LeetCode's level-by-level order (`None` = no child) |
+| `tree_to_list(root)` | the reverse, in the same order |
+
+So a test is one line, for example:
+
+```
+check(to_list(reverse(build_list([1, 2, 3]))), [3, 2, 1])
+check(tree_to_list(mirror(build_tree([4, 2, 7]))), [4, 7, 2])
+```
+
+Keep trees and graphs in tests less than 500 levels deep: Python in the browser can't go as deep as on your laptop.

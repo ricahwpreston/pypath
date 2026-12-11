@@ -1,0 +1,22 @@
+questions:
+  - q: What's the difference between a directed and an undirected edge?
+    choices: ["Directed edges have weights", "A directed edge goes one way; an undirected edge goes both ways", "There is none"]
+    answer: 1
+    why: "Following someone is directed; being friends is undirected."
+  - q: "For an undirected edge [a, b], what do you add to the adjacency list?"
+    choices: ["Only b to graph[a]", "b to graph[a] and a to graph[b]", "Only a to graph[b]"]
+    answer: 1
+    why: Each node should list the other as a neighbour.
+  - q: How much memory does an adjacency list use?
+    choices: ["O(n²)", "O(n + e)", "O(e²)"]
+    answer: 1
+    why: One entry per node plus one or two per edge.
+  - q: Why build the dict with range(n) first?
+    choices: ["It's faster", "So nodes with no edges still have an (empty) entry", "Python requires it"]
+    answer: 1
+    why: Otherwise graph[lonely_node] raises KeyError.
+flashcards:
+  - front: Edge list to adjacency list (undirected)?
+    back: "graph = {i: [] for i in range(n)}; for a, b in edges: graph[a].append(b); graph[b].append(a)."
+  - front: In-degree and out-degree?
+    back: In a directed graph, in-degree counts edges coming into a node, out-degree counts edges leaving it.

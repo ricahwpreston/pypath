@@ -1,0 +1,83 @@
+practice:
+  - type: predict
+    code: |
+      from collections import deque
+      graph = {0: [1], 1: [2], 2: [0, 3], 3: []}
+      dist = {0: 0}
+      queue = deque([0])
+      while queue:
+          node = queue.popleft()
+          for nxt in graph[node]:
+              if nxt not in dist:
+                  dist[nxt] = dist[node] + 1
+                  queue.append(nxt)
+      print(dist[3])
+    answer: |
+      3
+  - type: fill
+    prompt: |
+      Replace ____ so BFS never adds a node to the queue twice, and `reachable` returns how many nodes can be reached from `start` (including itself).
+    code: |
+      from collections import deque
+
+      def reachable(graph, start):
+          seen = {start}
+          queue = deque([start])
+          while queue:
+              node = queue.popleft()
+              for nxt in graph[node]:
+                  if ____:
+                      seen.add(nxt)
+                      queue.append(nxt)
+          return len(seen)
+    tests: |
+      check(reachable({0: [1], 1: [0, 2], 2: [1], 3: []}, 0), 3)
+      check(reachable({0: [1], 1: [0, 2], 2: [1], 3: []}, 3), 1)
+    solution: |
+      from collections import deque
+
+      def reachable(graph, start):
+          seen = {start}
+          queue = deque([start])
+          while queue:
+              node = queue.popleft()
+              for nxt in graph[node]:
+                  if nxt not in seen:
+                      seen.add(nxt)
+                      queue.append(nxt)
+          return len(seen)
+  - type: fix
+    prompt: |
+      `steps` should return the fewest edges from `start` to `goal`, or -1 if `goal` can't be reached. It never stops on a graph with a cycle. Fix it.
+    code: |
+      from collections import deque
+
+      def steps(graph, start, goal):
+          queue = deque([(start, 0)])
+          while queue:
+              node, d = queue.popleft()
+              if node == goal:
+                  return d
+              for nxt in graph[node]:
+                  queue.append((nxt, d + 1))
+          return -1
+    tests: |
+      check(steps({0: [1, 2], 1: [0, 2], 2: [0, 1, 3], 3: [2]}, 0, 3), 2)
+      check(steps({0: [1], 1: [0], 2: []}, 0, 2), -1)
+    solution: |
+      from collections import deque
+
+      def steps(graph, start, goal):
+          seen = {start}
+          queue = deque([(start, 0)])
+          while queue:
+              node, d = queue.popleft()
+              if node == goal:
+                  return d
+              for nxt in graph[node]:
+                  if nxt not in seen:
+                      seen.add(nxt)
+                      queue.append((nxt, d + 1))
+          return -1
+  - type: write
+    problem: has-path

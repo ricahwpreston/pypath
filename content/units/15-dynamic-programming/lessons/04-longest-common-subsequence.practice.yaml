@@ -1,0 +1,63 @@
+practice:
+  - type: predict
+    code: |
+      def is_subsequence(small, big):
+          it = iter(big)
+          return all(ch in it for ch in small)
+      print(is_subsequence("ace", "abcde"), is_subsequence("aec", "abcde"))
+    answer: |
+      True False
+  - type: fill
+    prompt: |
+      Replace ____ with the rule for when the last characters **don't** match.
+    code: |
+      def lcs(a, b):
+          dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+          for i in range(1, len(a) + 1):
+              for j in range(1, len(b) + 1):
+                  if a[i - 1] == b[j - 1]:
+                      dp[i][j] = dp[i - 1][j - 1] + 1
+                  else:
+                      dp[i][j] = ____
+          return dp[len(a)][len(b)]
+    tests: |
+      check(lcs("abcde", "ace"), 3)
+      check(lcs("abc", "def"), 0)
+    solution: |
+      def lcs(a, b):
+          dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+          for i in range(1, len(a) + 1):
+              for j in range(1, len(b) + 1):
+                  if a[i - 1] == b[j - 1]:
+                      dp[i][j] = dp[i - 1][j - 1] + 1
+                  else:
+                      dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+          return dp[len(a)][len(b)]
+  - type: fix
+    prompt: |
+      `lcs` compares the wrong characters: `dp[i][j]` is about the first `i` and `j` characters, so the last ones are at `i - 1` and `j - 1`. It crashes. Fix it.
+    code: |
+      def lcs(a, b):
+          dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+          for i in range(1, len(a) + 1):
+              for j in range(1, len(b) + 1):
+                  if a[i] == b[j]:
+                      dp[i][j] = dp[i - 1][j - 1] + 1
+                  else:
+                      dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+          return dp[len(a)][len(b)]
+    tests: |
+      check(lcs("abc", "abc"), 3)
+      check(lcs("abcba", "abbca"), 4)
+    solution: |
+      def lcs(a, b):
+          dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+          for i in range(1, len(a) + 1):
+              for j in range(1, len(b) + 1):
+                  if a[i - 1] == b[j - 1]:
+                      dp[i][j] = dp[i - 1][j - 1] + 1
+                  else:
+                      dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+          return dp[len(a)][len(b)]
+  - type: write
+    problem: longest-common-subsequence

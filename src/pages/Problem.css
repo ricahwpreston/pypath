@@ -122,3 +122,56 @@
 .review-banner span {
   color: var(--muted);
 }
+
+/* Filters above the Problems table. */
+.problem-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin: 24px 0 8px;
+}
+
+.problem-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 180px;
+  max-width: 280px;
+}
+
+.problem-filter select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--text);
+  font: 400 15px/1.2 var(--font-ui);
+}
+
+.problems-count {
+  margin: 8px 0 12px;
+  font: 400 13px/1.4 var(--font-code);
+  color: var(--muted);
+}
+
+.problems-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.problems-empty p {
+  margin: 0;
+}
+
+.problems-list h1 {
+  margin-bottom: 8px;
+  font-size: 44px;
+  font-weight: 300;
+  letter-spacing: -1px;
+}

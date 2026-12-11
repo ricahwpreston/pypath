@@ -1,0 +1,18 @@
+questions:
+  - q: With while node:, when does the loop stop?
+    choices: ["When node is the last node", "When node becomes None, after the last node is used", "After n - 1 steps"]
+    answer: 1
+    why: The last node is used, then node = node.next makes it None.
+  - q: Why keep a tail pointer when building a list?
+    choices: ["So each new node can be added at the end in O(1)", "Python requires it", "To sort the list"]
+    answer: 0
+    why: Without it you'd walk to the end every time, which is O(n) per add.
+  - q: "What happens with while node.next: on an empty list?"
+    choices: ["The loop is skipped", "AttributeError: None has no next", "It returns 0"]
+    answer: 1
+    why: node is None, and None has no .next.
+flashcards:
+  - front: The linked list walking loop?
+    back: node = head; while node:, use node.val, then node = node.next.
+  - front: Building a list in order?
+    back: Keep a tail. For each value, tail.next = ListNode(x) and move tail to it.

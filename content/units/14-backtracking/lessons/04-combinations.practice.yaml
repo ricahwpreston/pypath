@@ -1,0 +1,83 @@
+practice:
+  - type: predict
+    code: |
+      from itertools import combinations
+      print(list(combinations([1, 2, 3, 4], 3)))
+    answer: |
+      [(1, 2, 3), (1, 2, 4), (1, 3, 4), (2, 3, 4)]
+  - type: fill
+    prompt: |
+      Replace ____ so each number is used at most once and no combination appears twice.
+    code: |
+      def choose(nums, k):
+          results = []
+
+          def backtrack(start, path):
+              if len(path) == k:
+                  results.append(path[:])
+                  return
+              for i in range(start, len(nums)):
+                  path.append(nums[i])
+                  backtrack(____, path)
+                  path.pop()
+
+          backtrack(0, [])
+          return results
+    tests: |
+      check(choose([1, 2, 3], 2), [[1, 2], [1, 3], [2, 3]])
+      check(choose([5, 6], 2), [[5, 6]])
+    solution: |
+      def choose(nums, k):
+          results = []
+
+          def backtrack(start, path):
+              if len(path) == k:
+                  results.append(path[:])
+                  return
+              for i in range(start, len(nums)):
+                  path.append(nums[i])
+                  backtrack(i + 1, path)
+                  path.pop()
+
+          backtrack(0, [])
+          return results
+  - type: fix
+    prompt: |
+      `pairs_summing` should list each pair of **different positions** whose values add up to `target`, once, as `[smaller index value, larger index value]`. It lists every pair twice and pairs numbers with themselves. Fix the loop's start.
+    code: |
+      def pairs_summing(nums, target):
+          results = []
+
+          def backtrack(start, path):
+              if len(path) == 2:
+                  if sum(path) == target:
+                      results.append(path[:])
+                  return
+              for i in range(0, len(nums)):
+                  path.append(nums[i])
+                  backtrack(i + 1, path)
+                  path.pop()
+
+          backtrack(0, [])
+          return results
+    tests: |
+      check(pairs_summing([1, 2, 3, 4], 5), [[1, 4], [2, 3]])
+      check(pairs_summing([3, 3], 6), [[3, 3]])
+    solution: |
+      def pairs_summing(nums, target):
+          results = []
+
+          def backtrack(start, path):
+              if len(path) == 2:
+                  if sum(path) == target:
+                      results.append(path[:])
+                  return
+              for i in range(start, len(nums)):
+                  path.append(nums[i])
+                  backtrack(i + 1, path)
+                  path.pop()
+
+          backtrack(0, [])
+          return results
+  - type: write
+    problem: combinations

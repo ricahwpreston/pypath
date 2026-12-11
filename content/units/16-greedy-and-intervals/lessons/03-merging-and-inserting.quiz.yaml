@@ -1,0 +1,22 @@
+questions:
+  - q: When merging, what do you compare each interval's start with?
+    choices: ["The previous interval's end", "The last merged group's end", "The first interval's start"]
+    answer: 1
+    why: A long group can cover several later intervals.
+  - q: Why use max when stretching a group?
+    choices: ["An interval inside the group would otherwise shrink it", "It's faster", "To sort"]
+    answer: 0
+    why: "[1, 10] then [2, 3] must stay [1, 10]."
+  - q: "Merge [[1, 4], [4, 5]] (touching counts as overlapping)?"
+    choices: ["[[1, 4], [4, 5]]", "[[1, 5]]", "[[4, 4]]"]
+    answer: 1
+    why: 4 <= 4, so they join.
+  - q: How long does inserting into an already sorted, non-overlapping list take?
+    choices: ["O(n log n)", "O(n)", "O(1)"]
+    answer: 1
+    why: One pass, no sorting needed.
+flashcards:
+  - front: Merge intervals?
+    back: "Sort; for each [s, e]: if s <= merged[-1][1], merged[-1][1] = max(merged[-1][1], e); else append [s, e]."
+  - front: Insert interval in three steps?
+    back: Copy the ones ending before it; absorb overlapping ones with min start and max end; add it and copy the rest.

@@ -1,0 +1,63 @@
+practice:
+  - type: predict
+    code: |
+      head = build_list([5, 6])
+      dummy = ListNode(0, head)
+      dummy.next = dummy.next.next
+      print(to_list(dummy.next), to_list(dummy))
+    answer: |
+      [6] [0, 6]
+  - type: fill
+    prompt: |
+      `copy_evens` builds a new list of the even values, in order, using a dummy and a tail. Replace ____ with what to return.
+    code: |
+      def copy_evens(head):
+          dummy = tail = ListNode(0)
+          node = head
+          while node:
+              if node.val % 2 == 0:
+                  tail.next = ListNode(node.val)
+                  tail = tail.next
+              node = node.next
+          return ____
+    tests: |
+      check(to_list(copy_evens(build_list([1, 2, 3, 4]))), [2, 4])
+      check(to_list(copy_evens(build_list([1, 3]))), [])
+    solution: |
+      def copy_evens(head):
+          dummy = tail = ListNode(0)
+          node = head
+          while node:
+              if node.val % 2 == 0:
+                  tail.next = ListNode(node.val)
+                  tail = tail.next
+              node = node.next
+          return dummy.next
+  - type: fix
+    prompt: |
+      `remove_first_node_with` removes the first node whose value is `val`. It never removes the head, because it only looks at the nodes after it. Fix it with a dummy head.
+    code: |
+      def remove_first_node_with(head, val):
+          node = head
+          while node and node.next:
+              if node.next.val == val:
+                  node.next = node.next.next
+                  return head
+              node = node.next
+          return head
+    tests: |
+      check(to_list(remove_first_node_with(build_list([1, 2, 3]), 2)), [1, 3])
+      check(to_list(remove_first_node_with(build_list([1, 2, 1]), 1)), [2, 1])
+      check(to_list(remove_first_node_with(None, 1)), [])
+    solution: |
+      def remove_first_node_with(head, val):
+          dummy = ListNode(0, head)
+          prev = dummy
+          while prev.next:
+              if prev.next.val == val:
+                  prev.next = prev.next.next
+                  break
+              prev = prev.next
+          return dummy.next
+  - type: write
+    problem: remove-value

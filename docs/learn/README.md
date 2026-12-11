@@ -19,5 +19,7 @@ One plain-language note per build step. Each explains what was built and how it 
 | 11 | [The Review page](11-reviews.md) | spaced review, a daily limit, review mode for problems |
 | 12 | [Seeing the call stack](12-call-stack.md) | how Python keeps track of functions calling functions |
 | 13 | [Loading faster and failing gently](13-faster-loading.md) | lazy loading, splitting files, a no-flash theme, blocked storage |
+| 14 | [Drawing objects in the step-through](14-objects-in-step-through.md) | turning Python objects into data, linked lists and trees on screen, loops in data |
+| 15 | [Filters on the Problems page](15-problem-filters.md) | reading and writing the address bar with useSearchParams |
 
 Suggested order: read them in order once, then come back to 5 and 9 whenever you want to change the lessons.

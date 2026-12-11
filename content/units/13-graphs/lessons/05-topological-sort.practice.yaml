@@ -1,0 +1,103 @@
+practice:
+  - type: predict
+    code: |
+      n = 3
+      before = [[0, 2], [1, 2]]
+      indegree = [0] * n
+      for a, b in before:
+          indegree[b] += 1
+      print(indegree)
+      print([i for i in range(n) if indegree[i] == 0])
+    answer: |
+      [0, 0, 2]
+      [0, 1]
+  - type: fill
+    prompt: |
+      Replace ____ so a node joins the queue exactly when nothing is left blocking it.
+    code: |
+      from collections import deque
+
+      def order_tasks(n, before):
+          graph = {i: [] for i in range(n)}
+          indegree = [0] * n
+          for a, b in before:
+              graph[a].append(b)
+              indegree[b] += 1
+          queue = deque(i for i in range(n) if indegree[i] == 0)
+          order = []
+          while queue:
+              node = queue.popleft()
+              order.append(node)
+              for nxt in graph[node]:
+                  indegree[nxt] -= 1
+                  if ____:
+                      queue.append(nxt)
+          return order
+    tests: |
+      check(order_tasks(3, [[2, 1], [1, 0]]), [2, 1, 0])
+      check(order_tasks(2, [[0, 1], [1, 0]]), [])
+    solution: |
+      from collections import deque
+
+      def order_tasks(n, before):
+          graph = {i: [] for i in range(n)}
+          indegree = [0] * n
+          for a, b in before:
+              graph[a].append(b)
+              indegree[b] += 1
+          queue = deque(i for i in range(n) if indegree[i] == 0)
+          order = []
+          while queue:
+              node = queue.popleft()
+              order.append(node)
+              for nxt in graph[node]:
+                  indegree[nxt] -= 1
+                  if indegree[nxt] == 0:
+                      queue.append(nxt)
+          return order
+  - type: fix
+    prompt: |
+      `has_order` should return True if the tasks can all be done (no cycle). It returns True even when there's a cycle. Fix the last line.
+    code: |
+      from collections import deque
+
+      def has_order(n, before):
+          graph = {i: [] for i in range(n)}
+          indegree = [0] * n
+          for a, b in before:
+              graph[a].append(b)
+              indegree[b] += 1
+          queue = deque(i for i in range(n) if indegree[i] == 0)
+          done = 0
+          while queue:
+              node = queue.popleft()
+              done += 1
+              for nxt in graph[node]:
+                  indegree[nxt] -= 1
+                  if indegree[nxt] == 0:
+                      queue.append(nxt)
+          return True
+    tests: |
+      check(has_order(3, [[0, 1], [1, 2]]), True)
+      check(has_order(3, [[0, 1], [1, 2], [2, 1]]), False)
+    solution: |
+      from collections import deque
+
+      def has_order(n, before):
+          graph = {i: [] for i in range(n)}
+          indegree = [0] * n
+          for a, b in before:
+              graph[a].append(b)
+              indegree[b] += 1
+          queue = deque(i for i in range(n) if indegree[i] == 0)
+          done = 0
+          while queue:
+              node = queue.popleft()
+              done += 1
+              for nxt in graph[node]:
+                  indegree[nxt] -= 1
+                  if indegree[nxt] == 0:
+                      queue.append(nxt)
+          return done == n
+  - type: write
+    problem: course-schedule

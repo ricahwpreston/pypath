@@ -1,0 +1,22 @@
+questions:
+  - q: When does a topological order exist?
+    choices: ["Always", "Only when the directed graph has no cycle", "Only when the graph is a tree"]
+    answer: 1
+    why: A cycle means each task waits for another in the loop forever.
+  - q: In Kahn's method, which nodes start in the queue?
+    choices: ["The nodes with in-degree 0", "The nodes with the most edges", "Node 0"]
+    answer: 0
+    why: They wait for nothing, so they can go first.
+  - q: How does Kahn's method spot a cycle?
+    choices: ["It crashes", "The order ends up with fewer than n nodes", "Some in-degree goes negative"]
+    answer: 1
+    why: Nodes in a cycle never reach in-degree 0.
+  - q: Can a graph have more than one valid topological order?
+    choices: ["No, it's unique", "Yes, often"]
+    answer: 1
+    why: Tasks that don't depend on each other can go in either order.
+flashcards:
+  - front: Kahn's topological sort?
+    back: Count in-degrees; queue all 0s; pop, add to order, lower each neighbour's in-degree and queue it at 0. Short order = cycle.
+  - front: What does an arrow a → b mean in a dependency graph?
+    back: a must come before b (b depends on a).

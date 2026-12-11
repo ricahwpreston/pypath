@@ -1,0 +1,52 @@
+practice:
+  - type: predict
+    code: |
+      edges = [[0, 1], [0, 2], [1, 2]]
+      graph = {i: [] for i in range(3)}
+      for a, b in edges:
+          graph[a].append(b)
+      print(graph)
+    answer: |
+      {0: [1, 2], 1: [2], 2: []}
+  - type: fill
+    prompt: |
+      Replace ____ so `build_graph` makes an **undirected** adjacency list.
+    code: |
+      def build_graph(n, edges):
+          graph = {i: [] for i in range(n)}
+          for a, b in edges:
+              graph[a].append(b)
+              ____
+          return graph
+    tests: |
+      check(build_graph(3, [[0, 1], [1, 2]]), {0: [1], 1: [0, 2], 2: [1]})
+      check(build_graph(2, []), {0: [], 1: []})
+    solution: |
+      def build_graph(n, edges):
+          graph = {i: [] for i in range(n)}
+          for a, b in edges:
+              graph[a].append(b)
+              graph[b].append(a)
+          return graph
+  - type: fix
+    prompt: |
+      `degrees` should return how many edges touch each node in an undirected graph. Node 3 has no edges and crashes the code. Fix it.
+    code: |
+      def degrees(n, edges):
+          graph = {}
+          for a, b in edges:
+              graph.setdefault(a, []).append(b)
+              graph.setdefault(b, []).append(a)
+          return [len(graph[i]) for i in range(n)]
+    tests: |
+      check(degrees(4, [[0, 1], [1, 2]]), [1, 2, 1, 0])
+      check(degrees(1, []), [0])
+    solution: |
+      def degrees(n, edges):
+          graph = {i: [] for i in range(n)}
+          for a, b in edges:
+              graph[a].append(b)
+              graph[b].append(a)
+          return [len(graph[i]) for i in range(n)]
+  - type: write
+    problem: find-the-judge

@@ -1,0 +1,59 @@
+practice:
+  - type: predict
+    code: |
+      nums = [3, 1, 4, 2]
+      dp = [1] * len(nums)
+      for i in range(len(nums)):
+          for j in range(i):
+              if nums[j] < nums[i]:
+                  dp[i] = max(dp[i], dp[j] + 1)
+      print(dp, max(dp))
+    answer: |
+      [1, 1, 2, 2] 2
+  - type: fill
+    prompt: |
+      Replace ____ so `count_ways` counts the ways to make `amount` from unlimited coins, where order doesn't matter (2 + 1 and 1 + 2 are the same way).
+    code: |
+      def count_ways(coins, amount):
+          dp = [0] * (amount + 1)
+          dp[0] = 1
+          for c in coins:
+              for a in range(c, amount + 1):
+                  ____
+          return dp[amount]
+    tests: |
+      check(count_ways([1, 2, 5], 5), 4)
+      check(count_ways([2], 3), 0)
+      check(count_ways([10], 0), 1)
+    solution: |
+      def count_ways(coins, amount):
+          dp = [0] * (amount + 1)
+          dp[0] = 1
+          for c in coins:
+              for a in range(c, amount + 1):
+                  dp[a] += dp[a - c]
+          return dp[amount]
+  - type: fix
+    prompt: |
+      `longest_increasing` returns `dp[-1]`, the longest increasing subsequence **ending at the last number**. The question asks for the longest anywhere. Fix the answer line.
+    code: |
+      def longest_increasing(nums):
+          dp = [1] * len(nums)
+          for i in range(len(nums)):
+              for j in range(i):
+                  if nums[j] < nums[i]:
+                      dp[i] = max(dp[i], dp[j] + 1)
+          return dp[-1]
+    tests: |
+      check(longest_increasing([1, 2, 3, 0]), 3)
+      check(longest_increasing([5]), 1)
+    solution: |
+      def longest_increasing(nums):
+          dp = [1] * len(nums)
+          for i in range(len(nums)):
+              for j in range(i):
+                  if nums[j] < nums[i]:
+                      dp[i] = max(dp[i], dp[j] + 1)
+          return max(dp)
+  - type: write
+    problem: longest-increasing-subsequence

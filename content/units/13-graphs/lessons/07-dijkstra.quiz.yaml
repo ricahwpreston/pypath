@@ -1,0 +1,22 @@
+questions:
+  - q: What replaces BFS's queue in Dijkstra's algorithm?
+    choices: ["A stack", "A min-heap ordered by cost so far", "A set"]
+    answer: 1
+    why: The cheapest known route is always handled next.
+  - q: What is a 'stale' heap entry?
+    choices: ["An entry for a node already reached more cheaply", "The first entry", "An entry with weight 0"]
+    answer: 0
+    why: "If cost > dist[node], skip it."
+  - q: Which graphs does Dijkstra work on?
+    choices: ["Any graph", "Graphs whose edge weights are all 0 or more", "Only trees"]
+    answer: 1
+    why: A negative edge could make an already-final node cheaper later.
+  - q: Why not just use BFS on a weighted graph?
+    choices: ["BFS counts steps, not costs, so it can pick a pricier path", "BFS is slower", "BFS can't handle directed edges"]
+    answer: 0
+    why: One expensive edge can cost more than two cheap ones.
+flashcards:
+  - front: Dijkstra in four steps?
+    back: "dist = {start: 0}, heap = [(0, start)]; pop the cheapest; skip if stale; for each (nxt, w), if cost + w is better, update dist and push."
+  - front: When is a node's cost final in Dijkstra?
+    back: The first time it is popped and isn't stale.

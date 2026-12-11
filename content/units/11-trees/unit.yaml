@@ -1,0 +1,7 @@
+title: Trees
+summary: Data that branches, like folders inside folders or a family tree. Binary trees are one of the most common interview topics, and almost every tree problem is solved with recursion (Unit 8) or a queue (Unit 7).
+goals:
+  - Use the words root, child, leaf, depth and height correctly.
+  - Visit every node depth-first (pre-, in- and post-order) and breadth-first (level by level).
+  - Solve tree problems by trusting a recursive call on each child.
+  - Search a binary search tree, and check whether a tree is one.

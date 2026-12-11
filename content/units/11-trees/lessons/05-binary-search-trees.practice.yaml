@@ -1,0 +1,55 @@
+practice:
+  - type: predict
+    code: |
+      root = build_tree([8, 3, 10, 1, 6, None, 14])
+      node = root
+      path = []
+      while node:
+          path.append(node.val)
+          node = node.left if 14 < node.val else node.right
+      print(path)
+    answer: |
+      [8, 10, 14]
+  - type: fill
+    prompt: |
+      Replace ____ so `bst_min` returns the smallest value in a non-empty BST.
+    code: |
+      def bst_min(root):
+          node = root
+          while ____:
+              node = node.left
+          return node.val
+    tests: |
+      check(bst_min(build_tree([8, 3, 10, 1, 6])), 1)
+      check(bst_min(build_tree([5, None, 7])), 5)
+    solution: |
+      def bst_min(root):
+          node = root
+          while node.left is not None:
+              node = node.left
+          return node.val
+  - type: fix
+    prompt: |
+      `is_bst` only compares each node with its children, so it wrongly accepts `[5, 1, 6, None, None, 3, 7]` (3 is in 5's right subtree). Fix it by passing the allowed range down.
+    code: |
+      def is_bst(node):
+          if node is None:
+              return True
+          if node.left and node.left.val >= node.val:
+              return False
+          if node.right and node.right.val <= node.val:
+              return False
+          return is_bst(node.left) and is_bst(node.right)
+    tests: |
+      check(is_bst(build_tree([5, 1, 6, None, None, 3, 7])), False)
+      check(is_bst(build_tree([5, 1, 7, None, None, 6, 8])), True)
+      check(is_bst(None), True)
+    solution: |
+      def is_bst(node, low=float("-inf"), high=float("inf")):
+          if node is None:
+              return True
+          if not (low < node.val < high):
+              return False
+          return is_bst(node.left, low, node.val) and is_bst(node.right, node.val, high)
+  - type: write
+    problem: search-bst

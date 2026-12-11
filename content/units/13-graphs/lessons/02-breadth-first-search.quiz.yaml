@@ -1,0 +1,22 @@
+questions:
+  - q: Why does graph BFS need a seen set but tree BFS didn't?
+    choices: ["Graphs are bigger", "Graphs can have cycles, so you could reach a node again", "Trees use recursion"]
+    answer: 1
+    why: Without seen, a cycle makes BFS go round forever.
+  - q: When should you mark a node as seen?
+    choices: ["When you add it to the queue", "When you take it out of the queue", "At the end"]
+    answer: 0
+    why: Otherwise it can be added several times before it's taken out.
+  - q: In an unweighted graph, BFS finds...
+    choices: ["Any path", "A shortest path in number of steps", "The cheapest path by weight"]
+    answer: 1
+    why: It reaches nodes in order of distance.
+  - q: How long does BFS take?
+    choices: ["O(n + e)", "O(n²) always", "O(e log n)"]
+    answer: 0
+    why: Each node is queued once and each edge is looked at once (twice if undirected).
+flashcards:
+  - front: BFS on a graph?
+    back: Queue + seen set. Pop a node, add every unseen neighbour to seen and the queue.
+  - front: Getting distances from BFS?
+    back: "dist = {start: 0}; dist[nxt] = dist[node] + 1 when first reached. The first time is the shortest."

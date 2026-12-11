@@ -1,0 +1,22 @@
+questions:
+  - q: What does heapq.heappop(heap) return?
+    choices: ["The last item", "The smallest item", "The largest item"]
+    answer: 1
+    why: heapq is a min-heap.
+  - q: How do you get the largest item first with heapq?
+    choices: ["heapq.heappop(heap, reverse=True)", "Store negatives, then negate what you pop", "Use heap[-1]"]
+    answer: 1
+    why: Negating flips the order; heapq has no reverse option.
+  - q: How long does heapq.heapify take on n items?
+    choices: ["O(log n)", "O(n)", "O(n log n)"]
+    answer: 1
+    why: Faster than pushing one by one, which is O(n log n).
+  - q: "Which comes out first: (2, 'b') or (1, 'z')?"
+    choices: ["(2, 'b')", "(1, 'z')"]
+    answer: 1
+    why: Tuples compare their first items first, and 1 < 2.
+flashcards:
+  - front: The four heapq moves?
+    back: "heapify(list) O(n), heappush(heap, x) O(log n), heappop(heap) O(log n), heap[0] to peek O(1)."
+  - front: Max-heap in Python?
+    back: Push -x; when you pop, negate it back.

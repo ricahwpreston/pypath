@@ -1,0 +1,7 @@
+title: Linked lists
+summary: A chain of small boxes, each pointing to the next. Linked lists teach you to think in pointers, which you'll need for trees and graphs, and they're a favourite interview topic because a few lines of pointer changes can go wrong in many ways.
+goals:
+  - Build and walk a linked list made of ListNode objects.
+  - Reverse a list by changing pointers in place.
+  - Use a dummy head so changes at the front need no special case.
+  - Use slow and fast pointers to find the middle, spot a cycle, and count from the end.

@@ -1,0 +1,7 @@
+title: Dynamic programming
+summary: When a problem breaks into smaller versions of itself that overlap, solve each small version once, write the answer down, and build up to the big one. It turns exponential searches into fast loops, and it's the topic people fear most in interviews, so this unit goes step by step.
+goals:
+  - Turn a memoized recursion into a table filled with a loop.
+  - Solve 1D problems (stairs, robbing houses) by finding what each answer depends on.
+  - Fill 2D tables for grids, two strings (LCS) and knapsack.
+  - Find the state and the transition for a new DP problem.

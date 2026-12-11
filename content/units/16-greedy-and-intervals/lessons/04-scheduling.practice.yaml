@@ -1,0 +1,69 @@
+practice:
+  - type: predict
+    code: |
+      talks = [[1, 4], [2, 3], [3, 5], [5, 6]]
+      talks.sort(key=lambda t: t[1])
+      kept, last_end = [], float("-inf")
+      for s, e in talks:
+          if s >= last_end:
+              kept.append([s, e])
+              last_end = e
+      print(kept)
+    answer: |
+      [[2, 3], [3, 5], [5, 6]]
+  - type: fill
+    prompt: |
+      Replace ____ so `most_talks` keeps a talk only if it starts after (or exactly when) the last kept talk ends.
+    code: |
+      def most_talks(talks):
+          kept, last_end = 0, float("-inf")
+          for s, e in sorted(talks, key=lambda t: t[1]):
+              if ____:
+                  kept += 1
+                  last_end = e
+          return kept
+    tests: |
+      check(most_talks([[1, 10], [2, 3], [3, 4], [4, 5]]), 3)
+      check(most_talks([[1, 2], [1, 2], [1, 2]]), 1)
+    solution: |
+      def most_talks(talks):
+          kept, last_end = 0, float("-inf")
+          for s, e in sorted(talks, key=lambda t: t[1]):
+              if s >= last_end:
+                  kept += 1
+                  last_end = e
+          return kept
+  - type: fix
+    prompt: |
+      `peak` should return the largest number of intervals running at the same moment. When one ends exactly when another starts, they shouldn't count as overlapping, but this code handles the start first. Fix the comparison.
+    code: |
+      def peak(intervals):
+          starts = sorted(s for s, e in intervals)
+          ends = sorted(e for s, e in intervals)
+          running = best = 0
+          j = 0
+          for s in starts:
+              while j < len(ends) and ends[j] < s:
+                  running -= 1
+                  j += 1
+              running += 1
+              best = max(best, running)
+          return best
+    tests: |
+      check(peak([[1, 5], [5, 10]]), 1)
+      check(peak([[1, 5], [2, 6], [3, 7]]), 3)
+    solution: |
+      def peak(intervals):
+          starts = sorted(s for s, e in intervals)
+          ends = sorted(e for s, e in intervals)
+          running = best = 0
+          j = 0
+          for s in starts:
+              while j < len(ends) and ends[j] <= s:
+                  running -= 1
+                  j += 1
+              running += 1
+              best = max(best, running)
+          return best
+  - type: write
+    problem: meeting-rooms
