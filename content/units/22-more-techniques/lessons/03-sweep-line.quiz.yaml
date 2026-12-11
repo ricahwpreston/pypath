@@ -1,0 +1,18 @@
+questions:
+  - q: What two events does an interval [start, end) become?
+    choices: ["(start, +1) and (end, -1)", "(start, end) only", "(end, +1) and (start, -1)"]
+    answer: 0
+    why: Starts open, ends close.
+  - q: Why does tuple sorting put (10, -1) before (10, 1)?
+    choices: ["Tuples compare the second item when the first ties, and -1 < 1", "It doesn't", "By chance"]
+    answer: 0
+    why: So something ending at 10 is gone before something starting at 10 arrives.
+  - q: How do you get the covered length?
+    choices: ["Add all lengths", "While the running total is above 0, add the gap to the next event", "Count the events"]
+    answer: 1
+    why: Overlapping stretches are counted once.
+flashcards:
+  - front: Sweep line recipe?
+    back: Make (time, change) events, sort, walk with a running total.
+  - front: Touching intervals at the same time?
+    back: Ends must come before starts; tuple sort with -1 and +1 does it.

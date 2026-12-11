@@ -22,3 +22,4 @@ units:
   - 19-string-matching
   - 20-building-trees
   - 21-range-queries
+  - 22-more-techniques

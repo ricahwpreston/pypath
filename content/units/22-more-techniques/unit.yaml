@@ -1,0 +1,7 @@
+title: More techniques
+summary: Four techniques that each solve a family of problems. Word break splits text into dictionary words with DP. Meet in the middle halves a 2ⁿ search. Sweep line turns intervals into start and end events. Huffman coding builds the shortest prefix codes by always merging the two smallest.
+goals:
+  - Decide whether a string splits into dictionary words, and count or list the ways.
+  - Solve subset problems on about 40 numbers by splitting them into two halves.
+  - Count overlaps and covered length with sorted start and end events.
+  - Build Huffman codes with a heap and work out how many bits they use.

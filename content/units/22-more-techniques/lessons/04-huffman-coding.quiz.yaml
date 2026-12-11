@@ -1,0 +1,22 @@
+questions:
+  - q: Which two items does Huffman merge each step?
+    choices: ["The two largest", "The two smallest", "The first two"]
+    answer: 1
+    why: Rare symbols end up deepest, with the longest codes.
+  - q: How can you get the total bits without building the codes?
+    choices: ["Add up every merged value", "Multiply the counts", "Count the symbols"]
+    answer: 0
+    why: Each merge adds one bit to every symbol under it.
+  - q: Why can Huffman codes be decoded without separators?
+    choices: ["They're all the same length", "No code is the start of another (prefix-free)", "They use separators"]
+    answer: 1
+    why: Symbols are only at leaves.
+  - q: Two people build Huffman trees for the same counts and get different codes. Is one wrong?
+    choices: ["Yes", "Not necessarily: ties allow different trees with the same total"]
+    answer: 1
+    why: The total bits is the same.
+flashcards:
+  - front: Huffman algorithm?
+    back: Heap of counts; pop the two smallest, push their sum, repeat until one is left. Left = 0, right = 1.
+  - front: Huffman total bits?
+    back: The sum of all merged values (equals the sum of count × code length).

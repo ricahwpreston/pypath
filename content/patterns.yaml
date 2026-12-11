@@ -306,6 +306,7 @@ topics:
         title: Word break
         target: 3
         use: Split text into dictionary words.
+        lesson: 22-more-techniques/01-word-break
 
   - id: dynamic-programming
     title: Dynamic programming
@@ -348,6 +349,7 @@ topics:
         title: Huffman coding
         target: 2
         use: Repeatedly combine the two smallest.
+        lesson: 22-more-techniques/04-huffman-coding
 
   - id: bit-manipulation
     title: Bit manipulation
@@ -380,11 +382,12 @@ topics:
         title: Meet in the middle
         target: 3
         use: Split a search in two halves and combine their results.
+        lesson: 22-more-techniques/02-meet-in-the-middle
       - id: sweep-line
         title: Sweep line
         target: 3
         use: Walk through start and end events in time order.
-        lesson: 16-greedy-and-intervals/04-scheduling
+        lesson: 22-more-techniques/03-sweep-line
 
   - id: range-structures
     title: Range structures

@@ -1,0 +1,18 @@
+questions:
+  - q: What does ok[i] mean?
+    choices: ["The letter at i is a word", "The first i letters can be split into words", "There are i words"]
+    answer: 1
+    why: The answer is ok[len(s)].
+  - q: Why does greedy (take the first word that fits) fail?
+    choices: ["It's too slow", "An early choice can lead to a dead end that another choice avoids", "It never fails"]
+    answer: 1
+    why: 'The string "abcd" with ab, abc and d is a counterexample.'
+  - q: How do you count the ways instead of just yes or no?
+    choices: ["ways[i] += ways[i - len(w)] for each word ending at i", "Count the True cells", "Multiply the cells"]
+    answer: 0
+    why: Each word ending at i extends every split of the part before it.
+flashcards:
+  - front: Word break recurrence?
+    back: "ok[0] = True; ok[i] = True if some word w ends at i and ok[i - len(w)] is True."
+  - front: Word break, counting version?
+    back: "ways[0] = 1; ways[i] = sum of ways[i - len(w)] over words w ending at i."

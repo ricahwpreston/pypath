@@ -1,0 +1,60 @@
+practice:
+  - type: predict
+    code: |
+      s = "abab"
+      ok = [True] + [False] * len(s)
+      for i in range(2, len(s) + 1):
+          if ok[i - 2] and s[i - 2:i] == "ab":
+              ok[i] = True
+      print(ok)
+    answer: |
+      [True, False, True, False, True]
+  - type: fill
+    prompt: |
+      Replace ____ with the piece of `s` that must be a word for the split to end at `i`.
+    code: |
+      def can_split(s, words):
+          ok = [True] + [False] * len(s)
+          for i in range(1, len(s) + 1):
+              for j in range(i):
+                  if ok[j] and ____ in words:
+                      ok[i] = True
+          return ok[len(s)]
+    tests: |
+      check(can_split("leetcode", {"leet", "code"}), True)
+      check(can_split("catsandog", {"cats", "dog", "sand", "and", "cat"}), False)
+    solution: |
+      def can_split(s, words):
+          ok = [True] + [False] * len(s)
+          for i in range(1, len(s) + 1):
+              for j in range(i):
+                  if ok[j] and s[j:i] in words:
+                      ok[i] = True
+          return ok[len(s)]
+  - type: fix
+    prompt: |
+      This greedy `can_split` takes the shortest word that fits each time. It says `"abcd"` can't be split with `ab`, `abc`, `d`, but `abc` + `d` works. Rewrite it with the `ok` table.
+    code: |
+      def can_split(s, words):
+          i = 0
+          while i < len(s):
+              for w in sorted(words, key=len):
+                  if s.startswith(w, i):
+                      i += len(w)
+                      break
+              else:
+                  return False
+          return True
+    tests: |
+      check(can_split("abcd", ["ab", "abc", "d"]), True)
+      check(can_split("ab", ["a"]), False)
+    solution: |
+      def can_split(s, words):
+          ok = [True] + [False] * len(s)
+          for i in range(1, len(s) + 1):
+              for w in words:
+                  if i >= len(w) and ok[i - len(w)] and s[i - len(w):i] == w:
+                      ok[i] = True
+          return ok[len(s)]
+  - type: write
+    problem: can-split-words

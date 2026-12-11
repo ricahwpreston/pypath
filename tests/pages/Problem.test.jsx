@@ -6,6 +6,7 @@ import { AppRoutes } from '../../src/App.jsx'
 import { loadContent } from '../../src/content/loadContent.js'
 import { STORAGE_KEY } from '../../src/progress/store.js'
 import { installFakeRunner } from '../helpers/fakeRunner.js'
+import { problemsInPattern } from '../../src/content/patterns.js'
 
 vi.mock('../../src/components/CodeEditor.jsx', () => ({
   default: ({ value, onChange, label }) => (
@@ -220,7 +221,8 @@ describe('working through a pattern', () => {
 
   it('the last problem of a pattern says so', () => {
     installFakeRunner(allPass)
-    renderAt('/problems/meeting-rooms')
+    const last = problemsInPattern(content, 'sweep-line').at(-1)
+    renderAt(`/problems/${last.id}`)
     expect(screen.queryByRole('link', { name: /^Next in this pattern/ })).not.toBeInTheDocument()
     expect(screen.getByText(/last problem in Sweep line/)).toBeInTheDocument()
   })
