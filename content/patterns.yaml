@@ -398,7 +398,9 @@ topics:
         title: Segment tree
         target: 3
         use: Range questions on a list that keeps changing.
+        lesson: 21-range-queries/03-segment-trees
       - id: fenwick-tree
         title: Fenwick tree (BIT)
         target: 3
         use: Prefix sums that can be updated quickly.
+        lesson: 21-range-queries/02-fenwick-trees

@@ -1,0 +1,52 @@
+practice:
+  - type: predict
+    code: |
+      for i in [12, 7, 8, 6]:
+          print(i, i & -i, i - (i & -i))
+    answer: |
+      12 4 8
+      7 1 6
+      8 8 0
+      6 2 4
+  - type: fill
+    prompt: |
+      Replace ____ so `prefix` hops down to the next cell by removing the lowest set bit.
+    code: |
+      def prefix(tree, i):
+          total = 0
+          while i > 0:
+              total += tree[i]
+              i = ____
+          return total
+    tests: |
+      tree = [0, 3, 5, -1, 10, 5]; check(prefix(tree, 4), 10)
+      tree = [0, 3, 5, -1, 10, 5]; check(prefix(tree, 5), 15)
+      tree = [0, 3, 5, -1, 10, 5]; check(prefix(tree, 3), 4)
+    solution: |
+      def prefix(tree, i):
+          total = 0
+          while i > 0:
+              total += tree[i]
+              i = i - (i & -i)
+          return total
+  - type: fix
+    prompt: |
+      `add` should add `delta` to every cell whose block contains position `i`, but it moves in the wrong direction. Fix it.
+    code: |
+      def add(tree, i, delta):
+          while i > 0:
+              tree[i] += delta
+              i -= i & -i
+          return tree
+    tests: |
+      check(add([0, 0, 0, 0, 0], 1, 5), [0, 5, 5, 0, 5])
+      check(add([0, 0, 0, 0, 0], 3, 2), [0, 0, 0, 2, 2])
+    solution: |
+      def add(tree, i, delta):
+          n = len(tree) - 1
+          while i <= n:
+              tree[i] += delta
+              i += i & -i
+          return tree
+  - type: write
+    problem: changing-list-sums

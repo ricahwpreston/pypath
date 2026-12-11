@@ -1,0 +1,22 @@
+questions:
+  - q: "What does P[r][c] hold in the padded table?"
+    choices: ["grid[r][c]", "The sum of everything above and to the left: rows 0..r-1, columns 0..c-1", "The row's total"]
+    answer: 1
+    why: The padding row and column hold zeros.
+  - q: When building, why subtract P[r][c]?
+    choices: ["It's negative", "That block is counted in both the 'above' and the 'left' parts", "To keep numbers small"]
+    answer: 1
+    why: Inclusion-exclusion removes the double count.
+  - q: How long does each rectangle question take after setup?
+    choices: ["O(1)", "O(rows)", "O(rows × cols)"]
+    answer: 0
+    why: Four look-ups.
+  - q: The grid changes often. Are 2D prefix sums a good fit?
+    choices: ["Yes", "No, every change means rebuilding the table"]
+    answer: 1
+    why: Use a tree structure for changing data.
+flashcards:
+  - front: Build a 2D prefix table?
+    back: "P[r + 1][c + 1] = grid[r][c] + P[r][c + 1] + P[r + 1][c] - P[r][c]."
+  - front: Rectangle sum from (r1, c1) to (r2, c2)?
+    back: "P[r2+1][c2+1] - P[r1][c2+1] - P[r2+1][c1] + P[r1][c1]."

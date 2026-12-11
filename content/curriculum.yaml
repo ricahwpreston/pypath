@@ -21,3 +21,4 @@ units:
   - 18-deques
   - 19-string-matching
   - 20-building-trees
+  - 21-range-queries
