@@ -225,3 +225,12 @@ describe('working through a pattern', () => {
     expect(screen.getByText(/last problem in Sweep line/)).toBeInTheDocument()
   })
 })
+
+describe('a practice-set problem page', () => {
+  it('shows its practice set instead of a unit', () => {
+    installFakeRunner(allPass)
+    renderAt('/problems/pivot-index')
+    expect(screen.getByText(/Practice set: Arrays/)).toBeInTheDocument()
+    expect(screen.queryByText(/Unit -1/)).not.toBeInTheDocument()
+  })
+})

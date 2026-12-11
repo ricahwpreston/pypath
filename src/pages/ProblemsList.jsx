@@ -21,7 +21,7 @@ export default function ProblemsList() {
 
   // The choices for each filter. A value in the link that isn't one of these is ignored.
   const options = {
-    unit: content.units.map((u, i) => [u.id, `${i}. ${u.title}`]),
+    unit: [...content.units.map((u, i) => [u.id, `${i}. ${u.title}`]), ['practice', 'Practice sets']],
     pattern: Object.keys(content.patternById).map((id) => [id, content.patternById[id].title]),
     difficulty: Object.entries(DIFFICULTY_LABELS),
     status: Object.entries(STATUS_LABELS),
@@ -35,7 +35,7 @@ export default function ProblemsList() {
   const filtering = FILTERS.some((f) => chosen[f])
 
   const matches = (problem) =>
-    (!chosen.unit || problem.unitId === chosen.unit) &&
+    (!chosen.unit || (chosen.unit === 'practice' ? problem.unitId === null : problem.unitId === chosen.unit)) &&
     (!chosen.pattern || problem.pattern === chosen.pattern) &&
     (!chosen.difficulty || problem.difficulty === chosen.difficulty) &&
     (!chosen.status || statusOf(problem) === chosen.status)
@@ -180,9 +180,7 @@ function PatternBlock({ pattern, problems, shown, solved, statusOf, unitIndex, c
                   </td>
                   <td>{DIFFICULTY_LABELS[problem.difficulty]}</td>
                   <td>{STATUS_LABELS[statusOf(problem)]}</td>
-                  <td>
-                    {unitIndex[problem.unitId]}. {content.units[unitIndex[problem.unitId]].title}
-                  </td>
+                  <td>{whereFrom(problem, content, unitIndex)}</td>
                 </tr>
               ))}
             </tbody>
@@ -191,4 +189,14 @@ function PatternBlock({ pattern, problems, shown, solved, statusOf, unitIndex, c
       )}
     </section>
   )
+}
+
+// "3. Arrays and strings" for a unit problem, "Practice set: Arrays" for a practice-set one.
+export function whereFrom(problem, content, unitIndex) {
+  if (problem.unitId === null) {
+    const set = content.practiceSets.find((s) => s.id === problem.setId)
+    return `Practice set: ${set?.title ?? problem.setId}`
+  }
+  const i = unitIndex[problem.unitId]
+  return `${i}. ${content.units[i].title}`
 }

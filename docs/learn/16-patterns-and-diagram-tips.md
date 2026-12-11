@@ -11,6 +11,10 @@ Interview problems are easier when you recognise the **pattern** behind them (tw
 - `src/content/patterns.js` has two small functions: `problemsInPattern` (easy first, then medium, then hard; ties keep course order) and `nextInPattern` (used for the **Next in this pattern** link on each problem page).
 - `src/pages/ProblemsList.jsx` loops topics → patterns → problems. Patterns with no problems yet say "Coming in a later phase".
 
+## Practice sets
+
+Units are capped at 10 problems, so extra practice for a pattern goes in `content/practice/<topic id>/`. `loadContent.js` reads those folders into `content.practiceSets`; their problems have `unitId: null` and a `setId`. `content.allProblems()` lists unit problems first, then practice sets, which keeps the roadmap order stable. When you solve one, `recordSolved` files its review card under the lesson named in `patterns.yaml` for its pattern.
+
 ## Tips on diagram shapes
 
 When Mermaid draws a diagram, each shape becomes an SVG group (`<g class="node">`) with an id like `mermaid-r3-flowchart-A-0`. `src/components/Mermaid.jsx`:

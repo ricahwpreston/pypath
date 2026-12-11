@@ -20,3 +20,10 @@ describe('recordSolved review items', () => {
     expect(p.reviews['u4-l1#problem:standalone'].lessonId).toBe('u4-l1')
   })
 })
+
+describe('recordSolved for practice-set problems', () => {
+  it('a problem with no unit is filed under the lesson that teaches its pattern', () => {
+    const p = recordSolved(defaultProgress(), 'extra', lessons, '2026-12-10', null, 'u3-l2')
+    expect(Object.keys(p.reviews)).toEqual(['u3-l2#problem:extra'])
+  })
+})

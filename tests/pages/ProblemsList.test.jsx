@@ -6,7 +6,7 @@ import { AppRoutes } from '../../src/App.jsx'
 import { loadContent } from '../../src/content/loadContent.js'
 
 const content = loadContent()
-const all = content.units.flatMap((u) => u.problems)
+const all = content.allProblems()
 
 function Where() {
   const { search } = useLocation()
@@ -93,5 +93,18 @@ describe('Problems grouped by pattern', () => {
     renderAt('/problems?pattern=heapify')
     expect(screen.queryByRole('region', { name: 'Segment tree' })).not.toBeInTheDocument()
     expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Heapify / heap sort'])
+  })
+})
+
+describe('practice sets on the Problems page', () => {
+  it('a practice-set problem says so in the Unit column', () => {
+    renderAt('/problems?pattern=prefix-sum')
+    const row = screen.getByRole('link', { name: 'Balance point of a list' }).closest('tr')
+    expect(row).toHaveTextContent('Practice set: Arrays')
+  })
+
+  it('the Unit filter can show only practice sets', () => {
+    renderAt('/problems?unit=practice')
+    expect(rows()).toHaveLength(content.practiceSets.flatMap((s) => s.problems).length)
   })
 })

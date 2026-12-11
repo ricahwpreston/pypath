@@ -16,7 +16,7 @@ export function buildPatterns(data) {
 
 // A pattern's problems: easy first, then medium, then hard; ties keep the course order.
 export function problemsInPattern(content, patternId) {
-  const inCourseOrder = content.units.flatMap((u) => u.problems)
+  const inCourseOrder = content.allProblems()
   return inCourseOrder
     .map((problem, courseIndex) => ({ problem, courseIndex }))
     .filter(({ problem }) => problem.pattern === patternId)

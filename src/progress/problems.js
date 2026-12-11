@@ -5,8 +5,8 @@ import { newReviewItem } from './leitner.js'
 // practice ladder uses this problem gets that rung marked as passed.
 // The first time it's solved, it also becomes a review item ("re-solve from scratch"),
 // filed under the first lesson that uses it, or, if no practice ladder uses it,
-// under the first lesson of the problem's own unit.
-export function recordSolved(progress, problemId, lessons, today, problemUnitId) {
+// under the lesson that teaches its pattern (fallbackLessonId), or else the first lesson of its own unit.
+export function recordSolved(progress, problemId, lessons, today, problemUnitId, fallbackLessonId) {
   const current = progress.problems[problemId] || {}
   const firstSolve = current.status !== 'solved'
   const clean = !current.hintsUsed && !current.solutionOpened
@@ -24,6 +24,7 @@ export function recordSolved(progress, problemId, lessons, today, problemUnitId)
   }
   const owner =
     lessons.find((l) => l.practice.practice.some((i) => i.type === 'write' && i.problem === problemId)) ??
+    (fallbackLessonId && lessons.find((l) => l.id === fallbackLessonId)) ??
     lessons.find((l) => l.unitId === problemUnitId)
   const itemId = owner && `${owner.id}#problem:${problemId}`
   if (firstSolve && today && owner && !next.reviews[itemId]) {

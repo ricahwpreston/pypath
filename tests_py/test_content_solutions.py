@@ -35,7 +35,7 @@ def code_block(markdown):
     return m.group(1) if m else ""
 
 
-PROBLEMS = sorted(CONTENT.glob("units/*/problems/*.md"))
+PROBLEMS = sorted(CONTENT.glob("units/*/problems/*.md")) + sorted(CONTENT.glob("practice/*/*.md"))
 PRACTICE = sorted(CONTENT.glob("units/*/lessons/*.practice.yaml"))
 
 
