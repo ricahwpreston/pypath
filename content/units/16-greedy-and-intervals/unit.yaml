@@ -1,0 +1,7 @@
+title: Greedy and intervals
+summary: Sometimes the best move right now is also the best move overall, and you never need to look back. Greedy methods are short and fast, but only correct for the right problems. Intervals (meetings, bookings, time ranges) are where greedy ideas show up most in interviews.
+goals:
+  - Tell when a greedy choice is safe, and find a counterexample when it isn't.
+  - Sort intervals and check whether they overlap.
+  - Merge overlapping intervals and insert a new one.
+  - Schedule with intervals, counting rooms or removing the fewest overlaps.
