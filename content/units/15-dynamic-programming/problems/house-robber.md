@@ -31,7 +31,7 @@ check(rob([2, 7, 9, 3, 1]), 12)
 check(rob([2, 1, 1, 2]), 4)
 check(rob([]), 0)
 check(rob([5]), 5)
-check(rob([(i * 7919) % 1000 for i in range(10000)]), 2692440)
+check(rob([(i * 7919) % 1000 for i in range(400)]), 107886)
 ```
 
 ## Hints

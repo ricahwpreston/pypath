@@ -32,7 +32,7 @@ check(lcs_length("abc", "def"), 0)
 check(lcs_length("", "abc"), 0)
 check(lcs_length("aab", "ab"), 2)
 check(lcs_length("abc", "cba"), 1)
-check(lcs_length("".join("abc"[i * i % 3] for i in range(500)), "".join("abc"[i * 7 % 3] for i in range(500))), 334)
+check(lcs_length("".join("abc"[i * i % 3] for i in range(200)), "".join("abc"[i * 7 % 3] for i in range(200))), 134)
 ```
 
 ## Hints

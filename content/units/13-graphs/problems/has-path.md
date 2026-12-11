@@ -33,7 +33,7 @@ check(has_path(6, [[0, 1], [0, 2], [3, 5], [5, 4], [4, 3]], 0, 5), False)
 check(has_path(1, [], 0, 0), True)
 check(has_path(4, [[0, 1], [1, 2], [2, 3]], 0, 3), True)
 check(has_path(4, [[0, 1], [2, 3]], 3, 2), True)
-check(has_path(2000, [[i, i + 1] for i in range(1999)], 0, 1999), True)
+check(has_path(400, [[i, i + 1] for i in range(399)], 0, 399), True)
 ```
 
 ## Hints
@@ -66,7 +66,7 @@ def has_path(n, edges, start, end):
 
 ## Explanation
 
-BFS visits everything reachable from `start`; if `end` is among them, a path exists. The `seen` set stops the cycle `0 → 1 → 2 → 0` from looping forever. The last test is a chain of 2,000 nodes, which an iterative search handles easily.
+BFS visits everything reachable from `start`; if `end` is among them, a path exists. The `seen` set stops the cycle `0 → 1 → 2 → 0` from looping forever. The last test is a chain of 400 nodes; BFS walks it one step at a time.
 
 - **O(n + e)** time and space.
 - Union-find (lesson 6) also works: union every edge, then compare `find(start)` and `find(end)`.

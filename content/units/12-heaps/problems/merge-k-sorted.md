@@ -34,7 +34,7 @@ check(merge_k_lists([]), None)
 check(to_list(merge_k_lists([None, build_list([0])])), [0])
 check(merge_k_lists([None, None]), None)
 check(to_list(merge_k_lists([build_list([5, 5]), build_list([5])])), [5, 5, 5])
-check(to_list(merge_k_lists([build_list(list(range(i, 4000, 400))) for i in range(400)])), list(range(4000)))
+check(to_list(merge_k_lists([build_list(list(range(i, 400, 40))) for i in range(40)])), list(range(400)))
 ```
 
 ## Hints

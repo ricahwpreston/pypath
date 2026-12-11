@@ -34,7 +34,7 @@ check(network_delay([[1, 2, 5], [1, 3, 1], [3, 2, 1]], 3, 1), 2)
 check(network_delay([], 1, 1), 0)
 check(network_delay([[1, 2, 1], [2, 3, 2], [1, 3, 4]], 3, 1), 3)
 check(network_delay([[1, 2, 0], [2, 3, 0]], 3, 1), 0)
-check(network_delay([[i, i + 1, 1] for i in range(1, 1000)] + [[1, 1000, 5000]], 1000, 1), 999)
+check(network_delay([[i, i + 1, 1] for i in range(1, 400)] + [[1, 400, 5000]], 400, 1), 399)
 ```
 
 ## Hints

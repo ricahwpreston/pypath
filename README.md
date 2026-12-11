@@ -2,16 +2,17 @@
 
 A free, personal study site for learning Python data structures and algorithms from zero, at your own pace, for coding interviews.
 
-- **Units 0–9** so far (54 lessons, 64 problems):
-  0 Start here · 1 Python fundamentals · 2 Thinking about efficiency · 3 Arrays and strings · 4 Hash maps and sets · 5 Two pointers · 6 Sliding window · 7 Stacks and queues · 8 Recursion · 9 Sorting and binary search.
-- Every lesson: explanation, diagram or figure, video, step-through (with the call stack when functions call functions), runnable code, quick check, practice ladder, cheat sheet.
+- **Units 0–17** (93 lessons, 125 problems):
+  0 Start here · 1 Python fundamentals · 2 Thinking about efficiency · 3 Arrays and strings · 4 Hash maps and sets · 5 Two pointers · 6 Sliding window · 7 Stacks and queues · 8 Recursion · 9 Sorting and binary search · 10 Linked lists · 11 Trees · 12 Heaps · 13 Graphs · 14 Backtracking · 15 Dynamic programming · 16 Greedy and intervals · 17 Extras (tries, bits, math).
+- Every lesson: explanation, diagram or figure, video, step-through (with the call stack when functions call functions, and linked lists and trees drawn as chains and branches), runnable code, quick check, practice ladder, cheat sheet.
+- **Problems page** with filters by unit, pattern, difficulty and status. Linked-list and tree problems work like LeetCode's: `ListNode`, `TreeNode`, and helpers `build_list`, `to_list`, `build_tree`, `tree_to_list` are ready to use.
 - **Review page**: flashcards and solved problems come back on a schedule (at most 20 a day), so you keep what you learned. Today shows how many are due.
 - Python runs in your browser (Pyodide). Progress is saved in your browser; back it up from Settings.
 
 Docs:
 
 - Design: `docs/superpowers/specs/2026-12-09-pypath-design.md`
-- Build plans: `docs/superpowers/plans/2026-12-09-pypath-phase1.md` (the site, Units 0–2) and `docs/superpowers/plans/2026-12-10-pypath-phase2.md` (Review page, call stack, Units 3–9)
+- Build plans: `docs/superpowers/plans/2026-12-09-pypath-phase1.md` (the site, Units 0–2), `docs/superpowers/plans/2026-12-10-pypath-phase2.md` (Review page, call stack, Units 3–9) and `docs/superpowers/plans/2026-12-10-pypath-phase3.md` (drawing objects, problem filters, Units 10–17)
 - Plain-language notes for each build step, with optional exercises: `docs/learn/README.md`
 
 ## Where things are
@@ -27,7 +28,7 @@ src/                the website
   progress/           saving progress, review schedule, mastery levels
   runner/             talks to Python in the browser
   theme/              colors, fonts, buttons (tokens.css)
-python/             the Python checker (harness.py) and step-through recorder (tracer.py)
+python/             the Python checker (harness.py), step-through recorder (tracer.py) and ListNode/TreeNode helpers (nodes.py)
 public/             files served as-is: the Python worker, the icon
 tests/              site tests (npm test)
 tests_py/           Python tests and answer-key checks (npm run test:py)

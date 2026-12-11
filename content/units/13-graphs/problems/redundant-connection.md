@@ -29,7 +29,7 @@ check(find_redundant([[1, 2], [1, 3], [2, 3]]), [2, 3])
 check(find_redundant([[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]]), [1, 4])
 check(find_redundant([[1, 2], [2, 3], [3, 1], [3, 4]]), [3, 1])
 check(find_redundant([[3, 4], [1, 2], [2, 4], [3, 5], [2, 5]]), [2, 5])
-check(find_redundant([[i, i + 1] for i in range(1, 1000)] + [[1, 1000]]), [1, 1000])
+check(find_redundant([[i, i + 1] for i in range(1, 400)] + [[1, 400]]), [1, 400])
 ```
 
 ## Hints

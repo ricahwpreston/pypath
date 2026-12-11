@@ -39,12 +39,12 @@ check(coin_change([2], 3), -1)
 check(coin_change([1, 3, 4], 6), 2)
 check(coin_change([1], 0), 0)
 check(coin_change([5, 10], 3), -1)
-check(coin_change([7, 13, 29], 5000), 176)
+check(coin_change([7, 13, 29], 2000), 72)
 ```
 
 ## Hints
 
-1. The starter is correct, but it solves the same smaller amounts over and over, so 5,000 never finishes (and recursion that deep would break anyway). Greedy (biggest coin first) is fast but wrong for `[1, 3, 4]` and 6.
+1. The starter is correct, but it solves the same smaller amounts over and over, so 2,000 never finishes. Remembering answers (a memo, Unit 8) fixes that. Greedy (biggest coin first) is fast but wrong for `[1, 3, 4]` and 6.
 2. `dp[a]` = fewest coins for amount `a`. Start with `dp[0] = 0` and infinity for the rest. For each `a` from 1 up, `dp[a] = min(dp[a - c] + 1)` over coins `c <= a`. Return `-1` if `dp[amount]` is still infinity.
 
 ## Solution

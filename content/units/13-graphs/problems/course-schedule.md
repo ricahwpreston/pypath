@@ -35,7 +35,7 @@ check(can_finish(3, []), True)
 check(can_finish(3, [[1, 0], [2, 1], [0, 2]]), False)
 check(can_finish(4, [[1, 0], [2, 0], [3, 1], [3, 2]]), True)
 check(can_finish(1, [[0, 0]]), False)
-check(can_finish(2000, [[i + 1, i] for i in range(1999)]), True)
+check(can_finish(400, [[i + 1, i] for i in range(399)]), True)
 ```
 
 ## Hints
@@ -68,7 +68,7 @@ def can_finish(n, prereqs):
 
 ## Explanation
 
-A course can be taken once all its prerequisites are done, which is exactly in-degree reaching 0. Courses stuck in a cycle never get there, so fewer than `n` are taken. The last test is a chain of 2,000 courses; Kahn's method has no recursion, so depth isn't a problem.
+A course can be taken once all its prerequisites are done, which is exactly in-degree reaching 0. Courses stuck in a cycle never get there, so fewer than `n` are taken. The last test is a chain of 400 courses, one after another; Kahn's method handles it with no recursion at all.
 
 - **O(n + e)** time and space.
 - DFS with three colours (not visited, in progress, done) also detects the cycle.

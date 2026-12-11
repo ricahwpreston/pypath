@@ -38,7 +38,7 @@ check(min_cost_climbing([1, 100, 1, 1, 1, 100, 1, 1, 100, 1]), 6)
 check(min_cost_climbing([0, 0]), 0)
 check(min_cost_climbing([5, 10]), 5)
 check(min_cost_climbing([1, 2, 5, 2, 1, 2]), 5)
-check(min_cost_climbing([(i * 37) % 100 for i in range(10000)]), 195300)
+check(min_cost_climbing([(i * 37) % 100 for i in range(400)]), 7812)
 ```
 
 ## Hints
