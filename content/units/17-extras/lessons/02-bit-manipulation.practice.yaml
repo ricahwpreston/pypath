@@ -1,0 +1,38 @@
+practice:
+  - type: predict
+    code: |
+      print(6 & 3, 6 | 3, 6 ^ 3)
+      print(1 << 4, 20 >> 2)
+      print(2 ^ 3, 2 ** 3)
+    answer: |
+      2 7 5
+      16 5
+      1 8
+  - type: fill
+    prompt: |
+      Replace ____ so `bit_is_set` returns True if bit `i` of `n` is 1 (bit 0 is the rightmost).
+    code: |
+      def bit_is_set(n, i):
+          return (____) == 1
+    tests: |
+      check(bit_is_set(13, 0), True)
+      check(bit_is_set(13, 1), False)
+      check(bit_is_set(13, 3), True)
+    solution: |
+      def bit_is_set(n, i):
+          return ((n >> i) & 1) == 1
+  - type: fix
+    prompt: |
+      `is_even` checks whether the last bit is 1, but a last bit of 1 means the number is **odd**. Fix it.
+    code: |
+      def is_even(n):
+          return n & 1 == 1
+    tests: |
+      check(is_even(4), True)
+      check(is_even(7), False)
+      check(is_even(0), True)
+    solution: |
+      def is_even(n):
+          return n & 1 == 0
+  - type: write
+    problem: single-number

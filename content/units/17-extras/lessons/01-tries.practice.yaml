@@ -1,0 +1,84 @@
+practice:
+  - type: predict
+    code: |
+      root = {}
+      for word in ["to", "tea", "ten"]:
+          node = root
+          for ch in word:
+              node = node.setdefault(ch, {})
+      print(sorted(root))
+      print(sorted(root["t"]))
+      print(sorted(root["t"]["e"]))
+    answer: |
+      ['t']
+      ['e', 'o']
+      ['a', 'n']
+  - type: fill
+    prompt: |
+      Replace ____ so `has_prefix` walks down the trie made of nested dicts and returns False as soon as a letter is missing.
+    code: |
+      def has_prefix(words, prefix):
+          root = {}
+          for word in words:
+              node = root
+              for ch in word:
+                  node = node.setdefault(ch, {})
+          node = root
+          for ch in prefix:
+              if ____:
+                  return False
+              node = node[ch]
+          return True
+    tests: |
+      check(has_prefix(["apple", "bat"], "ap"), True)
+      check(has_prefix(["apple", "bat"], "ab"), False)
+      check(has_prefix([], ""), True)
+    solution: |
+      def has_prefix(words, prefix):
+          root = {}
+          for word in words:
+              node = root
+              for ch in word:
+                  node = node.setdefault(ch, {})
+          node = root
+          for ch in prefix:
+              if ch not in node:
+                  return False
+              node = node[ch]
+          return True
+  - type: fix
+    prompt: |
+      `has_word` should return True only for whole words that were inserted. It says "app" is a word just because "apple" was inserted. Fix it by marking where words end.
+    code: |
+      def has_word(words, target):
+          root = {}
+          for word in words:
+              node = root
+              for ch in word:
+                  node = node.setdefault(ch, {})
+          node = root
+          for ch in target:
+              if ch not in node:
+                  return False
+              node = node[ch]
+          return True
+    tests: |
+      check(has_word(["apple"], "app"), False)
+      check(has_word(["apple", "app"], "app"), True)
+      check(has_word(["bat"], "bath"), False)
+    solution: |
+      def has_word(words, target):
+          root = {}
+          for word in words:
+              node = root
+              for ch in word:
+                  node = node.setdefault(ch, {})
+              node["$end"] = True
+          node = root
+          for ch in target:
+              if ch not in node:
+                  return False
+              node = node[ch]
+          return node.get("$end", False)
+  - type: write
+    problem: implement-trie

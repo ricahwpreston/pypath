@@ -1,0 +1,22 @@
+questions:
+  - q: What is 5 ^ 5 in Python?
+    choices: ["25", "0", "10"]
+    answer: 1
+    why: "^ is xor, and any number xor itself is 0."
+  - q: Why does xoring a whole list find the one number without a pair?
+    choices: ["Pairs cancel (x ^ x = 0) and x ^ 0 = x", "Xor sorts the list", "It only works on sorted lists"]
+    answer: 0
+    why: Order doesn't matter for xor, so pairs cancel wherever they are.
+  - q: Which test says n is a power of two?
+    choices: ["n % 2 == 0", "n > 0 and (n & (n - 1)) == 0", "n >> 1 == 0"]
+    answer: 1
+    why: Powers of two have exactly one 1 bit.
+  - q: What does 13 >> 1 give?
+    choices: ["26", "6", "7"]
+    answer: 1
+    why: Shifting right by 1 is floor division by 2.
+flashcards:
+  - front: The xor trick?
+    back: x ^ x = 0 and x ^ 0 = x, so xor of everything leaves the value that appears an odd number of times.
+  - front: n & (n - 1)?
+    back: Removes the lowest 1 bit. Zero (for n > 0) means n is a power of two.

@@ -1,0 +1,48 @@
+practice:
+  - type: predict
+    code: |
+      a, b = 20, 8
+      while b:
+          a, b = b, a % b
+          print(a, b)
+    answer: |
+      8 4
+      4 0
+  - type: fill
+    prompt: |
+      Replace ____ so `my_gcd` follows Euclid's algorithm.
+    code: |
+      def my_gcd(a, b):
+          while b:
+              a, b = ____
+          return a
+    tests: |
+      check(my_gcd(48, 18), 6)
+      check(my_gcd(17, 5), 1)
+      check(my_gcd(9, 0), 9)
+    solution: |
+      def my_gcd(a, b):
+          while b:
+              a, b = b, a % b
+          return a
+  - type: fix
+    prompt: |
+      `simplify` should return the fraction `top/bottom` in lowest terms as `[top, bottom]`. It divides by the wrong number. Fix it.
+    code: |
+      from math import gcd
+
+      def simplify(top, bottom):
+          g = min(top, bottom)
+          return [top // g, bottom // g]
+    tests: |
+      check(simplify(42, 56), [3, 4])
+      check(simplify(5, 10), [1, 2])
+      check(simplify(7, 3), [7, 3])
+    solution: |
+      from math import gcd
+
+      def simplify(top, bottom):
+          g = gcd(top, bottom)
+          return [top // g, bottom // g]
+  - type: write
+    problem: gcd-of-strings
