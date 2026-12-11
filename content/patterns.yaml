@@ -60,6 +60,7 @@ topics:
         title: Pattern matching (KMP)
         target: 4
         use: Finding a word inside a long text quickly.
+        lesson: 19-string-matching/02-kmp
       - id: anagram
         title: Anagram / frequency count
         target: 3
