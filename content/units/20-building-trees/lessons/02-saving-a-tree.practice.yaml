@@ -1,0 +1,85 @@
+practice:
+  - type: predict
+    code: |
+      def save(node, out):
+          if node is None:
+              out.append("#")
+              return out
+          out.append(str(node.val))
+          save(node.left, out)
+          save(node.right, out)
+          return out
+
+      print(",".join(save(build_tree([5, None, 6]), [])))
+    answer: |
+      5,#,6,#,#
+  - type: fill
+    prompt: |
+      Replace ____ so an empty child is saved as `#`.
+    code: |
+      def serialize(root):
+          out = []
+
+          def save(node):
+              if node is None:
+                  ____
+                  return
+              out.append(str(node.val))
+              save(node.left)
+              save(node.right)
+
+          save(root)
+          return ",".join(out)
+    tests: |
+      check(serialize(build_tree([1, 2])), "1,2,#,#,#")
+      check(serialize(None), "#")
+    solution: |
+      def serialize(root):
+          out = []
+
+          def save(node):
+              if node is None:
+                  out.append("#")
+                  return
+              out.append(str(node.val))
+              save(node.left)
+              save(node.right)
+
+          save(root)
+          return ",".join(out)
+  - type: fix
+    prompt: |
+      `deserialize` should rebuild a tree saved in preorder with `#` markers. It turns `'#'` into a node instead of `None`. Fix it.
+    code: |
+      def deserialize(text):
+          items = iter(text.split(","))
+
+          def load():
+              value = next(items)
+              node = TreeNode(value)
+              if value != "#":
+                  node.val = int(value)
+                  node.left = load()
+                  node.right = load()
+              return node
+
+          return load()
+    tests: |
+      check(tree_to_list(deserialize("1,2,#,#,3,#,#")), [1, 2, 3])
+      check(deserialize("#"), None)
+    solution: |
+      def deserialize(text):
+          items = iter(text.split(","))
+
+          def load():
+              value = next(items)
+              if value == "#":
+                  return None
+              node = TreeNode(int(value))
+              node.left = load()
+              node.right = load()
+              return node
+
+          return load()
+  - type: write
+    problem: serialize-tree

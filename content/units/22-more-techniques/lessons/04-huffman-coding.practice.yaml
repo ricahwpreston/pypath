@@ -1,0 +1,77 @@
+practice:
+  - type: predict
+    code: |
+      import heapq
+      heap = [5, 2, 1, 1]
+      heapq.heapify(heap)
+      merged = []
+      while len(heap) > 1:
+          a = heapq.heappop(heap)
+          b = heapq.heappop(heap)
+          merged.append(a + b)
+          heapq.heappush(heap, a + b)
+      print(merged, sum(merged))
+    answer: |
+      [2, 4, 9] 15
+  - type: fill
+    prompt: |
+      Replace ____ so `total_bits` adds up the bits a Huffman code would use.
+    code: |
+      import heapq
+
+      def total_bits(counts):
+          heap = list(counts)
+          heapq.heapify(heap)
+          total = 0
+          while len(heap) > 1:
+              a = heapq.heappop(heap)
+              b = heapq.heappop(heap)
+              total += ____
+              heapq.heappush(heap, a + b)
+          return total
+    tests: |
+      check(total_bits([5, 2, 1]), 11)
+      check(total_bits([5, 2, 1, 1]), 15)
+    solution: |
+      import heapq
+
+      def total_bits(counts):
+          heap = list(counts)
+          heapq.heapify(heap)
+          total = 0
+          while len(heap) > 1:
+              a = heapq.heappop(heap)
+              b = heapq.heappop(heap)
+              total += a + b
+              heapq.heappush(heap, a + b)
+          return total
+  - type: fix
+    prompt: |
+      This version sorts once and keeps merging the running total with the next count. For four equal counts the merged value grows past the items still waiting, so it uses too many bits. Fix it with a heap.
+    code: |
+      def total_bits(counts):
+          order = sorted(counts)
+          total = 0
+          current = order[0]
+          for c in order[1:]:
+              current += c
+              total += current
+          return total
+    tests: |
+      check(total_bits([1, 1, 1, 1]), 8)
+      check(total_bits([5, 2, 1]), 11)
+    solution: |
+      import heapq
+
+      def total_bits(counts):
+          heap = list(counts)
+          heapq.heapify(heap)
+          total = 0
+          while len(heap) > 1:
+              a = heapq.heappop(heap)
+              b = heapq.heappop(heap)
+              total += a + b
+              heapq.heappush(heap, a + b)
+          return total
+  - type: write
+    problem: encoded-bits

@@ -1,0 +1,46 @@
+practice:
+  - type: predict
+    code: |
+      grid = [[1, 1], [1, 1]]
+      P = [[0] * 3 for _ in range(3)]
+      for r in range(2):
+          for c in range(2):
+              P[r + 1][c + 1] = grid[r][c] + P[r][c + 1] + P[r + 1][c] - P[r][c]
+      print(P[1], P[2])
+    answer: |
+      [0, 1, 2] [0, 2, 4]
+  - type: fill
+    prompt: |
+      Replace ____ so `region` returns the sum of the rectangle from `(r1, c1)` to `(r2, c2)`, using the padded table `P`.
+    code: |
+      def region(P, r1, c1, r2, c2):
+          return P[r2 + 1][c2 + 1] - P[r1][c2 + 1] - P[r2 + 1][c1] + ____
+    tests: |
+      P = [[0, 0, 0], [0, 1, 3], [0, 4, 10]]; check(region(P, 1, 1, 1, 1), 4)
+      P = [[0, 0, 0], [0, 1, 3], [0, 4, 10]]; check(region(P, 0, 0, 1, 1), 10)
+    solution: |
+      def region(P, r1, c1, r2, c2):
+          return P[r2 + 1][c2 + 1] - P[r1][c2 + 1] - P[r2 + 1][c1] + P[r1][c1]
+  - type: fix
+    prompt: |
+      `build` should make the padded 2D prefix table, but it forgets to take away the overlap. Fix it.
+    code: |
+      def build(grid):
+          rows, cols = len(grid), len(grid[0])
+          P = [[0] * (cols + 1) for _ in range(rows + 1)]
+          for r in range(rows):
+              for c in range(cols):
+                  P[r + 1][c + 1] = grid[r][c] + P[r][c + 1] + P[r + 1][c]
+          return P
+    tests: |
+      check(build([[1, 2], [3, 4]]), [[0, 0, 0], [0, 1, 3], [0, 4, 10]])
+    solution: |
+      def build(grid):
+          rows, cols = len(grid), len(grid[0])
+          P = [[0] * (cols + 1) for _ in range(rows + 1)]
+          for r in range(rows):
+              for c in range(cols):
+                  P[r + 1][c + 1] = grid[r][c] + P[r][c + 1] + P[r + 1][c] - P[r][c]
+          return P
+  - type: write
+    problem: grid-region-sum

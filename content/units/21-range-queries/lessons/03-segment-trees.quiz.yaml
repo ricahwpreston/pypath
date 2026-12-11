@@ -1,0 +1,22 @@
+questions:
+  - q: In the list layout, what are the children of node k?
+    choices: ["k + 1 and k + 2", "2k and 2k + 1", "k / 2"]
+    answer: 1
+    why: The root is 1, like a heap stored from index 1.
+  - q: What does a query return when the node's range is fully inside [l, r]?
+    choices: ["The node's stored value", "The neutral value", "It asks both children"]
+    answer: 0
+    why: The node already holds the answer for its whole range.
+  - q: For a MINIMUM segment tree, what's the neutral value for no overlap?
+    choices: ["0", "infinity", "-1"]
+    answer: 1
+    why: min(x, inf) = x, so it never changes the answer.
+  - q: What can a segment tree do that a Fenwick tree can't easily?
+    choices: ["Range sums", "Range minimum or maximum with updates", "Prefix sums"]
+    answer: 1
+    why: Fenwick trees rely on subtraction, which min and max don't have.
+flashcards:
+  - front: Segment tree query, three cases?
+    back: No overlap → neutral value; full overlap → node's value; partial → merge both children.
+  - front: Segment tree update?
+    back: Go down to the leaf, set it, then recompute each parent from its children on the way back up.

@@ -1,0 +1,22 @@
+questions:
+  - q: "What is a border of 'abcab'?"
+    choices: ["'abc'", "'ab'", "'abcab'"]
+    answer: 1
+    why: It's both a prefix and a suffix, and shorter than the whole string.
+  - q: After a mismatch with j letters matched, where does KMP continue?
+    choices: ["At the next text position, with j = 0", "With j = lps[j - 1], same text position", "Back at the start of the text"]
+    answer: 1
+    why: Those letters are known to match the pattern's start already.
+  - q: Why is KMP O(n + m)?
+    choices: ["It uses a hash", "j only falls back as much as it went up, and the text index never goes back", "It skips half the text"]
+    answer: 1
+    why: Total fall-backs are bounded by total steps forward.
+  - q: "lps for 'abab' is [0, 0, 1, 2]. Is 'abab' one block repeated?"
+    choices: ["Yes: 4 % (4 - 2) == 0, the block is 'ab'", "No"]
+    answer: 0
+    why: n - lps[-1] is the length of the repeating block.
+flashcards:
+  - front: KMP prefix table?
+    back: "lps[i] = length of the longest border (prefix that is also a suffix, not the whole thing) of p[:i + 1]."
+  - front: KMP search in one line?
+    back: Walk the text once; on a mismatch fall back with j = lps[j - 1]; when j == m record a match and fall back again.

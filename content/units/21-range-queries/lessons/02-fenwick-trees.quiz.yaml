@@ -1,0 +1,22 @@
+questions:
+  - q: "What does i & -i give for i = 12 (binary 1100)?"
+    choices: ["12", "4", "1"]
+    answer: 1
+    why: The lowest set bit, which is the length of cell 12's block.
+  - q: Which way does prefix(i) move?
+    choices: ["Down: i -= i & -i", "Up: i += i & -i", "Left by one"]
+    answer: 0
+    why: Each step drops the lowest set bit until 0.
+  - q: Why do Fenwick tree indexes start at 1?
+    choices: ["Tradition only", "0 & -0 is 0, so the loops would never move", "To save memory"]
+    answer: 1
+    why: Shift your positions by 1.
+  - q: How long do add and prefix take?
+    choices: ["O(1)", "O(log n)", "O(n)"]
+    answer: 1
+    why: Each jump changes one bit.
+flashcards:
+  - front: Fenwick tree add?
+    back: "while i <= n: tree[i] += delta; i += i & -i."
+  - front: Fenwick tree prefix sum?
+    back: "while i > 0: total += tree[i]; i -= i & -i."

@@ -1,0 +1,18 @@
+questions:
+  - q: About how many subset sums does each half of 40 numbers have?
+    choices: ["40", "About a million (2 to the 20)", "About a trillion"]
+    answer: 1
+    why: Two lists of a million instead of a trillion subsets.
+  - q: After listing both halves, what do you do?
+    choices: ["Nested loops over both lists", "Sort one list and binary-search it for each sum of the other", "Add the two lists"]
+    answer: 1
+    why: Each search is O(log), so the whole step is about 2^(n/2) × n.
+  - q: When is a DP table better than meet in the middle?
+    choices: ["When the sums are small enough for a table", "Never", "When n is about 40"]
+    answer: 0
+    why: Subset-sum DP is O(n × target), great for small targets.
+flashcards:
+  - front: Meet in the middle, in one line?
+    back: Split in two, list all subset sums of each half, sort one, binary-search it for each sum of the other.
+  - front: All subset sums of a list?
+    back: "sums = [0]; for x in part: sums += [s + x for s in sums]."

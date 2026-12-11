@@ -1,0 +1,22 @@
+questions:
+  - q: How long does popleft() take on a deque of n items?
+    choices: ["O(1)", "O(n)", "O(log n)"]
+    answer: 0
+    why: Deques are built for both ends.
+  - q: Why is list.pop(0) slow?
+    choices: ["Lists are sorted", "Every remaining item shifts one place left", "It copies the list"]
+    answer: 1
+    why: That's O(n) per pop.
+  - q: "What does deque(maxlen=3) do when a 4th item is appended?"
+    choices: ["Raises an error", "Drops the item at the other end", "Grows to 4"]
+    answer: 1
+    why: It keeps only the latest 3.
+  - q: In 0-1 BFS, where does a node reached by a free (cost 0) move go?
+    choices: ["The back", "The front, with appendleft", "Nowhere"]
+    answer: 1
+    why: It's as cheap as the current node, so it should be handled next.
+flashcards:
+  - front: The four deque end operations?
+    back: append, appendleft, pop, popleft. All O(1).
+  - front: 0-1 BFS?
+    back: For moves costing 0 or 1, a deque replaces Dijkstra's heap; cost-0 moves go to the front, cost-1 moves to the back.

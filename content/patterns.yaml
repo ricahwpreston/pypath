@@ -60,6 +60,7 @@ topics:
         title: Pattern matching (KMP)
         target: 4
         use: Finding a word inside a long text quickly.
+        lesson: 19-string-matching/02-kmp
       - id: anagram
         title: Anagram / frequency count
         target: 3
@@ -136,14 +137,17 @@ topics:
         title: Sliding window maximum
         target: 4
         use: The biggest value in every window, with a deque.
+        lesson: 18-deques/02-monotonic-deque
       - id: first-negative-in-window
         title: First negative in window
         target: 3
         use: The first item with a property in every window.
+        lesson: 18-deques/02-monotonic-deque
       - id: deque-optimization
         title: Deque optimization
         target: 3
         use: Add and remove at both ends in O(1).
+        lesson: 18-deques/01-deques
       - id: design-queue
         title: Design queue
         target: 2
@@ -201,6 +205,7 @@ topics:
         title: Tree construction
         target: 5
         use: Build a tree from lists like its traversals.
+        lesson: 20-building-trees/01-building-from-traversals
 
   - id: recursion
     title: Recursion
@@ -301,6 +306,7 @@ topics:
         title: Word break
         target: 3
         use: Split text into dictionary words.
+        lesson: 22-more-techniques/01-word-break
 
   - id: dynamic-programming
     title: Dynamic programming
@@ -324,6 +330,7 @@ topics:
         title: DP on trees
         target: 5
         use: Each node's answer from its children's answers, with choices.
+        lesson: 20-building-trees/03-dp-on-trees
 
   - id: greedy
     title: Greedy
@@ -342,6 +349,7 @@ topics:
         title: Huffman coding
         target: 2
         use: Repeatedly combine the two smallest.
+        lesson: 22-more-techniques/04-huffman-coding
 
   - id: bit-manipulation
     title: Bit manipulation
@@ -374,11 +382,12 @@ topics:
         title: Meet in the middle
         target: 3
         use: Split a search in two halves and combine their results.
+        lesson: 22-more-techniques/02-meet-in-the-middle
       - id: sweep-line
         title: Sweep line
         target: 3
         use: Walk through start and end events in time order.
-        lesson: 16-greedy-and-intervals/04-scheduling
+        lesson: 22-more-techniques/03-sweep-line
 
   - id: range-structures
     title: Range structures
@@ -392,7 +401,9 @@ topics:
         title: Segment tree
         target: 3
         use: Range questions on a list that keeps changing.
+        lesson: 21-range-queries/03-segment-trees
       - id: fenwick-tree
         title: Fenwick tree (BIT)
         target: 3
         use: Prefix sums that can be updated quickly.
+        lesson: 21-range-queries/02-fenwick-trees

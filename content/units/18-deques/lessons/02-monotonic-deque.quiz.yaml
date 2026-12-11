@@ -1,0 +1,22 @@
+questions:
+  - q: In the sliding-window-maximum deque, why pop smaller values from the back?
+    choices: ["To save memory only", "They're older and not bigger, so they can never be a window's maximum", "To sort the list"]
+    answer: 1
+    why: The new value outlives them and beats them.
+  - q: Why does the deque store indexes, not values?
+    choices: ["To know when an item has left the window", "Indexes are smaller", "Deques can't hold negative numbers"]
+    answer: 0
+    why: Expiry depends on position.
+  - q: How long does sliding window maximum take with a deque?
+    choices: ["O(n·k)", "O(n)", "O(n log k) always"]
+    answer: 1
+    why: Each index is pushed and popped at most once.
+  - q: For a window MINIMUM, how should the deque's values be ordered?
+    choices: ["Decreasing from front to back", "Increasing from front to back", "Any order"]
+    answer: 1
+    why: Then the front is always the smallest.
+flashcards:
+  - front: Sliding window maximum in four steps?
+    back: Pop back while ≤ new value; append the new index; popleft if the front left the window; the front is the max.
+  - front: First negative in every window?
+    back: Queue of negative indexes; drop the front when it leaves the window; the front (or 0) is the answer.

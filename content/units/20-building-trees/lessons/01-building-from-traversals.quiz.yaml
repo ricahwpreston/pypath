@@ -1,0 +1,22 @@
+questions:
+  - q: Which value is always the root?
+    choices: ["The first value of inorder", "The first value of preorder", "The middle of preorder"]
+    answer: 1
+    why: Preorder visits the node before its children.
+  - q: What does the root's position in the inorder list tell you?
+    choices: ["The tree's height", "Which values are in the left subtree (before it) and the right (after it)", "Nothing"]
+    answer: 1
+    why: Inorder is left, node, right.
+  - q: Why build the left subtree before the right with a single preorder index?
+    choices: ["It's faster", "Preorder lists all of the left subtree before the right subtree", "Python requires it"]
+    answer: 1
+    why: The index moves through preorder in that order.
+  - q: How do you make the build O(n)?
+    choices: ["Sort the lists", "Store each value's inorder position in a dict", "Use a heap"]
+    answer: 1
+    why: Otherwise inorder.index costs O(n) per node.
+flashcards:
+  - front: Rebuild a tree from preorder + inorder?
+    back: Root = next preorder value; its inorder position splits left and right; recurse, left first. Dict of positions makes it O(n).
+  - front: Sorted list to a balanced BST?
+    back: Middle value is the root; build the left half and the right half the same way.

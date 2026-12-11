@@ -18,3 +18,8 @@ units:
   - 15-dynamic-programming
   - 16-greedy-and-intervals
   - 17-extras
+  - 18-deques
+  - 19-string-matching
+  - 20-building-trees
+  - 21-range-queries
+  - 22-more-techniques

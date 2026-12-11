@@ -1,0 +1,6 @@
+title: String matching
+summary: Finding a word inside a long text is what Ctrl+F, search engines and DNA tools do all day. The simple way can be painfully slow on unlucky inputs; the KMP algorithm never re-reads the text, so it is always fast.
+goals:
+  - Search for a pattern the simple way and explain when it gets slow.
+  - Build KMP's prefix table (the longest border of every prefix).
+  - Use the prefix table to search, count matches, and spot repeats.

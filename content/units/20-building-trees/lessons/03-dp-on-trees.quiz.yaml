@@ -1,0 +1,22 @@
+questions:
+  - q: In tree house robber, what does each call return?
+    choices: ["Just the best total", "Two totals: best if this node is robbed, and best if it isn't", "The tree's height"]
+    answer: 1
+    why: The parent needs both to make its own choice.
+  - q: If a node is robbed, what can its children be?
+    choices: ["Robbed or not", "Not robbed", "Robbed"]
+    answer: 1
+    why: Directly connected houses can't both be robbed.
+  - q: Why does diameter use an outside variable?
+    choices: ["The best path can bend at any node, but each call must return a height to its parent", "Recursion can't return numbers", "To save memory"]
+    answer: 0
+    why: Return what the parent needs, record what the answer needs.
+  - q: Which traversal order does tree DP use?
+    choices: ["Preorder", "Post-order: children first", "Level order"]
+    answer: 1
+    why: A node combines its children's finished answers.
+flashcards:
+  - front: Tree DP in one sentence?
+    back: Post-order recursion where each call returns what its parent needs (maybe several numbers) and records the overall best separately.
+  - front: Tree house robber recurrence?
+    back: "rob = val + left.skip + right.skip; skip = max(left) + max(right); answer max(rob, skip) at the root."

@@ -1,0 +1,6 @@
+title: Range queries
+summary: Many questions are about a range of a list, like "the total from day 3 to day 40" or "the lowest price between two dates". Prefix sums answer them instantly if the list never changes. When it does change, Fenwick trees and segment trees answer and update in O(log n).
+goals:
+  - Answer rectangle sums in a grid in O(1) with 2D prefix sums.
+  - Build a Fenwick tree for prefix sums that can be updated.
+  - Build a segment tree for range sums, minimums or maximums with updates.

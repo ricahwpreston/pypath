@@ -1,0 +1,22 @@
+questions:
+  - q: What is the worst-case time of the simple search for a pattern of length m in a text of length n?
+    choices: ["O(n + m)", "O(n × m)", "O(log n)"]
+    answer: 1
+    why: Each of about n starts can compare up to m letters.
+  - q: Which input makes the simple search slow?
+    choices: ["Random English text", "Long runs of the same letter, like 'aaaa…' searching for 'aaab'", "A very short pattern"]
+    answer: 1
+    why: Every start matches for a long time before failing.
+  - q: How many times does 'aa' occur in 'aaaa' if matches may overlap?
+    choices: ["2", "3", "4"]
+    answer: 1
+    why: At indexes 0, 1 and 2. str.count gives 2 because it skips overlaps.
+  - q: What does the simple search waste after a long partial match fails?
+    choices: ["Nothing", "It re-reads text letters it has already compared", "Memory"]
+    answer: 1
+    why: KMP avoids exactly that.
+flashcards:
+  - front: Simple string search?
+    back: Try every start; compare letters until a mismatch. O(n × m) worst case.
+  - front: Built-in search tools?
+    back: "text.find(p) (index or -1), p in text, text.count(p) (non-overlapping)."

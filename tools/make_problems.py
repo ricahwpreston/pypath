@@ -2,14 +2,15 @@
 
 Each spec is a dict with: id, title, difficulty, pattern, function, similar (optional),
 description, examples (list of lines), starter, tests (list of lines), hints (list),
-solution, explanation (markdown), and set (the topic folder under content/practice/).
+solution, explanation (markdown), and either set (the topic folder under content/practice/) or unit (a folder under content/units/).
 """
 import runpy
 import sys
 import textwrap
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent / "content" / "practice"
+CONTENT = Path(__file__).resolve().parent.parent / "content"
+ROOT = CONTENT / "practice"
 
 
 def block(code):
@@ -44,7 +45,8 @@ def render(p):
 if __name__ == "__main__":
     specs = runpy.run_path(sys.argv[1])["PROBLEMS"]
     for p in specs:
-        folder = ROOT / p["set"]
+        # A spec with "unit" goes into that unit's problems folder; otherwise into a practice set.
+        folder = CONTENT / "units" / p["unit"] / "problems" if p.get("unit") else ROOT / p["set"]
         folder.mkdir(parents=True, exist_ok=True)
         (folder / f"{p['id']}.md").write_text(render(p), encoding="utf-8")
-        print("wrote", p["set"], p["id"])
+        print("wrote", p.get("unit") or p["set"], p["id"])

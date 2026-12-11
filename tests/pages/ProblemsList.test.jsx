@@ -78,9 +78,15 @@ describe('Problems grouped by pattern', () => {
     )
   })
 
-  it('a pattern with no problems yet says it is coming', () => {
+  it('only patterns with no problems yet say they are coming', () => {
     renderAt('/problems')
-    expect(screen.getByRole('region', { name: 'Segment tree' })).toHaveTextContent('Coming in a later phase')
+    const used = new Set(all.map((p) => p.pattern))
+    const empty = content.topics.flatMap((t) => t.patterns).filter((p) => !used.has(p.id))
+    const coming = screen
+      .queryAllByRole('region')
+      .filter((r) => !r.querySelector('h2') && r.textContent.includes('Coming in a later phase'))
+      .map((r) => r.querySelector('h3').textContent)
+    expect(coming.sort()).toEqual(empty.map((p) => p.title).sort())
   })
 
   it('inside a pattern, easy problems come before medium ones', () => {
