@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { loadContent, lessonMeta } from '../content/loadContent.js'
+import { useLoaded } from '../content/useLoaded.js'
+import PageLoading from '../components/PageLoading.jsx'
 import { useProgress } from '../progress/ProgressContext.jsx'
 import { touchStreak, updateLesson } from '../progress/store.js'
 import { newReviewItem } from '../progress/leitner.js'
@@ -46,8 +48,16 @@ export function completeLesson(progress, lesson, today) {
 
 export default function Lesson() {
   const { unitId, lessonId } = useParams()
+  const lesson = loadContent().findLesson(unitId, lessonId)
+  const { ready, failed } = useLoaded(lesson)
+  if (!lesson) return <NotFound />
+  if (!ready) return <PageLoading failed={failed} what="lesson" />
+  return <LessonPage key={lesson.id} lesson={lesson} />
+}
+
+function LessonPage({ lesson }) {
+  const unitId = lesson.unitId
   const content = loadContent()
-  const lesson = content.findLesson(unitId, lessonId)
   const { progress, update } = useProgress()
   const [done, setDone] = useState(false)
 
@@ -55,8 +65,6 @@ export default function Lesson() {
     setDone(false)
     if (lesson) update((p) => (p.lessons[lesson.id]?.visited ? p : updateLesson(p, lesson.id, { visited: true })))
   }, [lesson, update])
-
-  if (!lesson) return <NotFound />
 
   const unitIndex = content.units.findIndex((u) => u.id === unitId)
   const unit = content.units[unitIndex]

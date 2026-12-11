@@ -3,10 +3,11 @@ import { parseProblem } from './parseProblem.js'
 import { parseQuiz, parsePractice, readYaml } from './parseYamlFiles.js'
 import { buildPatterns } from './patterns.js'
 
-// Vite reads every content file when the site is built.
-// Adding a file in content/ is enough to add a lesson or problem.
-const raw = import.meta.glob('/content/**/*.{md,yaml}', { query: '?raw', import: 'default', eager: true })
-const figureUrls = import.meta.glob('/content/**/figures/*.svg', { query: '?url', import: 'default', eager: true })
+import { raw as yamlFiles, meta, bodies, figureUrls } from './files.js'
+
+// One list of file paths: the .yaml files plus every .md file (whose index entry is in `meta`).
+const raw = { ...yamlFiles }
+for (const path of Object.keys(meta)) raw[path] = true
 
 const strip = (path) => path.replace(/^\/content\//, '')
 
@@ -33,7 +34,7 @@ export function loadContent() {
           if (figPath.startsWith(`${base}/lessons/figures/`)) figures[`figures/${figPath.split('/').pop()}`] = url
         }
         return {
-          ...parseLesson(raw[path], strip(path), errors),
+          ...lessonFromMeta(meta[path], strip(path), errors),
           unitId,
           slug,
           path: strip(path),
@@ -48,7 +49,7 @@ export function loadContent() {
     const problems = Object.keys(raw)
       .filter((p) => p.startsWith(`${base}/problems/`) && p.endsWith('.md'))
       .sort()
-      .map((path) => ({ ...parseProblem(raw[path], strip(path), errors), unitId, path: strip(path) }))
+      .map((path) => ({ ...problemFromMeta(meta[path], strip(path), errors), unitId, path: strip(path) }))
 
     return {
       id: unitId,
@@ -80,7 +81,7 @@ export function loadContent() {
       problems: Object.keys(raw)
         .filter((p) => p.startsWith(`/content/practice/${setId}/`) && p.endsWith('.md'))
         .sort()
-        .map((path) => ({ ...parseProblem(raw[path], strip(path), errors), unitId: null, setId, path: strip(path) })),
+        .map((path) => ({ ...problemFromMeta(meta[path], strip(path), errors), unitId: null, setId, path: strip(path) })),
     }))
 
   const lessonById = {}
@@ -104,6 +105,57 @@ export function loadContent() {
     allLessons: () => units.flatMap((u) => u.lessons),
   }
   return cached
+}
+
+// The index entry for a lesson: everything except its sections, which come with loadBody.
+function lessonFromMeta({ front, why }, path, errors) {
+  const data = readYaml(front, path, errors, 1)
+  return { id: data.id, title: data.title, minutes: data.minutes, video: data.video, why, sections: null, loaded: false }
+}
+
+function problemFromMeta({ front }, path, errors) {
+  const data = readYaml(front, path, errors, 1)
+  return {
+    id: data.id,
+    title: data.title,
+    difficulty: data.difficulty,
+    pattern: data.pattern,
+    function: data.function,
+    similar: data.similar,
+    loaded: false,
+  }
+}
+
+// Fetches the full text of a lesson or problem (once) and adds it to the same object.
+// Problems have a `difficulty`; lessons don't.
+const pending = new Map()
+export function loadBody(item) {
+  if (item.loaded) return Promise.resolve(item)
+  if (!pending.has(item)) {
+    const load = bodies[`/content/${item.path}`]
+    if (!load) return Promise.reject(new Error(`No file for ${item.path}`))
+    pending.set(
+      item,
+      load().then((text) => {
+        // Settings mistakes were already reported when the index was built.
+        const full = 'difficulty' in item ? parseProblem(text, item.path, []) : parseLesson(text, item.path, [])
+        const { id: _id, title: _title, ...rest } = full
+        Object.assign(item, rest, { loaded: true })
+        return item
+      }, (err) => {
+        pending.delete(item) // so opening the page again tries again
+        throw err
+      }),
+    )
+  }
+  return pending.get(item)
+}
+
+// Every lesson and problem, fully loaded. For tests and the content checker.
+export async function loadAllBodies() {
+  const content = loadContent()
+  await Promise.all([...content.allLessons(), ...content.allProblems()].map(loadBody))
+  return content
 }
 
 // What mastery needs to know about a lesson's practice ladder.

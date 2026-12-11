@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { loadContent } from '../content/loadContent.js'
+import { useLoaded } from '../content/useLoaded.js'
+import PageLoading from '../components/PageLoading.jsx'
 import { nextInPattern } from '../content/patterns.js'
 import { useProgress } from '../progress/ProgressContext.jsx'
 import { updateProblem, touchStreak } from '../progress/store.js'
@@ -20,8 +22,15 @@ export const STATUS_LABELS = { new: 'New', attempted: 'Attempted', solved: 'Solv
 
 export default function Problem() {
   const { problemId } = useParams()
+  const problem = loadContent().problemById[problemId]
+  const { ready, failed } = useLoaded(problem)
+  if (!problem) return <NotFound />
+  if (!ready) return <PageLoading failed={failed} what="problem" />
+  return <ProblemPage key={problem.id} problem={problem} />
+}
+
+function ProblemPage({ problem }) {
   const content = loadContent()
-  const problem = content.problemById[problemId]
   const { progress, update } = useProgress()
   const { status, run, retry } = useRunner()
   const [result, setResult] = useState(null)
@@ -32,14 +41,12 @@ export default function Problem() {
   // Review mode: solve again from the starter; nothing here touches your saved answer.
   const reviewMode = Boolean(reviewId && progress.reviews[reviewId])
   const [review, setReview] = useState({
-    code: problem?.starter ?? '',
+    code: problem.starter,
     hints: 0,
     solution: false,
     rated: false,
     submitted: false,
   })
-
-  if (!problem) return <NotFound />
 
   const record = progress.problems[problem.id] || {}
   const code = reviewMode ? review.code : (record.code ?? problem.starter)

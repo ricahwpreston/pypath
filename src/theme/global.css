@@ -116,3 +116,11 @@ pre {
     transition: none !important;
   }
 }
+
+/* While a lesson's or problem's text downloads (usually a blink). */
+.page-loading {
+  min-height: 40vh;
+}
+.page-loading-text {
+  color: var(--muted);
+}

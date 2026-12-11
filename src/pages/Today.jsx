@@ -17,10 +17,9 @@ function greeting(hour) {
   return 'Good evening'
 }
 
-// The first sentences of "Why this matters", as plain text, for the continue card.
+// The first sentences of "Why this matters" (its first paragraph is in the index), as plain text.
 function teaser(lesson) {
-  const text = (lesson.sections?.['Why this matters'] || '')
-    .split(/\n\s*\n/)[0]
+  const text = (lesson.why || '')
     .replace(/[`*_]/g, '')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/\s+/g, ' ')
