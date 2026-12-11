@@ -23,5 +23,6 @@ One plain-language note per build step. Each explains what was built and how it 
 | 15 | [Filters on the Problems page](15-problem-filters.md) | reading and writing the address bar with useSearchParams |
 | 16 | [The pattern roadmap and diagram tips](16-patterns-and-diagram-tips.md) | grouping by pattern, tooltips on SVG shapes, keyboard access |
 | 17 | [Tests that only fail sometimes](17-flaky-tests.md) | timing-based tests, why a slow starter needs a big margin, tests that follow the content |
+| 18 | [Loading lessons on demand](18-loading-on-demand.md) | a small Vite plugin, lazy `import.meta.glob`, loading and error states |
 
 Suggested order: read them in order once, then come back to 5 and 9 whenever you want to change the lessons.
