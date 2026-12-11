@@ -2,7 +2,7 @@
 id: best-time-to-buy
 title: Best day to buy and sell
 difficulty: easy
-pattern: arrays
+pattern: kadane
 function: max_profit
 similar: https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
 ---

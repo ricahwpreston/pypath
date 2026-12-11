@@ -2,7 +2,7 @@
 id: valid-anagram
 title: Valid anagram
 difficulty: easy
-pattern: hash-map
+pattern: anagram
 function: is_anagram
 similar: https://leetcode.com/problems/valid-anagram/
 ---

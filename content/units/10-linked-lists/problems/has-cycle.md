@@ -2,7 +2,7 @@
 id: has-cycle
 title: Does the list loop?
 difficulty: easy
-pattern: linked-list
+pattern: cycle-detection
 function: has_cycle
 similar: https://leetcode.com/problems/linked-list-cycle/
 ---

@@ -2,7 +2,7 @@
 id: valid-palindrome
 title: Palindrome, ignoring symbols
 difficulty: easy
-pattern: two-pointers
+pattern: palindrome
 function: is_palindrome
 similar: https://leetcode.com/problems/valid-palindrome/
 ---

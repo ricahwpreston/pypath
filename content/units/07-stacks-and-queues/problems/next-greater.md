@@ -2,7 +2,7 @@
 id: next-greater
 title: Next greater number
 difficulty: easy
-pattern: monotonic-stack
+pattern: next-greater
 function: next_greater
 similar: https://leetcode.com/problems/next-greater-element-i/
 ---

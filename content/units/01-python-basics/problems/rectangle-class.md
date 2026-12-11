@@ -2,7 +2,7 @@
 id: rectangle-class
 title: Rectangle class
 difficulty: easy
-pattern: classes
+pattern: python-basics
 function: Rectangle
 ---
 ## Description

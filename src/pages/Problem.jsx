@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { loadContent } from '../content/loadContent.js'
+import { nextInPattern } from '../content/patterns.js'
 import { useProgress } from '../progress/ProgressContext.jsx'
 import { updateProblem, touchStreak } from '../progress/store.js'
 import { recordSolved } from '../progress/problems.js'
@@ -30,7 +31,13 @@ export default function Problem() {
   const reviewId = searchParams.get('review')
   // Review mode: solve again from the starter; nothing here touches your saved answer.
   const reviewMode = Boolean(reviewId && progress.reviews[reviewId])
-  const [review, setReview] = useState({ code: problem?.starter ?? '', hints: 0, solution: false, rated: false, submitted: false })
+  const [review, setReview] = useState({
+    code: problem?.starter ?? '',
+    hints: 0,
+    solution: false,
+    rated: false,
+    submitted: false,
+  })
 
   if (!problem) return <NotFound />
 
@@ -96,13 +103,20 @@ export default function Problem() {
       {reviewMode && (
         <div className="review-banner" role="note">
           <strong>Review: solve it again from scratch</strong>
-          <span>Your saved answer is kept. Passing every test counts as Good; opening the solution counts as Again.</span>
+          <span>
+            Your saved answer is kept. Passing every test counts as Good; opening the solution counts as Again.
+          </span>
           {review.rated && <Link to="/review">Back to Review</Link>}
         </div>
       )}
       <p className="problem-meta">
         <span>{DIFFICULTY_LABELS[problem.difficulty]}</span>
-        <span>Pattern: {problem.pattern}</span>
+        <span>
+          Pattern:{' '}
+          <Link to={`/problems?pattern=${problem.pattern}`}>
+            {content.patternById[problem.pattern]?.title ?? problem.pattern}
+          </Link>
+        </span>
         <span>Status: {STATUS_LABELS[record.status || 'new']}</span>
       </p>
 
@@ -153,15 +167,30 @@ export default function Problem() {
         </section>
 
         <section className="problem-right" aria-label="Code and results">
-          <CodeEditor value={code} onChange={(value) => save({ code: value })} label="Your solution" minHeight="240px" />
+          <CodeEditor
+            value={code}
+            onChange={(value) => save({ code: value })}
+            label="Your solution"
+            minHeight="240px"
+          />
           <div className="code-block-actions">
             <button type="button" className="btn btn-primary" onClick={submit} disabled={busy || status === 'failed'}>
               Submit
             </button>
-            <button type="button" className="btn btn-secondary" onClick={runCode} disabled={busy || status === 'failed'}>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={runCode}
+              disabled={busy || status === 'failed'}
+            >
               Run code
             </button>
-            <button type="button" className="btn btn-secondary" onClick={() => save({ code: problem.starter })} disabled={code === problem.starter}>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => save({ code: problem.starter })}
+              disabled={code === problem.starter}
+            >
               Reset
             </button>
           </div>
@@ -169,7 +198,11 @@ export default function Problem() {
           {isPlainRun ? (
             <div className="code-output" aria-live="polite">
               <p className="code-output-label">Output</p>
-              {result.stdout ? <pre className="code-output-text">{result.stdout}</pre> : <p className="code-output-empty">Nothing was printed.</p>}
+              {result.stdout ? (
+                <pre className="code-output-text">{result.stdout}</pre>
+              ) : (
+                <p className="code-output-empty">Nothing was printed.</p>
+              )}
               {result.error && <pre className="code-output-error">{result.error}</pre>}
             </div>
           ) : (
@@ -202,7 +235,10 @@ export default function Problem() {
               {!submitted && !reviewMode && <p className="quiz-note">The solution unlocks after your first Submit.</p>}
               {confirmStuck && (
                 <div className="stuck-confirm" role="group" aria-label="Show the solution now?">
-                  <p>Show the solution now? You can still solve it yourself afterwards, but it won't count as solved without hints.</p>
+                  <p>
+                    Show the solution now? You can still solve it yourself afterwards, but it won't count as solved
+                    without hints.
+                  </p>
                   <button type="button" className="btn btn-primary" onClick={() => save({ solutionOpened: true })}>
                     Yes, show it
                   </button>
@@ -215,6 +251,27 @@ export default function Problem() {
           )}
         </section>
       </div>
+      <PatternNext content={content} problem={problem} />
     </main>
+  )
+}
+
+// Keeps you on one pattern: a link to the next problem that practises it.
+function PatternNext({ content, problem }) {
+  const pattern = content.patternById[problem.pattern]
+  if (!pattern) return null
+  const next = nextInPattern(content, problem.id)
+  return (
+    <nav className="pattern-next" aria-label="Next problem">
+      {next ? (
+        <Link className="btn btn-secondary" to={`/problems/${next.id}`}>
+          Next in this pattern: {next.title} ({DIFFICULTY_LABELS[next.difficulty]})
+        </Link>
+      ) : (
+        <p>
+          This is the last problem in {pattern.title}. <Link to="/problems">Pick the next pattern</Link>
+        </p>
+      )}
+    </nav>
   )
 }

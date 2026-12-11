@@ -2,7 +2,7 @@
 id: merge-k-sorted
 title: Merge k sorted linked lists
 difficulty: medium
-pattern: heap
+pattern: priority-queue
 function: merge_k_lists
 similar: https://leetcode.com/problems/merge-k-sorted-lists/
 ---

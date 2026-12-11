@@ -2,7 +2,7 @@
 id: count-evens
 title: Count the even numbers
 difficulty: easy
-pattern: arrays
+pattern: python-basics
 function: count_evens
 similar: https://leetcode.com/problems/find-numbers-with-even-number-of-digits/
 ---

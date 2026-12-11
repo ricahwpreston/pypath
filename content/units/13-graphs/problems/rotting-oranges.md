@@ -2,7 +2,7 @@
 id: rotting-oranges
 title: Rotting oranges
 difficulty: medium
-pattern: grid
+pattern: graph-bfs
 function: oranges_rotting
 similar: https://leetcode.com/problems/rotting-oranges/
 ---

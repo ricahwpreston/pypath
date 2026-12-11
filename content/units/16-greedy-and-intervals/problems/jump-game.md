@@ -2,7 +2,7 @@
 id: jump-game
 title: Jump game
 difficulty: medium
-pattern: greedy
+pattern: activity-selection
 function: can_jump
 similar: https://leetcode.com/problems/jump-game/
 ---

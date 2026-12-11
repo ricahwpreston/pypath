@@ -2,7 +2,7 @@
 id: has-path-sum
 title: Path with a target sum
 difficulty: easy
-pattern: tree-dfs
+pattern: tree-recursion
 function: has_path_sum
 similar: https://leetcode.com/problems/path-sum/
 ---

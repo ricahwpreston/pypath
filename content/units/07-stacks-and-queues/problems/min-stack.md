@@ -2,7 +2,7 @@
 id: min-stack
 title: Stack that knows its minimum
 difficulty: medium
-pattern: stack
+pattern: min-stack
 function: MinStack
 similar: https://leetcode.com/problems/min-stack/
 ---

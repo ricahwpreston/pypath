@@ -2,7 +2,7 @@
 id: is-leap-year
 title: Is it a leap year?
 difficulty: easy
-pattern: conditionals
+pattern: python-basics
 function: is_leap_year
 ---
 ## Description

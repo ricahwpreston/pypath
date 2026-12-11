@@ -2,7 +2,7 @@
 id: contains-duplicate
 title: Contains a duplicate
 difficulty: easy
-pattern: hash-set
+pattern: count-distinct
 function: contains_duplicate
 similar: https://leetcode.com/problems/contains-duplicate/
 ---

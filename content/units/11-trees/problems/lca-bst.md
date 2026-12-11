@@ -2,7 +2,7 @@
 id: lca-bst
 title: Lowest common ancestor in a BST
 difficulty: medium
-pattern: bst
+pattern: lca
 function: lca_bst
 similar: https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/
 ---

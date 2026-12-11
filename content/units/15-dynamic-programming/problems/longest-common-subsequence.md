@@ -2,7 +2,7 @@
 id: longest-common-subsequence
 title: Longest common subsequence
 difficulty: medium
-pattern: dynamic-programming
+pattern: dp-2d
 function: lcs_length
 similar: https://leetcode.com/problems/longest-common-subsequence/
 ---

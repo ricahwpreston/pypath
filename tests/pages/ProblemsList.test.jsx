@@ -22,7 +22,8 @@ function renderAt(path) {
   )
 }
 
-const rows = () => within(screen.getByRole('table', { name: 'Problems' })).getAllByRole('row').slice(1)
+// Every problem row across all the pattern tables.
+const rows = () => screen.queryAllByRole('table').flatMap((t) => within(t).getAllByRole('row').slice(1))
 
 describe('Problems list filters', () => {
   it('a pattern in the link shows only those problems, with a count', () => {
@@ -49,14 +50,48 @@ describe('Problems list filters', () => {
   it('no matches says so, and Clear filters brings everything back', async () => {
     renderAt(`/problems?unit=${content.units[0].id}&status=solved`)
     expect(screen.getByText('No problems match these filters.')).toBeInTheDocument()
-    expect(screen.queryByRole('table', { name: 'Problems' })).not.toBeInTheDocument()
+    expect(screen.queryAllByRole('table')).toHaveLength(0)
     await userEvent.click(screen.getByRole('button', { name: 'Clear filters' }))
     expect(rows()).toHaveLength(all.length)
     expect(screen.getByLabelText('query')).toHaveTextContent(/^$/)
   })
 
-  it('patterns are listed with spaces instead of dashes', () => {
+  it('the Pattern filter lists patterns by name, grouped by topic', () => {
     renderAt('/problems')
-    expect(within(screen.getByLabelText('Pattern')).getByRole('option', { name: 'two pointers' })).toHaveValue('two-pointers')
+    const group = screen.getByRole('group', { name: '15. Advanced patterns' })
+    expect(within(group).getByRole('option', { name: 'Two pointers' })).toHaveValue('two-pointers')
+  })
+})
+
+describe('Problems grouped by pattern', () => {
+  it('shows the chart topics in order, each pattern with its progress toward the target', () => {
+    renderAt('/problems')
+    const topics = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+    expect(topics.slice(0, 3)).toEqual(['0. Python foundations', '1. Arrays', '2. String'])
+    const sliding = screen.getByRole('region', { name: 'Sliding window' })
+    const count = all.filter((p) => p.pattern === 'sliding-window').length
+    expect(sliding).toHaveTextContent(`0 of 6 solved`)
+    expect(sliding).toHaveTextContent(`${count} problems`)
+    expect(within(sliding).getByRole('link', { name: /Learn it/ })).toHaveAttribute(
+      'href',
+      '/learn/06-sliding-window/01-fixed-size-windows',
+    )
+  })
+
+  it('a pattern with no problems yet says it is coming', () => {
+    renderAt('/problems')
+    expect(screen.getByRole('region', { name: 'Segment tree' })).toHaveTextContent('Coming in a later phase')
+  })
+
+  it('inside a pattern, easy problems come before medium ones', () => {
+    renderAt('/problems?pattern=tree-traversal')
+    const levels = rows().map((r) => within(r).getAllByRole('cell')[1].textContent)
+    expect(levels.indexOf('Medium')).toBeGreaterThan(levels.lastIndexOf('Easy'))
+  })
+
+  it('filters hide patterns with nothing to show', () => {
+    renderAt('/problems?pattern=heapify')
+    expect(screen.queryByRole('region', { name: 'Segment tree' })).not.toBeInTheDocument()
+    expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Heapify / heap sort'])
   })
 })

@@ -2,7 +2,7 @@
 id: can-attend-meetings
 title: Can you attend every meeting?
 difficulty: easy
-pattern: intervals
+pattern: interval-scheduling
 function: can_attend_all
 similar: https://leetcode.com/problems/meeting-rooms/
 ---

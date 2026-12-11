@@ -2,7 +2,7 @@
 id: remove-value
 title: Remove every node with a value
 difficulty: easy
-pattern: linked-list
+pattern: list-basics
 function: remove_all
 similar: https://leetcode.com/problems/remove-linked-list-elements/
 ---

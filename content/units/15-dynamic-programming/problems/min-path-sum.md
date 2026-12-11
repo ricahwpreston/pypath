@@ -2,7 +2,7 @@
 id: min-path-sum
 title: Cheapest grid path
 difficulty: medium
-pattern: dynamic-programming
+pattern: dp-2d
 function: min_path_sum
 similar: https://leetcode.com/problems/minimum-path-sum/
 ---

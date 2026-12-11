@@ -2,7 +2,7 @@
 id: single-number
 title: The single number
 difficulty: easy
-pattern: bit-manipulation
+pattern: xor-tricks
 function: single_number
 similar: https://leetcode.com/problems/single-number/
 ---

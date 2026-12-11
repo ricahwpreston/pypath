@@ -2,7 +2,7 @@
 id: unique-count
 title: Count unique values
 difficulty: easy
-pattern: hash-set
+pattern: count-distinct
 function: unique_count
 ---
 ## Description

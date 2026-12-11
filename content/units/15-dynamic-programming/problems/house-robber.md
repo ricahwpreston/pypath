@@ -2,7 +2,7 @@
 id: house-robber
 title: House robber
 difficulty: medium
-pattern: dynamic-programming
+pattern: dp-1d
 function: rob
 similar: https://leetcode.com/problems/house-robber/
 ---

@@ -2,7 +2,7 @@
 id: min-cost-stairs
 title: Cheapest way up the stairs
 difficulty: easy
-pattern: dynamic-programming
+pattern: dp-1d
 function: min_cost_climbing
 similar: https://leetcode.com/problems/min-cost-climbing-stairs/
 ---

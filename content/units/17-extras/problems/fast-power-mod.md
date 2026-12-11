@@ -2,7 +2,7 @@
 id: fast-power-mod
 title: Fast power modulo m
 difficulty: medium
-pattern: math
+pattern: math-tricks
 function: power_mod
 similar: https://leetcode.com/problems/powx-n/
 ---

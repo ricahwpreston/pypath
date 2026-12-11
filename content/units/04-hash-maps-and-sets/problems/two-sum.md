@@ -2,7 +2,7 @@
 id: two-sum
 title: Two sum
 difficulty: easy
-pattern: hash-map
+pattern: two-sum
 function: two_sum
 similar: https://leetcode.com/problems/two-sum/
 ---

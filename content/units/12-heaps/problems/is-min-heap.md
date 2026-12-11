@@ -2,7 +2,7 @@
 id: is-min-heap
 title: Is it a min-heap?
 difficulty: easy
-pattern: heap
+pattern: heapify
 function: is_min_heap
 similar: https://leetcode.com/problems/check-completeness-of-a-binary-tree/
 ---

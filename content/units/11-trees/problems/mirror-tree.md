@@ -2,7 +2,7 @@
 id: mirror-tree
 title: Mirror a tree
 difficulty: easy
-pattern: tree-dfs
+pattern: tree-recursion
 function: mirror
 similar: https://leetcode.com/problems/invert-binary-tree/
 ---

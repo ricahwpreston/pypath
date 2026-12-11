@@ -2,7 +2,7 @@
 id: sum-of-range
 title: Sum of a range, instantly
 difficulty: easy
-pattern: math
+pattern: math-tricks
 function: range_sum
 ---
 ## Description

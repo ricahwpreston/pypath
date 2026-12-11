@@ -88,7 +88,18 @@ export function validateContent(content) {
       for (const name of PROBLEM_SECTIONS) {
         if (isEmpty(problem[PROBLEM_FIELDS[name]])) messages.push(`${problem.path}: missing section '${name}'`)
       }
+      if (content.patternById && !content.patternById[problem.pattern]) {
+        messages.push(`${problem.path}: pattern '${problem.pattern}' is not in patterns.yaml`)
+      }
     }
+  }
+
+  // Each pattern's "Learn it" link must point to a real lesson.
+  for (const pattern of Object.values(content.patternById ?? {})) {
+    if (!pattern.lesson) continue
+    const [unitId, slug] = pattern.lesson.split('/')
+    const found = content.units.some((u) => u.id === unitId && u.lessons.some((l) => l.slug === slug))
+    if (!found) messages.push(`patterns.yaml: '${pattern.id}' links to missing lesson '${pattern.lesson}'`)
   }
   return messages
 }

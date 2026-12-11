@@ -2,7 +2,7 @@
 id: first-unique-char
 title: First letter that appears once
 difficulty: easy
-pattern: hash-map
+pattern: frequency-map
 function: first_unique
 similar: https://leetcode.com/problems/first-unique-character-in-a-string/
 ---

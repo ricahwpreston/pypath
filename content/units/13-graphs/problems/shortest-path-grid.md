@@ -2,7 +2,7 @@
 id: shortest-path-grid
 title: Shortest path in a grid
 difficulty: medium
-pattern: grid
+pattern: graph-bfs
 function: shortest_path
 similar: https://leetcode.com/problems/shortest-path-in-binary-matrix/
 ---

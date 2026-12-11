@@ -2,7 +2,7 @@
 id: unique-paths
 title: Unique grid paths
 difficulty: medium
-pattern: dynamic-programming
+pattern: dp-2d
 function: unique_paths
 similar: https://leetcode.com/problems/unique-paths/
 ---

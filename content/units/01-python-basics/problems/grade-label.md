@@ -2,7 +2,7 @@
 id: grade-label
 title: Grade label
 difficulty: easy
-pattern: conditionals
+pattern: python-basics
 function: grade_label
 ---
 ## Description

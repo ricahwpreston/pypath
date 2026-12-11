@@ -2,7 +2,7 @@
 id: ransom-note
 title: Enough letters for the note
 difficulty: easy
-pattern: hash-map
+pattern: anagram
 function: can_build
 similar: https://leetcode.com/problems/ransom-note/
 ---

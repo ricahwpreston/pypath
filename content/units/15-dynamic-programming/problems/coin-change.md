@@ -2,7 +2,7 @@
 id: coin-change
 title: Coin change
 difficulty: medium
-pattern: dynamic-programming
+pattern: dp-1d
 function: coin_change
 similar: https://leetcode.com/problems/coin-change/
 ---

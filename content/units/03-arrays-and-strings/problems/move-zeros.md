@@ -2,7 +2,7 @@
 id: move-zeros
 title: Move zeros to the end
 difficulty: easy
-pattern: in-place
+pattern: array-basics
 function: move_zeros
 similar: https://leetcode.com/problems/move-zeroes/
 ---

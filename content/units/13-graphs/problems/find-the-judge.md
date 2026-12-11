@@ -2,7 +2,7 @@
 id: find-the-judge
 title: Find the town judge
 difficulty: easy
-pattern: graph
+pattern: graph-basics
 function: find_judge
 similar: https://leetcode.com/problems/find-the-town-judge/
 ---

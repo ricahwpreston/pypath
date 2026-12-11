@@ -2,7 +2,7 @@
 id: merge-sort
 title: Write merge sort
 difficulty: medium
-pattern: sorting
+pattern: divide-and-conquer
 function: merge_sort
 similar: https://leetcode.com/problems/sort-an-array/
 ---

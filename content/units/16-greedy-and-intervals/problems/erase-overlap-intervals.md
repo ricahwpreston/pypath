@@ -2,7 +2,7 @@
 id: erase-overlap-intervals
 title: Remove the fewest overlaps
 difficulty: medium
-pattern: intervals
+pattern: activity-selection
 function: erase_overlap
 similar: https://leetcode.com/problems/non-overlapping-intervals/
 ---

@@ -2,7 +2,7 @@
 id: missing-number
 title: Find the missing number
 difficulty: easy
-pattern: math
+pattern: math-tricks
 function: missing_number
 similar: https://leetcode.com/problems/missing-number/
 ---

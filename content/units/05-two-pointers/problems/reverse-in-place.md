@@ -2,7 +2,7 @@
 id: reverse-in-place
 title: Reverse a list in place
 difficulty: easy
-pattern: two-pointers
+pattern: string-two-pointers
 function: reverse_in_place
 similar: https://leetcode.com/problems/reverse-string/
 ---

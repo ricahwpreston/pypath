@@ -2,7 +2,7 @@
 id: row-sums
 title: Sum of each row
 difficulty: easy
-pattern: grid
+pattern: array-basics
 function: row_sums
 similar: https://leetcode.com/problems/richest-customer-wealth/
 ---

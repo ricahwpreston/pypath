@@ -1,0 +1,398 @@
+# The pattern roadmap shown on the Problems page.
+# Topics and sub-patterns follow the "DSA Patterns: 16 core topics" chart, in its order.
+# target: how many problems to practise for that pattern (from the chart).
+# extra: true marks a group PyPath adds for problems the chart has no place for (no target).
+# lesson: unit/lesson that teaches it. Every problem's `pattern:` must be one of these ids.
+
+topics:
+  - id: foundations
+    title: Python foundations
+    patterns:
+      - id: python-basics
+        title: Python basics
+        extra: true
+        use: Warm-ups for variables, ifs, loops, strings and classes.
+        lesson: 01-python-basics/06-loops
+      - id: math-tricks
+        title: Math tricks
+        extra: true
+        use: A formula, gcd or fast power replaces a slow loop.
+        lesson: 17-extras/03-math-tricks
+
+  - id: arrays
+    title: Arrays
+    patterns:
+      - id: prefix-sum
+        title: Prefix sum
+        target: 5
+        use: Many sums of ranges of the same list.
+        lesson: 03-arrays-and-strings/03-prefix-sums
+      - id: sliding-window
+        title: Sliding window
+        target: 6
+        use: The best stretch of neighbours in a list or string.
+        lesson: 06-sliding-window/01-fixed-size-windows
+      - id: kadane
+        title: Kadane's / subarray
+        target: 3
+        use: The best sum or profit over one unbroken stretch.
+        lesson: 15-dynamic-programming/02-one-dimensional-dp
+      - id: binary-search
+        title: Binary search
+        target: 2
+        use: A sorted list, or an answer you can test as too small or big enough.
+        lesson: 09-sorting-and-binary-search/03-binary-search
+      - id: array-basics
+        title: Array basics
+        extra: true
+        use: Walking, updating and sorting lists and grids.
+        lesson: 03-arrays-and-strings/01-walking-with-indexes
+
+  - id: string
+    title: String
+    patterns:
+      - id: string-two-pointers
+        title: Two pointers
+        target: 5
+        use: Reversing or comparing a string or list from both ends.
+        lesson: 05-two-pointers/01-pointers-from-both-ends
+      - id: kmp
+        title: Pattern matching (KMP)
+        target: 4
+        use: Finding a word inside a long text quickly.
+      - id: anagram
+        title: Anagram / frequency count
+        target: 3
+        use: Two strings made of the same letters.
+        lesson: 04-hash-maps-and-sets/01-counting
+      - id: palindrome
+        title: Palindrome
+        target: 3
+        use: Text that reads the same both ways.
+        lesson: 05-two-pointers/04-palindromes
+
+  - id: hashing
+    title: Hashing
+    patterns:
+      - id: hash-map
+        title: Hash map
+        target: 5
+        use: Remember what you've seen, in O(1) per look-up.
+        lesson: 04-hash-maps-and-sets/04-seen-before
+      - id: frequency-map
+        title: Frequency map
+        target: 4
+        use: How many times does each thing appear?
+        lesson: 04-hash-maps-and-sets/01-counting
+      - id: count-distinct
+        title: Count distinct elements
+        target: 3
+        use: How many different values, or any repeats?
+        lesson: 01-python-basics/11-sets
+      - id: group-anagrams
+        title: Group anagrams
+        target: 3
+        use: Put items with the same key into buckets.
+        lesson: 04-hash-maps-and-sets/03-grouping
+      - id: two-sum
+        title: Two sum
+        target: 4
+        use: Find a partner that completes a target.
+        lesson: 04-hash-maps-and-sets/02-finding-a-partner
+
+  - id: stack
+    title: Stack
+    patterns:
+      - id: monotonic-stack
+        title: Monotonic stack
+        target: 4
+        use: Keep a stack in order so each item finds its answer once.
+        lesson: 07-stacks-and-queues/04-monotonic-stack
+      - id: balanced-parentheses
+        title: Balanced parentheses
+        target: 5
+        use: Every opener needs a matching closer, in order.
+        lesson: 07-stacks-and-queues/03-matching-brackets
+      - id: next-greater
+        title: Next greater / smaller
+        target: 4
+        use: For each item, the next one that is bigger or smaller.
+        lesson: 07-stacks-and-queues/04-monotonic-stack
+      - id: min-stack
+        title: Min stack
+        target: 2
+        use: A stack that also answers "what's the smallest?" instantly.
+        lesson: 07-stacks-and-queues/01-stacks
+      - id: stack-simulation
+        title: Stack simulation
+        extra: true
+        use: Process items last in, first out, like a calculator.
+        lesson: 07-stacks-and-queues/01-stacks
+
+  - id: queue
+    title: Queue / deque
+    patterns:
+      - id: sliding-window-maximum
+        title: Sliding window maximum
+        target: 4
+        use: The biggest value in every window, with a deque.
+      - id: first-negative-in-window
+        title: First negative in window
+        target: 3
+        use: The first item with a property in every window.
+      - id: deque-optimization
+        title: Deque optimization
+        target: 3
+        use: Add and remove at both ends in O(1).
+      - id: design-queue
+        title: Design queue
+        target: 2
+        use: First in, first out, built or used in a class.
+        lesson: 07-stacks-and-queues/02-queues
+
+  - id: linked-list
+    title: Linked list
+    patterns:
+      - id: fast-slow
+        title: Fast and slow pointers
+        target: 2
+        use: Two pointers at different speeds find the middle or the nth from the end.
+        lesson: 10-linked-lists/05-fast-and-slow-pointers
+      - id: cycle-detection
+        title: Cycle detection
+        target: 2
+        use: Does following next ever loop back?
+        lesson: 10-linked-lists/05-fast-and-slow-pointers
+      - id: list-reversal
+        title: Reversal
+        target: 2
+        use: Turn the arrows around, one node at a time.
+        lesson: 10-linked-lists/03-reversing-a-list
+      - id: merge-lists
+        title: Merge lists
+        target: 2
+        use: Weave sorted lists together with a dummy head.
+        lesson: 10-linked-lists/04-the-dummy-head
+      - id: list-basics
+        title: Linked list basics
+        extra: true
+        use: Walking, counting and removing nodes.
+        lesson: 10-linked-lists/02-walking-and-building
+
+  - id: trees
+    title: Trees
+    patterns:
+      - id: tree-traversal
+        title: Binary tree traversal
+        target: 4
+        use: Visit every node, depth-first or level by level.
+        lesson: 11-trees/02-depth-first-traversals
+      - id: bst
+        title: Binary search tree
+        target: 5
+        use: Smaller on the left, bigger on the right.
+        lesson: 11-trees/05-binary-search-trees
+      - id: lca
+        title: Lowest common ancestor
+        target: 3
+        use: The deepest node above two given nodes.
+        lesson: 11-trees/05-binary-search-trees
+      - id: tree-construction
+        title: Tree construction
+        target: 5
+        use: Build a tree from lists like its traversals.
+
+  - id: recursion
+    title: Recursion
+    patterns:
+      - id: backtracking
+        title: Backtracking
+        target: 5
+        use: List every choice; undo it and try the next.
+        lesson: 14-backtracking/01-choose-explore-unchoose
+      - id: divide-and-conquer
+        title: Divide and conquer
+        target: 3
+        use: Split in halves, solve each, combine.
+        lesson: 09-sorting-and-binary-search/01-how-sorting-works
+      - id: tree-recursion
+        title: Tree / graph recursion
+        target: 3
+        use: Ask each child for its answer, then combine.
+        lesson: 11-trees/04-recursion-on-trees
+      - id: memoization
+        title: Memoization
+        target: 3
+        use: Remember answers so the same call isn't repeated.
+        lesson: 08-recursion/04-memoization
+      - id: recursion-basics
+        title: Recursion basics
+        extra: true
+        use: A base case and a smaller call.
+        lesson: 08-recursion/01-base-and-recursive-case
+
+  - id: heap
+    title: Heap
+    patterns:
+      - id: priority-queue
+        title: Priority queue
+        target: 4
+        use: Always take the smallest (or largest) next.
+        lesson: 12-heaps/02-heapq
+      - id: top-k
+        title: Top k elements
+        target: 3
+        use: Keep the k best with a heap of size k.
+        lesson: 12-heaps/03-top-k
+      - id: heapify
+        title: Heapify / heap sort
+        target: 2
+        use: How a heap is laid out in a list.
+        lesson: 12-heaps/01-what-a-heap-is
+
+  - id: graphs
+    title: Graphs
+    patterns:
+      - id: graph-bfs
+        title: BFS
+        target: 4
+        use: Spread level by level; fewest steps.
+        lesson: 13-graphs/02-breadth-first-search
+      - id: graph-dfs
+        title: DFS
+        target: 4
+        use: Explore everything reachable; count groups.
+        lesson: 13-graphs/03-depth-first-search
+      - id: dijkstra
+        title: Shortest path (Dijkstra)
+        target: 4
+        use: Cheapest path when edges have costs.
+        lesson: 13-graphs/07-dijkstra
+      - id: topological-sort
+        title: Topological sort
+        target: 3
+        use: Order tasks so each comes after what it needs.
+        lesson: 13-graphs/05-topological-sort
+      - id: union-find
+        title: Union-find
+        extra: true
+        use: Join groups as edges arrive; spot cycles.
+        lesson: 13-graphs/06-union-find
+      - id: graph-basics
+        title: Graph basics
+        extra: true
+        use: Adjacency lists and degrees.
+        lesson: 13-graphs/01-graphs-and-adjacency-lists
+
+  - id: trie
+    title: Trie
+    patterns:
+      - id: trie-insert-search
+        title: Insert / search
+        target: 3
+        use: Store words letter by letter.
+        lesson: 17-extras/01-tries
+      - id: prefix-problems
+        title: Prefix problems
+        target: 3
+        use: Which words start with these letters?
+        lesson: 17-extras/01-tries
+      - id: word-break
+        title: Word break
+        target: 3
+        use: Split text into dictionary words.
+
+  - id: dynamic-programming
+    title: Dynamic programming
+    patterns:
+      - id: dp-1d
+        title: 1D DP
+        target: 4
+        use: Each answer builds on a few answers before it.
+        lesson: 15-dynamic-programming/02-one-dimensional-dp
+      - id: dp-2d
+        title: 2D DP
+        target: 4
+        use: A table for grids or two strings.
+        lesson: 15-dynamic-programming/03-dp-on-grids
+      - id: knapsack
+        title: Knapsack DP
+        target: 4
+        use: Choose items under a limit for the best value.
+        lesson: 15-dynamic-programming/05-knapsack
+      - id: dp-on-trees
+        title: DP on trees
+        target: 5
+        use: Each node's answer from its children's answers, with choices.
+
+  - id: greedy
+    title: Greedy
+    patterns:
+      - id: activity-selection
+        title: Activity selection
+        target: 3
+        use: Take the choice that leaves the most room; it's never worse.
+        lesson: 16-greedy-and-intervals/01-when-greedy-works
+      - id: interval-scheduling
+        title: Interval scheduling
+        target: 3
+        use: Sort intervals, then check, merge or insert in one pass.
+        lesson: 16-greedy-and-intervals/03-merging-and-inserting
+      - id: huffman
+        title: Huffman coding
+        target: 2
+        use: Repeatedly combine the two smallest.
+
+  - id: bit-manipulation
+    title: Bit manipulation
+    patterns:
+      - id: bit-basics
+        title: Basic operations
+        target: 3
+        use: Test, set and clear bits with &, |, << and >>.
+        lesson: 17-extras/02-bit-manipulation
+      - id: counting-bits
+        title: Counting set bits
+        target: 3
+        use: How many 1 bits?
+        lesson: 17-extras/02-bit-manipulation
+      - id: xor-tricks
+        title: XOR tricks
+        target: 3
+        use: Pairs cancel out; find the odd one.
+        lesson: 17-extras/02-bit-manipulation
+
+  - id: advanced
+    title: Advanced patterns
+    patterns:
+      - id: two-pointers
+        title: Two pointers
+        target: 4
+        use: Two indexes on a sorted list move towards an answer.
+        lesson: 05-two-pointers/03-sorted-lists
+      - id: meet-in-the-middle
+        title: Meet in the middle
+        target: 3
+        use: Split a search in two halves and combine their results.
+      - id: sweep-line
+        title: Sweep line
+        target: 3
+        use: Walk through start and end events in time order.
+        lesson: 16-greedy-and-intervals/04-scheduling
+
+  - id: range-structures
+    title: Range structures
+    patterns:
+      - id: range-prefix-sum
+        title: Prefix sum queries
+        target: 2
+        use: Answer many range questions after one pass.
+        lesson: 03-arrays-and-strings/03-prefix-sums
+      - id: segment-tree
+        title: Segment tree
+        target: 3
+        use: Range questions on a list that keeps changing.
+      - id: fenwick-tree
+        title: Fenwick tree (BIT)
+        target: 3
+        use: Prefix sums that can be updated quickly.

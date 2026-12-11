@@ -2,7 +2,7 @@
 id: same-tree
 title: Same tree?
 difficulty: easy
-pattern: tree-dfs
+pattern: tree-recursion
 function: is_same
 similar: https://leetcode.com/problems/same-tree/
 ---

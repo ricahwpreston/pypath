@@ -2,7 +2,7 @@
 id: count-nodes
 title: Count the nodes
 difficulty: easy
-pattern: tree-dfs
+pattern: tree-traversal
 function: count_nodes
 similar: https://leetcode.com/problems/count-complete-tree-nodes/
 ---

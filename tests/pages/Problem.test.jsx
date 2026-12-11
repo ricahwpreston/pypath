@@ -17,7 +17,12 @@ vi.mock('mermaid', () => ({ default: { initialize: vi.fn(), render: vi.fn(async 
 const content = loadContent()
 const problem = content.problemById['say-hello']
 
-const allPass = () => ({ ok: true, stdout: '', error: null, results: [{ number: 1, passed: true, message: 'Test 1 passed' }] })
+const allPass = () => ({
+  ok: true,
+  stdout: '',
+  error: null,
+  results: [{ number: 1, passed: true, message: 'Test 1 passed' }],
+})
 const oneFail = () => ({
   ok: false,
   stdout: '',
@@ -128,8 +133,7 @@ describe('problems list', () => {
       }),
     )
     renderAt('/problems')
-    const table = screen.getByRole('table', { name: 'Problems' })
-    const rows = table.querySelectorAll('tbody tr')
+    const rows = document.querySelectorAll('table tbody tr')
     expect(rows).toHaveLength(Object.keys(content.problemById).length)
     expect(screen.getByRole('link', { name: 'Say hello' })).toHaveAttribute('href', '/problems/say-hello')
     expect(screen.getByRole('link', { name: 'Say hello' }).closest('tr')).toHaveTextContent('Solved')
@@ -137,7 +141,8 @@ describe('problems list', () => {
 })
 
 describe('problems as reviews', () => {
-  const lessonUsing = (id) => content.allLessons().find((l) => l.practice.practice.some((i) => i.type === 'write' && i.problem === id))
+  const lessonUsing = (id) =>
+    content.allLessons().find((l) => l.practice.practice.some((i) => i.type === 'write' && i.problem === id))
 
   it('the first solve adds exactly one review item; solving again adds no more', async () => {
     installFakeRunner(allPass)
@@ -195,5 +200,28 @@ describe('problems as reviews', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Show solution' }))
     expect(saved().reviews[itemId].box).toBe(0)
     expect(screen.getByText(/return "Hello, PyPath!"/)).toBeInTheDocument()
+  })
+})
+
+describe('working through a pattern', () => {
+  it('names the pattern, links to it, and links to the next problem in it', () => {
+    installFakeRunner(allPass)
+    const order = content.units.flatMap((u) => u.problems).filter((p) => p.pattern === 'sliding-window')
+    const first = order.find((p) => p.difficulty === 'easy')
+    renderAt(`/problems/${first.id}`)
+    expect(screen.getByRole('link', { name: 'Sliding window' })).toHaveAttribute(
+      'href',
+      '/problems?pattern=sliding-window',
+    )
+    const next = screen.getByRole('link', { name: /^Next in this pattern/ })
+    expect(next.getAttribute('href')).toMatch(/^\/problems\//)
+    expect(next.getAttribute('href')).not.toBe(`/problems/${first.id}`)
+  })
+
+  it('the last problem of a pattern says so', () => {
+    installFakeRunner(allPass)
+    renderAt('/problems/meeting-rooms')
+    expect(screen.queryByRole('link', { name: /^Next in this pattern/ })).not.toBeInTheDocument()
+    expect(screen.getByText(/last problem in Sweep line/)).toBeInTheDocument()
   })
 })

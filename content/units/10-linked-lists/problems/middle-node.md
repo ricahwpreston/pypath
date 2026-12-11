@@ -2,7 +2,7 @@
 id: middle-node
 title: Middle of a linked list
 difficulty: easy
-pattern: linked-list
+pattern: fast-slow
 function: middle
 similar: https://leetcode.com/problems/middle-of-the-linked-list/
 ---

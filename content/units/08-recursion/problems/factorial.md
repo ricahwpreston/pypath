@@ -2,7 +2,7 @@
 id: factorial
 title: Factorial with recursion
 difficulty: easy
-pattern: recursion
+pattern: recursion-basics
 function: factorial
 ---
 ## Description

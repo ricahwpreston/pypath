@@ -2,7 +2,7 @@
 id: longest-increasing-subsequence
 title: Longest increasing subsequence
 difficulty: medium
-pattern: dynamic-programming
+pattern: dp-1d
 function: length_of_lis
 similar: https://leetcode.com/problems/longest-increasing-subsequence/
 ---

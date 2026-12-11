@@ -2,7 +2,7 @@
 id: flood-fill
 title: Flood fill
 difficulty: easy
-pattern: grid
+pattern: graph-dfs
 function: flood_fill
 similar: https://leetcode.com/problems/flood-fill/
 ---

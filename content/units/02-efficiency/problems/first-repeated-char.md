@@ -2,7 +2,7 @@
 id: first-repeated-char
 title: First repeated character
 difficulty: easy
-pattern: hash-set
+pattern: hash-map
 function: first_repeated
 ---
 ## Description

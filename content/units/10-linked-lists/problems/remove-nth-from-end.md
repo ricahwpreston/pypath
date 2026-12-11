@@ -2,7 +2,7 @@
 id: remove-nth-from-end
 title: Remove the nth node from the end
 difficulty: medium
-pattern: linked-list
+pattern: fast-slow
 function: remove_nth_from_end
 similar: https://leetcode.com/problems/remove-nth-node-from-end-of-list/
 ---

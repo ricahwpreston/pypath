@@ -2,7 +2,7 @@
 id: gcd-of-strings
 title: Greatest common divisor of strings
 difficulty: easy
-pattern: math
+pattern: math-tricks
 function: gcd_of_strings
 similar: https://leetcode.com/problems/greatest-common-divisor-of-strings/
 ---

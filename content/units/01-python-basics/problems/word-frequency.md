@@ -2,7 +2,7 @@
 id: word-frequency
 title: Word frequency
 difficulty: easy
-pattern: hash-map
+pattern: frequency-map
 function: word_frequency
 ---
 ## Description

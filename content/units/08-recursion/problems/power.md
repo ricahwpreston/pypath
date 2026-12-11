@@ -2,7 +2,7 @@
 id: power
 title: Fast power
 difficulty: medium
-pattern: recursion
+pattern: divide-and-conquer
 function: power
 similar: https://leetcode.com/problems/powx-n/
 ---
