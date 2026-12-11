@@ -32,7 +32,11 @@ export function validateContent(content) {
     else seen.set(id, path)
   }
 
-  const allProblemIds = new Set(content.units.flatMap((u) => u.problems.map((p) => p.id)))
+  const practiceProblems = (content.practiceSets ?? []).flatMap((s) => s.problems)
+  const allProblemIds = new Set([
+    ...content.units.flatMap((u) => u.problems.map((p) => p.id)),
+    ...practiceProblems.map((p) => p.id),
+  ])
 
   for (const unit of content.units) {
     for (const lesson of unit.lessons) {
@@ -88,9 +92,30 @@ export function validateContent(content) {
       for (const name of PROBLEM_SECTIONS) {
         if (isEmpty(problem[PROBLEM_FIELDS[name]])) messages.push(`${problem.path}: missing section '${name}'`)
       }
-      if (content.patternById && !content.patternById[problem.pattern]) {
-        messages.push(`${problem.path}: pattern '${problem.pattern}' is not in patterns.yaml`)
+      checkProblemPattern(problem)
+    }
+  }
+
+  function checkProblemPattern(problem) {
+    if (content.patternById && !content.patternById[problem.pattern]) {
+      messages.push(`${problem.path}: pattern '${problem.pattern}' is not in patterns.yaml`)
+    }
+  }
+
+  // Practice-set problems follow the same rules, and the folder must be a topic from patterns.yaml.
+  for (const set of content.practiceSets ?? []) {
+    if (content.topics && !content.topics.some((t) => t.id === set.id)) {
+      messages.push(`practice/${set.id}: '${set.id}' is not a topic id in patterns.yaml`)
+    }
+    for (const problem of set.problems) {
+      claimId(problem.id, problem.path)
+      if (!DIFFICULTIES.includes(problem.difficulty)) {
+        messages.push(`${problem.path}: difficulty must be easy, medium or hard`)
       }
+      for (const name of PROBLEM_SECTIONS) {
+        if (isEmpty(problem[PROBLEM_FIELDS[name]])) messages.push(`${problem.path}: missing section '${name}'`)
+      }
+      checkProblemPattern(problem)
     }
   }
 

@@ -60,19 +60,43 @@ export function loadContent() {
     }
   })
 
+  const { topics, patternById } = buildPatterns(readYaml(raw['/content/patterns.yaml'] ?? '', 'patterns.yaml', errors))
+
+  // Practice sets: extra problems for a topic, in content/practice/<topic id>/, with no unit.
+  const setIds = new Set(
+    Object.keys(raw)
+      .filter((p) => p.startsWith('/content/practice/') && p.endsWith('.md'))
+      .map((p) => p.split('/')[3]),
+  )
+  const topicOrder = (id) => {
+    const i = topics.findIndex((t) => t.id === id)
+    return i === -1 ? topics.length : i
+  }
+  const practiceSets = [...setIds]
+    .sort((a, b) => topicOrder(a) - topicOrder(b) || a.localeCompare(b))
+    .map((setId) => ({
+      id: setId,
+      title: topics.find((t) => t.id === setId)?.title ?? setId,
+      problems: Object.keys(raw)
+        .filter((p) => p.startsWith(`/content/practice/${setId}/`) && p.endsWith('.md'))
+        .sort()
+        .map((path) => ({ ...parseProblem(raw[path], strip(path), errors), unitId: null, setId, path: strip(path) })),
+    }))
+
   const lessonById = {}
   const problemById = {}
   for (const unit of units) {
     for (const lesson of unit.lessons) lessonById[lesson.id] = lesson
     for (const problem of unit.problems) problemById[problem.id] = problem
   }
-
-  const { topics, patternById } = buildPatterns(readYaml(raw['/content/patterns.yaml'] ?? '', 'patterns.yaml', errors))
+  for (const set of practiceSets) for (const problem of set.problems) problemById[problem.id] = problem
 
   cached = {
     units,
     topics,
     patternById,
+    practiceSets,
+    allProblems: () => [...units.flatMap((u) => u.problems), ...practiceSets.flatMap((s) => s.problems)],
     errors,
     lessonById,
     problemById,

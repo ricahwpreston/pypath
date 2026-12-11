@@ -47,6 +47,8 @@ export default function Problem() {
   const submitted = reviewMode ? review.submitted : record.status === 'attempted' || record.status === 'solved'
   const solutionShown = reviewMode ? review.solution : Boolean(record.solutionOpened)
   const unitIndex = content.units.findIndex((u) => u.id === problem.unitId)
+  const [patternUnit, patternSlug] = (content.patternById[problem.pattern]?.lesson || '/').split('/')
+  const patternLessonId = content.findLesson(patternUnit, patternSlug)?.id
 
   const saveRecord = (changes) => update((p) => updateProblem(p, problem.id, changes))
   const rate = (rating) => {
@@ -83,7 +85,9 @@ export default function Problem() {
       return
     }
     if (allTestsPassed(out)) {
-      update((p) => touchStreak(recordSolved(p, problem.id, content.allLessons(), today, problem.unitId), today))
+      update((p) =>
+        touchStreak(recordSolved(p, problem.id, content.allLessons(), today, problem.unitId, patternLessonId), today),
+      )
     } else {
       update((p) => {
         const current = p.problems[problem.id]?.status
@@ -97,7 +101,10 @@ export default function Problem() {
   return (
     <main className="page problem">
       <p className="lesson-crumb">
-        <Link to="/problems">Problems</Link> · Unit {unitIndex} · {content.units[unitIndex]?.title}
+        <Link to="/problems">Problems</Link> ·{' '}
+        {problem.unitId === null
+          ? `Practice set: ${content.practiceSets.find((set) => set.id === problem.setId)?.title ?? problem.setId}`
+          : `Unit ${unitIndex} · ${content.units[unitIndex]?.title}`}
       </p>
       <h1 className="problem-title">{problem.title}</h1>
       {reviewMode && (
