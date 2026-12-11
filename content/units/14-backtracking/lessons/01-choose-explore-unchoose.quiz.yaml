@@ -1,0 +1,22 @@
+questions:
+  - q: What are the three steps inside the backtracking loop?
+    choices: ["sort, search, return", "choose, explore, un-choose", "push, pop, peek"]
+    answer: 1
+    why: Add a choice, recurse, then undo it.
+  - q: Why save path[:] instead of path?
+    choices: ["It's faster", "path keeps changing; a copy freezes the answer as it is now", "Python requires it"]
+    answer: 1
+    why: Every saved reference would point at the same list, which ends up empty.
+  - q: What does path.pop() do in backtracking?
+    choices: ["Removes the first item", "Undoes the last choice so the next one starts from the same state", "Ends the recursion"]
+    answer: 1
+    why: That's the 'back' in backtracking.
+  - q: How fast is listing every possibility?
+    choices: ["O(n)", "Usually exponential, so only for small inputs", "O(log n)"]
+    answer: 1
+    why: The number of answers itself grows exponentially.
+flashcards:
+  - front: The backtracking template?
+    back: "If goal: save path[:] and return. Otherwise for each allowed choice: path.append(c); backtrack(); path.pop()."
+  - front: The three keys of backtracking?
+    back: The choice (what to add next), the constraints (what's allowed), the goal (when the path is complete).

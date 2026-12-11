@@ -1,0 +1,22 @@
+questions:
+  - q: What is pruning?
+    choices: ["Deleting answers at the end", "Stopping a branch as soon as it can't lead to an answer", "Sorting the results"]
+    answer: 1
+    why: Fewer dead ends, same answers.
+  - q: When is it safe to break out of the loop when nums[i] > remaining?
+    choices: ["Always", "Only when nums is sorted, so every later number is too big as well", "Never"]
+    answer: 1
+    why: On unsorted numbers a smaller one may come later.
+  - q: When building balanced parentheses, when can you add ')'?
+    choices: ["Any time", "When there are more '(' than ')' so far", "Only at the end"]
+    answer: 1
+    why: Otherwise the string has a ')' with nothing to close.
+  - q: Does pruning change which answers are found?
+    choices: ["Yes, it finds fewer", "No, only how many dead ends are visited (if the pruning is correct)"]
+    answer: 1
+    why: A check that loses real answers is a bug.
+flashcards:
+  - front: Pruning a sorted sum search?
+    back: Sort first; if nums[i] > remaining, break, since every later number is too big too.
+  - front: Rules for generating balanced parentheses?
+    back: Add '(' while open < n; add ')' while close < open. Save when the length is 2n.

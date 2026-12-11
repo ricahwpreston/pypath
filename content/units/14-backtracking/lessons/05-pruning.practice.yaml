@@ -1,0 +1,92 @@
+practice:
+  - type: predict
+    code: |
+      nums = [2, 3, 6, 7]
+      remaining = 5
+      tried = []
+      for x in nums:
+          if x > remaining:
+              break
+          tried.append(x)
+      print(tried)
+    answer: |
+      [2, 3]
+  - type: fill
+    prompt: |
+      Replace ____ so a `)` is only added when it keeps the string balanced.
+    code: |
+      def balanced(n):
+          results = []
+
+          def backtrack(path, opened, closed):
+              if len(path) == 2 * n:
+                  results.append(path)
+                  return
+              if opened < n:
+                  backtrack(path + "(", opened + 1, closed)
+              if ____:
+                  backtrack(path + ")", opened, closed + 1)
+
+          backtrack("", 0, 0)
+          return results
+    tests: |
+      check(balanced(1), ["()"])
+      check(balanced(2), ["(())", "()()"])
+    solution: |
+      def balanced(n):
+          results = []
+
+          def backtrack(path, opened, closed):
+              if len(path) == 2 * n:
+                  results.append(path)
+                  return
+              if opened < n:
+                  backtrack(path + "(", opened + 1, closed)
+              if closed < opened:
+                  backtrack(path + ")", opened, closed + 1)
+
+          backtrack("", 0, 0)
+          return results
+  - type: fix
+    prompt: |
+      `sums_to` should list the combinations (numbers may repeat) that add up to `target`. It uses `break` on numbers that aren't sorted, so it misses answers. Fix it.
+    code: |
+      def sums_to(nums, target):
+          results = []
+
+          def backtrack(start, remaining, path):
+              if remaining == 0:
+                  results.append(path[:])
+                  return
+              for i in range(start, len(nums)):
+                  if nums[i] > remaining:
+                      break
+                  path.append(nums[i])
+                  backtrack(i, remaining - nums[i], path)
+                  path.pop()
+
+          backtrack(0, target, [])
+          return results
+    tests: |
+      check(sums_to([5, 2, 3], 5), [[2, 3], [5]])
+      check(sums_to([4], 3), [])
+    solution: |
+      def sums_to(nums, target):
+          nums = sorted(nums)
+          results = []
+
+          def backtrack(start, remaining, path):
+              if remaining == 0:
+                  results.append(path[:])
+                  return
+              for i in range(start, len(nums)):
+                  if nums[i] > remaining:
+                      break
+                  path.append(nums[i])
+                  backtrack(i, remaining - nums[i], path)
+                  path.pop()
+
+          backtrack(0, target, [])
+          return results
+  - type: write
+    problem: generate-parentheses

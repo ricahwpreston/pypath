@@ -1,0 +1,7 @@
+title: Backtracking
+summary: Build answers one choice at a time, and undo a choice to try the next one. It's how you list every subset, ordering or combination, and solve puzzles like mazes and word searches. It's recursion (Unit 8) with an undo step.
+goals:
+  - Use the choose, explore, un-choose pattern to list every possibility.
+  - Generate subsets, permutations and combinations without duplicates.
+  - Copy the current path at the right moment so saved answers don't change.
+  - Prune branches that can't lead to an answer, to keep the search fast.

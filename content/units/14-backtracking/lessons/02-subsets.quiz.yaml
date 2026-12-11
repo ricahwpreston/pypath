@@ -1,0 +1,22 @@
+questions:
+  - q: How many subsets does a list of 4 different items have?
+    choices: ["8", "16", "24"]
+    answer: 1
+    why: "2 choices per item: 2⁴ = 16, including the empty subset."
+  - q: What are the two choices at each level of the subsets tree?
+    choices: ["Include the item or skip it", "Sort or don't sort", "Left or right child"]
+    answer: 0
+    why: Each item is either in the subset or not.
+  - q: Why doesn't the include-or-skip method produce both [1, 2] and [2, 1]?
+    choices: ["It sorts the results", "It decides the items in index order, so each subset is built one way", "It removes duplicates at the end"]
+    answer: 1
+    why: 2 is always decided after 1.
+  - q: "With a bit mask, what does bit i = 1 mean?"
+    choices: ["Skip nums[i]", "Take nums[i]", "Stop"]
+    answer: 1
+    why: Each of the 2ⁿ masks picks a different set of items.
+flashcards:
+  - front: Subsets with backtracking?
+    back: "backtrack(i): at i == n save path[:]; else append nums[i], recurse i + 1, pop, recurse i + 1 again."
+  - front: Number of subsets of n items?
+    back: 2ⁿ, including the empty set and the whole list.

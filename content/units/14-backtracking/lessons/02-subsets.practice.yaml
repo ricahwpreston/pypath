@@ -1,0 +1,78 @@
+practice:
+  - type: predict
+    code: |
+      nums = [1, 2, 3]
+      print(2 ** len(nums))
+      print([nums[i] for i in range(3) if 5 >> i & 1])
+    answer: |
+      8
+      [1, 3]
+  - type: fill
+    prompt: |
+      Replace ____ so the "skip" branch is explored after the "include" branch is undone.
+    code: |
+      def all_subsets(nums):
+          results = []
+
+          def backtrack(i, path):
+              if i == len(nums):
+                  results.append(path[:])
+                  return
+              path.append(nums[i])
+              backtrack(i + 1, path)
+              path.pop()
+              ____
+
+          backtrack(0, [])
+          return results
+    tests: |
+      check(all_subsets([1, 2]), [[1, 2], [1], [2], []])
+      check(all_subsets([]), [[]])
+    solution: |
+      def all_subsets(nums):
+          results = []
+
+          def backtrack(i, path):
+              if i == len(nums):
+                  results.append(path[:])
+                  return
+              path.append(nums[i])
+              backtrack(i + 1, path)
+              path.pop()
+              backtrack(i + 1, path)
+
+          backtrack(0, [])
+          return results
+  - type: fix
+    prompt: |
+      `subset_sums` should return the sum of every subset (2ⁿ numbers, in any order). It forgets the skip branch. Fix it.
+    code: |
+      def subset_sums(nums):
+          sums = []
+
+          def backtrack(i, total):
+              if i == len(nums):
+                  sums.append(total)
+                  return
+              backtrack(i + 1, total + nums[i])
+
+          backtrack(0, 0)
+          return sums
+    tests: |
+      check(sorted(subset_sums([1, 2])), [0, 1, 2, 3])
+      check(sorted(subset_sums([5])), [0, 5])
+    solution: |
+      def subset_sums(nums):
+          sums = []
+
+          def backtrack(i, total):
+              if i == len(nums):
+                  sums.append(total)
+                  return
+              backtrack(i + 1, total + nums[i])
+              backtrack(i + 1, total)
+
+          backtrack(0, 0)
+          return sums
+  - type: write
+    problem: subsets
