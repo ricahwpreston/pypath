@@ -138,3 +138,17 @@ def test_tree_nodes_serialize_with_left_and_right():
     assert root["fields"]["left"]["fields"]["val"] == 2
     assert root["fields"]["right"]["fields"]["val"] == 3
     assert result["steps"][-1]["vars"]["T"] == {"type": "other", "repr": "class T"}
+
+
+def test_dict_and_list_subclasses_still_draw_as_their_containers():
+    from collections import Counter, OrderedDict
+
+    from tracer import serialize
+
+    assert serialize(Counter("aab")) == {"type": "dict", "items": [["a", 2], ["b", 1]]}
+    assert serialize(OrderedDict(x=1)) == {"type": "dict", "items": [["x", 1]]}
+
+    class Bag(list):
+        pass
+
+    assert serialize(Bag([1, 2])) == {"type": "list", "items": [1, 2]}

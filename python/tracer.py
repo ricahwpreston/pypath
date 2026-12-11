@@ -24,9 +24,14 @@ MAX_NODES = 40
 MAX_FIELDS = 8
 
 
+_CONTAINERS = (dict, list, tuple, set, frozenset, collections.deque)
+
+
 def _is_instance_of_own_class(value):
+    # Counter, OrderedDict and other container subclasses have a __dict__ too,
+    # but they should still be drawn as the containers they are.
     return hasattr(value, "__dict__") and not isinstance(
-        value, (type, types.ModuleType, types.FunctionType, types.BuiltinFunctionType)
+        value, (type, types.ModuleType, types.FunctionType, types.BuiltinFunctionType) + _CONTAINERS
     )
 
 
