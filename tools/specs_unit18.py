@@ -406,7 +406,7 @@ PROBLEMS = [
             "check(max_jump_score([10, -5, -2, 4, 0, 3], 3), 17)",
             "check(max_jump_score([5], 1), 5)",
             "check(max_jump_score([1, -5, -20, 4, -1, 3, -6, -3], 2), 0)",
-            "check(max_jump_score([-1] * 40000, 20000), -3)",
+            "check(max_jump_score([-1] * 100000, 50000), -3)",
         ],
         hints=[
             "The starter is the right DP, but `max(best[i - k:i])` rescans up to k values for every index: too slow when k is big.",

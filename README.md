@@ -2,8 +2,9 @@
 
 A free, personal study site for learning Python data structures and algorithms from zero, at your own pace, for coding interviews.
 
-- **Units 0–17** (93 lessons, 125 unit problems) plus **69 practice-set problems** (`content/practice/`), 194 problems in all:
-  0 Start here · 1 Python fundamentals · 2 Thinking about efficiency · 3 Arrays and strings · 4 Hash maps and sets · 5 Two pointers · 6 Sliding window · 7 Stacks and queues · 8 Recursion · 9 Sorting and binary search · 10 Linked lists · 11 Trees · 12 Heaps · 13 Graphs · 14 Backtracking · 15 Dynamic programming · 16 Greedy and intervals · 17 Extras (tries, bits, math).
+- **Units 0–22** (107 lessons, 167 unit problems) plus **69 practice-set problems** (`content/practice/`), 236 problems in all:
+  0 Start here · 1 Python fundamentals · 2 Thinking about efficiency · 3 Arrays and strings · 4 Hash maps and sets · 5 Two pointers · 6 Sliding window · 7 Stacks and queues · 8 Recursion · 9 Sorting and binary search · 10 Linked lists · 11 Trees · 12 Heaps · 13 Graphs · 14 Backtracking · 15 Dynamic programming · 16 Greedy and intervals · 17 Extras (tries, bits, math) · 18 Deques · 19 String matching (KMP) · 20 Building trees and tree DP · 21 Range queries (2D prefix sums, Fenwick and segment trees) · 22 More techniques (word break, meet in the middle, sweep line, Huffman).
+- Every pattern on the DSA chart now has at least as many problems as its target.
 - Every lesson: explanation, diagram or figure (point at any diagram shape to see what it means), video, step-through (with the call stack when functions call functions, and linked lists and trees drawn as chains and branches), runnable code, quick check, practice ladder, cheat sheet.
 - **Problems page** organised as a pattern roadmap (the 16-topic DSA chart: arrays, string, hashing, … range structures), easy to hard inside each pattern, with progress toward each pattern's target and a **Next in this pattern** link on every problem. Filters by unit, pattern, difficulty and status. Linked-list and tree problems work like LeetCode's: `ListNode`, `TreeNode`, and helpers `build_list`, `to_list`, `build_tree`, `tree_to_list` are ready to use.
 - **Review page**: flashcards and solved problems come back on a schedule (at most 20 a day), so you keep what you learned. Today shows how many are due.

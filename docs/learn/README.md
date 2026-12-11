@@ -22,5 +22,6 @@ One plain-language note per build step. Each explains what was built and how it 
 | 14 | [Drawing objects in the step-through](14-objects-in-step-through.md) | turning Python objects into data, linked lists and trees on screen, loops in data |
 | 15 | [Filters on the Problems page](15-problem-filters.md) | reading and writing the address bar with useSearchParams |
 | 16 | [The pattern roadmap and diagram tips](16-patterns-and-diagram-tips.md) | grouping by pattern, tooltips on SVG shapes, keyboard access |
+| 17 | [Tests that only fail sometimes](17-flaky-tests.md) | timing-based tests, why a slow starter needs a big margin, tests that follow the content |
 
 Suggested order: read them in order once, then come back to 5 and 9 whenever you want to change the lessons.
