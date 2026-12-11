@@ -37,6 +37,15 @@ Paths in a 3 × 3 grid; each cell adds the one above and the one to the left:
 
 ```mermaid
 block-beta
+  %% tip a: The start: 1 way.
+  %% tip b: Top row: only reachable from the left, so 1 way.
+  %% tip c: Top row: 1 way.
+  %% tip d: Left column: only reachable from above, so 1 way.
+  %% tip e: From above (1) plus from the left (1).
+  %% tip f: From above (1) plus from the left (2).
+  %% tip g: Left column: 1 way.
+  %% tip h: From above (2) plus from the left (1).
+  %% tip i: The goal: 3 + 3 = 6 paths.
   columns 3
   a["1"] b["1"] c["1"]
   d["1"] e["2"] f["3"]

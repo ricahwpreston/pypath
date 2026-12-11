@@ -27,6 +27,13 @@ One more: **struggle is part of it.** When a problem feels hard and you have to 
 
 ```mermaid
 flowchart TD
+  %% tip L: Finishing a lesson puts its flashcards and problems into your review schedule.
+  %% tip A: The first review comes the next day, while it's still fresh.
+  %% tip B: Remembered it? The gap grows to 3 days.
+  %% tip C: Remembered again? Now a week.
+  %% tip D: Two weeks after learning it and still remembered: it counts as mastered.
+  %% tip E: After that, the gaps keep growing (30 days, then 60) so you don't forget.
+  %% tip F: Forgetting is normal. The card just starts again from 1 day.
   L["You finish a lesson"] --> A["Review after 1 day"]
   A -->|remembered| B["Review after 3 days"]
   B -->|remembered| C["Review after 7 days"]

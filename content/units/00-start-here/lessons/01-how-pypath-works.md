@@ -32,6 +32,14 @@ Then, days later, PyPath brings the important ideas back as **reviews**, so you 
 
 ```mermaid
 flowchart TD
+  %% tip A: Read the explanation and look at the diagram first, so you know the idea before any code.
+  %% tip B: A short video explains the same idea in another voice. Watch it after reading.
+  %% tip C: Run the example one line at a time and watch every variable change.
+  %% tip D: Change the example code and run it, to see what happens.
+  %% tip E: A few quiz questions to check you understood. Mistakes are fine; read the why.
+  %% tip F: Predict, fill in, fix, then write: four steps from reading code to writing it yourself.
+  %% tip G: Mark the lesson done when you can explain the idea in your own words.
+  %% tip H: The lesson's cards and problems come back later on the Review page, so you keep them.
   A["Read + picture"] --> B["Watch video"]
   B --> C["Step through"]
   C --> D["Try it"]

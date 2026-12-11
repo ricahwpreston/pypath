@@ -37,6 +37,9 @@ def add(a, b):      # define a machine called add, with two inputs
 
 ```mermaid
 flowchart LR
+  %% tip A: What the function is given: its parameters.
+  %% tip F: Your function: it turns the inputs into the answer and returns it.
+  %% tip B: What the function gives back. Tests compare this with the right answer.
   A["Inputs: 2 and 3"] --> F["add(a, b)<br/>return a + b"]
   F --> B["Output: 5"]
 ```

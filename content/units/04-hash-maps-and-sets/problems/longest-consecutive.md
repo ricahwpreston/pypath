@@ -2,7 +2,7 @@
 id: longest-consecutive
 title: Longest run of consecutive numbers
 difficulty: medium
-pattern: hash-set
+pattern: hash-map
 function: longest_run
 similar: https://leetcode.com/problems/longest-consecutive-sequence/
 ---

@@ -2,7 +2,7 @@
 id: level-order
 title: Level order
 difficulty: medium
-pattern: tree-bfs
+pattern: tree-traversal
 function: level_order
 similar: https://leetcode.com/problems/binary-tree-level-order-traversal/
 ---

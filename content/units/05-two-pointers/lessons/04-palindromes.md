@@ -31,6 +31,11 @@ Checking "racecar", one pair at a time:
 
 ```mermaid
 flowchart TD
+  %% tip A: Compare the outermost pair of letters.
+  %% tip B: They matched, so move both pointers one step inward.
+  %% tip C: Still matching.
+  %% tip D: The pointers meet at the middle letter, which needs no partner.
+  %% tip E: Every pair matched, so the word reads the same both ways.
   A["1st and 7th: r and r match"] --> B["2nd and 6th: a and a match"]
   B --> C["3rd and 5th: c and c match"]
   C --> D["4th is the middle e: pointers met"]

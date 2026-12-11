@@ -2,7 +2,7 @@
 id: knapsack
 title: 0/1 knapsack
 difficulty: medium
-pattern: dynamic-programming
+pattern: knapsack
 function: knapsack
 similar: https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1
 ---

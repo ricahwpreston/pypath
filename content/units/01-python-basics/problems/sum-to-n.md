@@ -2,7 +2,7 @@
 id: sum-to-n
 title: Sum from 1 to n
 difficulty: easy
-pattern: loops
+pattern: python-basics
 function: sum_to_n
 similar: https://leetcode.com/problems/running-sum-of-1d-array/
 ---

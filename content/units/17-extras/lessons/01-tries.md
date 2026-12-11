@@ -39,6 +39,15 @@ A trie holding "app", "apple" and "bat". Nodes marked "end" finish a word.
 
 ```mermaid
 flowchart TD
+  %% tip R: The root holds no letter. Every word starts here.
+  %% tip A: The path for every word starting with 'a'.
+  %% tip B: The path for words starting with 'b'.
+  %% tip AP: Shared by "app" and "apple".
+  %% tip APP: A word ends here, so this node is marked as the end of a word.
+  %% tip APPL: Only "apple" goes on from here.
+  %% tip APPLE: The end of "apple".
+  %% tip BA: Part of "bat".
+  %% tip BAT: The end of "bat".
   R["root"] -->|a| A["a"]
   R -->|b| B["b"]
   A -->|p| AP["ap"]

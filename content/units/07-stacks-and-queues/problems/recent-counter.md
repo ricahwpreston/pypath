@@ -2,7 +2,7 @@
 id: recent-counter
 title: Count recent requests
 difficulty: easy
-pattern: queue
+pattern: design-queue
 function: RecentCounter
 similar: https://leetcode.com/problems/number-of-recent-calls/
 ---

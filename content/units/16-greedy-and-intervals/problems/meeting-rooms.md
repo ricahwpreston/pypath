@@ -2,7 +2,7 @@
 id: meeting-rooms
 title: Meeting rooms needed
 difficulty: medium
-pattern: intervals
+pattern: sweep-line
 function: min_meeting_rooms
 similar: https://leetcode.com/problems/meeting-rooms-ii/
 ---

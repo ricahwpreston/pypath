@@ -36,6 +36,11 @@ Each step of "longest piece with no repeated letter":
 
 ```mermaid
 flowchart TD
+  %% tip A: Add the new letter to the window's letter counts.
+  %% tip Q: The counter shows whether a letter now appears twice.
+  %% tip S: Drop letters from the left, lowering their counts.
+  %% tip N: Stop shrinking once the repeated letter appears only once.
+  %% tip R: The window has no repeats, so its length is a candidate answer.
   A["right moves: add s[right]"] --> Q{"s[right] is now in<br/>the window twice?"}
   Q -->|yes| S["remove s[left], left += 1"]
   S --> N["check again; once it's there once,<br/>add it and record the length"]

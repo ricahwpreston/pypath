@@ -40,6 +40,12 @@ Orderings of `[1, 2, 3]`: 3 choices first, then 2, then 1. Only the branch start
 
 ```mermaid
 flowchart TD
+  %% tip S: Nothing placed yet. Any of the 3 numbers can go first.
+  %% tip A: 1 goes first; 2 numbers are left to place.
+  %% tip B: Starting with 2 gives two more orderings.
+  %% tip C: Starting with 3 gives two more orderings.
+  %% tip A2: All numbers placed: one complete ordering.
+  %% tip A3: Back up, and place 3 before 2 instead.
   S["[]"] --> A["[1]"]
   S --> B["[2]: 2 more orderings"]
   S --> C["[3]: 2 more orderings"]

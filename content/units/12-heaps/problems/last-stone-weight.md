@@ -2,7 +2,7 @@
 id: last-stone-weight
 title: Last stone weight
 difficulty: easy
-pattern: heap
+pattern: priority-queue
 function: last_stone_weight
 similar: https://leetcode.com/problems/last-stone-weight/
 ---

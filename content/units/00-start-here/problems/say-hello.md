@@ -2,7 +2,7 @@
 id: say-hello
 title: Say hello
 difficulty: easy
-pattern: warm-up
+pattern: python-basics
 function: say_hello
 ---
 ## Description

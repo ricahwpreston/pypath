@@ -49,6 +49,12 @@ The walking loop, one node at a time:
 
 ```mermaid
 flowchart TD
+  %% tip A: Start a walker at the first node; head itself stays put.
+  %% tip Q: None means you've walked past the last node.
+  %% tip U: Do the work for this node, for example count it or read its value.
+  %% tip M: Follow the arrow to the next node.
+  %% tip N: Loop back to the check.
+  %% tip D: The walk ends after the last node.
   A["node = head"] --> Q{"node is None?"}
   Q -->|no| U["use node.val"]
   U --> M["node = node.next"]

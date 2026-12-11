@@ -2,7 +2,7 @@
 id: celsius-to-fahrenheit
 title: Celsius to Fahrenheit
 difficulty: easy
-pattern: math
+pattern: python-basics
 function: to_fahrenheit
 ---
 ## Description

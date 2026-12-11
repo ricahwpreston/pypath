@@ -43,6 +43,11 @@ Merging `[[1, 3], [2, 6], [8, 10], [15, 18]]`:
 
 ```mermaid
 flowchart TD
+  %% tip A: The first interval starts the first group.
+  %% tip B: It starts before the group ends, so stretch the group's end.
+  %% tip C: It starts after the group ends, so a new group begins.
+  %% tip D: Another separate group.
+  %% tip E: The merged list: no two intervals overlap.
   A["[1, 3]: start a group"] --> B["[2, 6]: 2 <= 3, stretch to [1, 6]"]
   B --> C["[8, 10]: 8 > 6, new group"]
   C --> D["[15, 18]: new group"]

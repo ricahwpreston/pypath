@@ -2,7 +2,7 @@
 id: reverse-string-rec
 title: Reverse a string with recursion
 difficulty: easy
-pattern: recursion
+pattern: recursion-basics
 function: reverse
 ---
 ## Description

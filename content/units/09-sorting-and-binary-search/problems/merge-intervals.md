@@ -2,7 +2,7 @@
 id: merge-intervals
 title: Merge overlapping intervals
 difficulty: medium
-pattern: sorting
+pattern: interval-scheduling
 function: merge_intervals
 similar: https://leetcode.com/problems/merge-intervals/
 ---

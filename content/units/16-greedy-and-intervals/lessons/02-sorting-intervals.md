@@ -42,6 +42,9 @@ Sorted meetings; the second starts before the first ends, so they clash:
 
 ```mermaid
 flowchart TD
+  %% tip A: After sorting by start, the first meeting.
+  %% tip B: It starts before the previous one ends, so they clash.
+  %% tip C: Also clashes with [0, 30]: one long meeting can overlap several.
   A["[0, 30]"] --> B["[5, 10]: starts at 5, before 30, so it overlaps"]
   B --> C["[15, 20]: also inside [0, 30]"]
 ```

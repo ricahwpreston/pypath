@@ -2,7 +2,7 @@
 id: number-of-islands
 title: Number of islands
 difficulty: medium
-pattern: grid
+pattern: graph-dfs
 function: num_islands
 similar: https://leetcode.com/problems/number-of-islands/
 ---

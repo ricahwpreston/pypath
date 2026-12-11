@@ -58,6 +58,11 @@ Use it when bad input is *expected* (like user typing). Don't use it to hide bug
 
 ```mermaid
 flowchart TD
+  %% tip A: Don't panic: the error message tells you a lot.
+  %% tip B: The last line names the kind of error and why it happened.
+  %% tip C: The traceback shows the line where it happened in your code.
+  %% tip D: Check what the variables really hold on that line.
+  %% tip E: Change the code that caused it, then run again to check.
   A["Error appears"] --> B["Read the LAST line:<br/>error type + message"]
   B --> C["Find the line number"]
   C --> D["Look at the values on that line<br/>(print them or step through)"]

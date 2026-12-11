@@ -45,6 +45,13 @@ Every 2-letter string of "a" and "b": each level chooses one letter.
 
 ```mermaid
 flowchart TD
+  %% tip S: The empty path before any choice.
+  %% tip A: Choose 'a' and explore everything that starts with it.
+  %% tip B: After un-choosing 'a', choose 'b' and explore again.
+  %% tip AA: Length 2 reached: save a copy of the path.
+  %% tip AB: Back up one level, choose 'b' instead.
+  %% tip BA: The same choices again, under 'b'.
+  %% tip BB: The last complete path.
   S["start: ''"] --> A["'a'"]
   S --> B["'b'"]
   A --> AA["'aa'"]

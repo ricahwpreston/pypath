@@ -32,6 +32,10 @@ Courses: 0 before 1, 0 before 2, 1 and 2 before 3. One valid order is 0, 1, 2, 3
 
 ```mermaid
 flowchart TD
+  %% tip C0: Nothing must come before 0, so it goes first.
+  %% tip C1: Waits only for 0. Once 0 is done, its in-degree drops to 0.
+  %% tip C2: Also waits only for 0, so 1 and 2 can go in either order.
+  %% tip C3: Waits for both 1 and 2; it goes last.
   C0["0 (in-degree 0)"] --> C1["1"]
   C0 --> C2["2"]
   C1 --> C3["3 (in-degree 2)"]

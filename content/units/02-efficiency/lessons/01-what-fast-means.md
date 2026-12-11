@@ -31,6 +31,14 @@ We count **steps** (basic actions like a comparison, an addition, reading one it
 
 ```mermaid
 flowchart LR
+  %% tip A: A small input: 10 items.
+  %% tip B: Constant time: the same single step however big the input.
+  %% tip C: Linear time: one step per item.
+  %% tip D: Quadratic time: one step for every pair of items.
+  %% tip E: The same three methods with 1,000 items.
+  %% tip F: Still 1 step: constant time doesn't grow.
+  %% tip G: 100 times more items, 100 times more steps.
+  %% tip H: 100 times more items, 10,000 times more steps. That's why O(n²) gets slow.
   A["n = 10"] --> B["jump straight there: 1 step"]
   A --> C["check one by one: 10 steps"]
   A --> D["compare every pair: 100 steps"]

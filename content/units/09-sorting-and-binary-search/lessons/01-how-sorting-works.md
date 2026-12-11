@@ -31,6 +31,12 @@ Merge sort on `[5, 2, 4, 1]`:
 
 ```mermaid
 flowchart TD
+  %% tip A: Merge sort starts with the whole list.
+  %% tip B: Split in half: the left half...
+  %% tip C: ...and the right half.
+  %% tip D: Single items are already sorted; merging two sorted lists gives a sorted list.
+  %% tip E: The same on the other side.
+  %% tip F: The final merge takes the smaller front item each time: O(n log n) overall.
   A["[5, 2, 4, 1]"] --> B["[5, 2]"]
   A --> C["[4, 1]"]
   B --> D["[5] and [2]<br/>merge → [2, 5]"]

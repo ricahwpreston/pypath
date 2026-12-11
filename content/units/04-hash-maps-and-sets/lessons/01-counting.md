@@ -36,6 +36,10 @@ for ch in word:
 
 ```mermaid
 flowchart TD
+  %% tip A: The text to count.
+  %% tip B: One pass over the letters: O(n).
+  %% tip C: get returns 0 for a letter not counted yet, so the first time works too.
+  %% tip D: The finished counts: each letter with how many times it appears.
   A["word = 'banana'"] --> B["look at each letter once"]
   B --> C["counts[letter] = counts.get(letter, 0) + 1"]
   C --> D["{'b': 1, 'a': 3, 'n': 2}"]

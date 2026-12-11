@@ -30,6 +30,9 @@ Both names point at one list. There is no second copy.
 
 ```mermaid
 flowchart LR
+  %% tip A: The name outside the function.
+  %% tip L: There is only one list in memory; both names point at it.
+  %% tip B: The function's parameter is another name for the same list, so changes inside show outside.
   A["nums<br/>(outside)"] --> L["[3, 0, 5]"]
   B["items<br/>(inside the function)"] --> L
 ```

@@ -2,7 +2,7 @@
 id: reverse-words
 title: Reverse the words
 difficulty: easy
-pattern: strings
+pattern: string-two-pointers
 function: reverse_words
 similar: https://leetcode.com/problems/reverse-words-in-a-string/
 ---

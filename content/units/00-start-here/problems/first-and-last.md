@@ -2,7 +2,7 @@
 id: first-and-last
 title: First and last
 difficulty: easy
-pattern: warm-up
+pattern: python-basics
 function: first_and_last
 ---
 ## Description

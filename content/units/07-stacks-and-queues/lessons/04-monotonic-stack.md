@@ -34,6 +34,11 @@ Every index is pushed once and popped at most once, so it's O(n) even with the i
 
 ```mermaid
 flowchart TD
+  %% tip A: The stack holds days still waiting for a warmer day.
+  %% tip B: Not warmer than the top, so day 1 waits too.
+  %% tip C: Warmer than the top: the top day gets its answer and is popped.
+  %% tip D: One warm day can answer several waiting days, popping each one.
+  %% tip E: Days never answered stay 0. Each day is pushed and popped once: O(n).
   A["30: nothing to answer, push day 0"] --> B["25: not warmer than 30, push day 1"]
   B --> C["28: warmer than 25 → day 1 waits 1<br/>push day 2"]
   C --> D["35: warmer than 28 → day 2 waits 1<br/>warmer than 30 → day 0 waits 3"]

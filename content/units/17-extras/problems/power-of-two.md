@@ -2,7 +2,7 @@
 id: power-of-two
 title: Power of two?
 difficulty: easy
-pattern: bit-manipulation
+pattern: bit-basics
 function: is_power_of_two
 similar: https://leetcode.com/problems/power-of-two/
 ---

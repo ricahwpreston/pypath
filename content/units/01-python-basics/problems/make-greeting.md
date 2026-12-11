@@ -2,7 +2,7 @@
 id: make-greeting
 title: Make a greeting
 difficulty: easy
-pattern: strings
+pattern: python-basics
 function: make_greeting
 ---
 ## Description

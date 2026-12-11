@@ -47,6 +47,10 @@ Each arrow is a node's `next`:
 
 ```mermaid
 flowchart LR
+  %% tip A: head points at the first node. Lose it and you lose the list.
+  %% tip B: Each node holds a value and a next arrow to the following node.
+  %% tip C: The last real node.
+  %% tip N: next is None at the end: there are no more nodes.
   A["head: 1"] --> B["2"]
   B --> C["3"]
   C --> N["None"]

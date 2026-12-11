@@ -2,7 +2,7 @@
 id: list-length
 title: Length of a linked list
 difficulty: easy
-pattern: linked-list
+pattern: list-basics
 function: length
 ---
 ## Description

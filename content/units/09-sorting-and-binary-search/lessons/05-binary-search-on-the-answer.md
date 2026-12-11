@@ -52,6 +52,9 @@ Each candidate answer is either too small ("no") or big enough ("yes"), and all 
 
 ```mermaid
 flowchart LR
+  %% tip A: Answers that are too small fail the test.
+  %% tip B: The boundary: the smallest answer that passes. Binary search finds it.
+  %% tip C: Every bigger answer also passes, which is what makes binary search possible.
   A["1, 2, 3<br/>works? no"] --> B["4<br/>first yes = the answer"]
   B --> C["5, 6, ...<br/>works? yes"]
 ```

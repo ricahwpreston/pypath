@@ -32,6 +32,13 @@ The plain call tree for `fib(4)`. `fib(2)` is worked out twice, and the repeats 
 
 ```mermaid
 flowchart TD
+  %% tip A: The first call splits into two smaller calls.
+  %% tip B: The left branch keeps splitting.
+  %% tip C: fib(2) is worked out here too: the same work twice. A memo would reuse the first answer.
+  %% tip D: The first time fib(2) is worked out.
+  %% tip E: A base case.
+  %% tip F: A base case again.
+  %% tip G: The other base case.
   A["fib(4)"] --> B["fib(3)"]
   A --> C["fib(2) (again!)"]
   B --> D["fib(2)"]

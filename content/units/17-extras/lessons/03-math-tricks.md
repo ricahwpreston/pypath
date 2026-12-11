@@ -48,6 +48,10 @@ Euclid's algorithm on 48 and 18:
 
 ```mermaid
 flowchart TD
+  %% tip A: Replace (48, 18) with (18, the remainder 12).
+  %% tip B: Same rule: (18, 12) becomes (12, 6).
+  %% tip C: The remainder is 0, so the next step ends it.
+  %% tip D: When the second number is 0, the first is the gcd.
   A["gcd(48, 18): 48 % 18 = 12"] --> B["gcd(18, 12): 18 % 12 = 6"]
   B --> C["gcd(12, 6): 12 % 6 = 0"]
   C --> D["gcd(6, 0) = 6"]

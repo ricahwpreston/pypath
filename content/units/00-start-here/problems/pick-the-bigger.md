@@ -2,7 +2,7 @@
 id: pick-the-bigger
 title: Pick the bigger number
 difficulty: easy
-pattern: warm-up
+pattern: python-basics
 function: bigger
 ---
 ## Description

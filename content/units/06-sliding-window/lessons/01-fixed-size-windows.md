@@ -38,6 +38,10 @@ There are `len(nums) - k + 1` windows in total.
 
 ```mermaid
 flowchart TD
+  %% tip A: The first window: add up its 3 numbers once.
+  %% tip B: Slide one step: subtract the number that left (2), add the one that came in (1).
+  %% tip C: Another slide; this window has the biggest total.
+  %% tip D: The last window. Each slide costs one subtraction and one addition, not a fresh sum.
   A["window [2, 1, 5]: total 8"] -->|"add 1, remove 2"| B["window [1, 5, 1]: total 7"]
   B -->|"add 3, remove 1"| C["window [5, 1, 3]: total 9"]
   C -->|"add 2, remove 5"| D["window [1, 3, 2]: total 6"]

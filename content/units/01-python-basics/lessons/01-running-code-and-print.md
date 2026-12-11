@@ -33,6 +33,10 @@ print("This line runs")  # a comment can also go at the end
 
 ```mermaid
 flowchart TD
+  %% tip A: Python runs lines from top to bottom. This one prints a greeting.
+  %% tip B: A line starting with # is a comment: a note for people. Python skips it.
+  %% tip C: print can show several things separated by commas; it puts a space between them.
+  %% tip S: What appears on the screen, in the order the lines ran.
   A["Line 1: print('Good morning')"] --> B["Line 2: # just a note (skipped)"]
   B --> C["Line 3: print('Age:', 20)"]
   C --> S["Screen:<br/>Good morning<br/>Age: 20"]

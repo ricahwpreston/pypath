@@ -37,6 +37,8 @@ Neither is "always right". If memory is very limited, the slower idea might be t
 
 ```mermaid
 flowchart LR
+  %% tip A: No extra memory, but slow: every pair is compared.
+  %% tip B: Fast, but the set uses extra memory for up to n items. A common trade.
   A["Compare every pair<br/>time O(n²), space O(1)"] <-->|trade-off| B["Use a set<br/>time O(n), space O(n)"]
 ```
 

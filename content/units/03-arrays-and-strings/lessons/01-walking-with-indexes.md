@@ -34,6 +34,10 @@ Each box shows an index and the item at that position. A neighbour loop compares
 
 ```mermaid
 flowchart LR
+  %% tip A: Index 0 holds the first item, 5.
+  %% tip B: Each step moves i forward by one.
+  %% tip C: Index 2: the third item.
+  %% tip D: The last index is len(nums) - 1, here 3.
   A["i = 0<br/>5"] --> B["i = 1<br/>8"]
   B --> C["i = 2<br/>3"]
   C --> D["i = 3<br/>9"]

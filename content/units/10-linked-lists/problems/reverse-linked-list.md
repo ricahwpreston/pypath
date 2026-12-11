@@ -2,7 +2,7 @@
 id: reverse-linked-list
 title: Reverse a linked list
 difficulty: easy
-pattern: linked-list
+pattern: list-reversal
 function: reverse
 similar: https://leetcode.com/problems/reverse-linked-list/
 ---

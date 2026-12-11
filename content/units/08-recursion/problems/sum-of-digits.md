@@ -2,7 +2,7 @@
 id: sum-of-digits
 title: Sum of digits
 difficulty: easy
-pattern: recursion
+pattern: recursion-basics
 function: sum_digits
 ---
 ## Description

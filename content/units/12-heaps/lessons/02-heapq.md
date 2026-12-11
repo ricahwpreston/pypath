@@ -32,6 +32,10 @@ You'll almost never write bubble-up yourself. Python's `heapq` module does it fo
 
 ```mermaid
 flowchart TD
+  %% tip A: You want the largest first, but heapq only gives the smallest first.
+  %% tip B: Flip the signs: the largest number becomes the most negative.
+  %% tip C: heappop returns the smallest, which is -7.
+  %% tip D: Flip the sign back to get the real largest number.
   A["numbers: 2, 7, 4"] --> B["push -2, -7, -4"]
   B --> C["heappop gives -7"]
   C --> D["negate: 7, the largest"]

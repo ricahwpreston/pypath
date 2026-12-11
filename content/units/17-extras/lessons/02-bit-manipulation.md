@@ -38,6 +38,11 @@ Xor of `[4, 1, 2, 1, 2]`: the pairs cancel out.
 
 ```mermaid
 flowchart TD
+  %% tip A: Start from 0: 0 ^ x is x.
+  %% tip B: Xor in the next number.
+  %% tip C: The running xor keeps mixing in numbers.
+  %% tip D: The second 1 cancels the first.
+  %% tip E: The second 2 cancels too. Only the number without a pair is left.
   A["0 ^ 4 = 4"] --> B["4 ^ 1 = 5"]
   B --> C["5 ^ 2 = 7"]
   C --> D["7 ^ 1 = 6"]

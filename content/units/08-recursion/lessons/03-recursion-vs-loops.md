@@ -40,6 +40,9 @@ The same job, two ways:
 
 ```mermaid
 flowchart TD
+  %% tip A: The same task solved two ways.
+  %% tip L: A loop updates one variable in one frame: constant extra memory.
+  %% tip R: Recursion keeps a paused frame per call until the base case: memory grows with n.
   A["sum of 1..n"] --> L["loop: total += i<br/>one frame, O(1) space"]
   A --> R["recursion: n + sum(n - 1)<br/>n frames waiting, O(n) space"]
 ```

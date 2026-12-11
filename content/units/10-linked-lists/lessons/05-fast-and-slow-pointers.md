@@ -29,6 +29,10 @@ Finding the middle of `1 → 2 → 3 → 4 → 5`:
 
 ```mermaid
 flowchart TD
+  %% tip A: Both pointers start at the head.
+  %% tip B: slow moves one node, fast moves two.
+  %% tip C: fast has covered twice the distance.
+  %% tip D: When fast can't move further, slow is halfway: the middle.
   A["start: slow at 1, fast at 1"] --> B["step: slow at 2, fast at 3"]
   B --> C["step: slow at 3, fast at 5"]
   C --> D["fast.next is None: stop<br/>slow is the middle (3)"]

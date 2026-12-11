@@ -2,7 +2,7 @@
 id: k-closest-points
 title: K closest points
 difficulty: medium
-pattern: heap
+pattern: top-k
 function: k_closest
 similar: https://leetcode.com/problems/k-closest-points-to-origin/
 ---

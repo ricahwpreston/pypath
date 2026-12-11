@@ -2,7 +2,7 @@
 id: largest-step
 title: Largest step between neighbours
 difficulty: easy
-pattern: arrays
+pattern: array-basics
 function: largest_step
 ---
 ## Description

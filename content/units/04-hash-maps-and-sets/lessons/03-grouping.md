@@ -44,6 +44,10 @@ At the end, `list(groups.values())` gives the groups in the order their keys fir
 
 ```mermaid
 flowchart TD
+  %% tip A: The words to group.
+  %% tip B: Words that are anagrams have the same letters, so sorting them gives the same key.
+  %% tip C: One group: every word whose sorted letters are 'aet'.
+  %% tip D: Another group, under the key 'ant'.
   A["words: eat, tea, tan, ate, nat"] --> B["key = sorted letters"]
   B --> C["'aet': eat, tea, ate"]
   B --> D["'ant': tan, nat"]

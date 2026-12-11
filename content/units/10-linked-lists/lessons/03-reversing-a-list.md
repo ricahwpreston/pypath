@@ -38,6 +38,11 @@ One step of the loop:
 
 ```mermaid
 flowchart TD
+  %% tip A: Remember the rest of the list before changing any arrow.
+  %% tip B: Point this node backwards, at the node before it.
+  %% tip C: This node is now the front of the reversed part.
+  %% tip D: Step forward using the saved pointer.
+  %% tip E: When curr runs out, prev is the first node of the reversed list.
   A["1. nxt = curr.next<br/>(save the rest)"] --> B["2. curr.next = prev<br/>(turn the arrow)"]
   B --> C["3. prev = curr"]
   C --> D["4. curr = nxt"]

@@ -32,6 +32,9 @@ The decision at each cell:
 
 ```mermaid
 flowchart TD
+  %% tip Q: Look at the last character of each prefix.
+  %% tip Y: A match ends the common subsequence: 1 more than without both characters.
+  %% tip N: No match: drop one character or the other, whichever gives more.
   Q["do a[i - 1] and b[j - 1] match?"] -->|yes| Y["dp[i - 1][j - 1] + 1"]
   Q -->|no| N["max(dp[i - 1][j], dp[i][j - 1])"]
 ```

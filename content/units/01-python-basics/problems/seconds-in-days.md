@@ -2,7 +2,7 @@
 id: seconds-in-days
 title: Seconds in some days
 difficulty: easy
-pattern: variables
+pattern: python-basics
 function: seconds_in_days
 ---
 ## Description

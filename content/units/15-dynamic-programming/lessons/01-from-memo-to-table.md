@@ -40,6 +40,11 @@ The table for climbing 4 stairs, filled left to right. Each entry is the sum of 
 
 ```mermaid
 block-beta
+  %% tip a: Base case: one way to stand at the bottom (do nothing).
+  %% tip b: Base case: one way to reach step 1.
+  %% tip c: dp[1] + dp[0]: arrive by a 1-step or a 2-step.
+  %% tip d: dp[2] + dp[1].
+  %% tip e: dp[3] + dp[2]: the answer for 4 stairs.
   columns 5
   a["dp[0] = 1"] b["dp[1] = 1"] c["dp[2] = 2"] d["dp[3] = 3"] e["dp[4] = 5"]
 ```

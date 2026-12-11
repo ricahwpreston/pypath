@@ -2,7 +2,7 @@
 id: sort-by-second
 title: Sort pairs by their second item
 difficulty: easy
-pattern: sorting
+pattern: array-basics
 function: sort_by_second
 ---
 ## Description

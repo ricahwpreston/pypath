@@ -48,6 +48,11 @@ for x in items:
 
 ```mermaid
 flowchart LR
+  %% tip L: A list keeps every item, repeats included, in order.
+  %% tip S: A set keeps each value once. Looking a value up is instant.
+  %% tip A: First set.
+  %% tip I: & (intersection) keeps only the values that are in both sets.
+  %% tip B: Second set.
   L["list: [3, 1, 3, 2, 1]"] -->|"set(...)"| S["set: {1, 2, 3}"]
   A["a = {1, 2, 3}"] --> I["a & b = {2, 3}"]
   B["b = {2, 3, 4}"] --> I

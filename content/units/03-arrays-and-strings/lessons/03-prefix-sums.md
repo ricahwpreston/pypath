@@ -34,6 +34,10 @@ Cost: building it is O(n) once; each question after that is **O(1)**.
 
 ```mermaid
 flowchart TD
+  %% tip A: The original numbers.
+  %% tip B: prefix[i] is the total of the first i numbers. It starts with 0 for "nothing yet".
+  %% tip C: A range sum question: the total from index 1 to index 2.
+  %% tip D: Total up to the end, minus total before the start: one subtraction per question.
   A["nums = [3, 1, 4, 2]"] --> B["prefix = [0, 3, 4, 8, 10]"]
   B --> C["Question: sum of<br/>nums[1] to nums[2]?"]
   C --> D["prefix[3] − prefix[1]<br/>8 − 3 = 5"]

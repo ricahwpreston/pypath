@@ -2,7 +2,7 @@
 id: top-k-frequent
 title: Top k frequent numbers
 difficulty: medium
-pattern: heap
+pattern: top-k
 function: top_k_frequent
 similar: https://leetcode.com/problems/top-k-frequent-elements/
 ---

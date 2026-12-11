@@ -39,6 +39,9 @@ A common queue trick: keep only **recent** things. Add each new event at the bac
 
 ```mermaid
 flowchart LR
+  %% tip F: The front of the queue: popleft removes the person who waited longest.
+  %% tip M: The people waiting, in arrival order.
+  %% tip B: The back: append adds newcomers here. First in, first out.
   F["front: leaves first<br/>(popleft)"] --- M["ana, ben, cy"] --- B["back: new people join<br/>(append)"]
 ```
 

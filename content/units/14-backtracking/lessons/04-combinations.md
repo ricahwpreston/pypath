@@ -50,6 +50,13 @@ Choosing 2 from `[1, 2, 3]`: after picking a number, only later numbers are offe
 
 ```mermaid
 flowchart TD
+  %% tip S: Nothing chosen yet.
+  %% tip A: Choose 1; later picks come only from numbers after 1.
+  %% tip B: Choose 2; only 3 can follow, so [2, 1] is never made.
+  %% tip C: 3 is the last number, so there's nothing left to pair it with.
+  %% tip A2: Two numbers chosen: save it.
+  %% tip A3: Back up, and pick 3 instead of 2.
+  %% tip B3: The only pair that starts with 2.
   S["[]"] --> A["[1]"]
   S --> B["[2]"]
   S --> C["[3]: nothing after 3"]

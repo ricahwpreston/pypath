@@ -2,7 +2,7 @@
 id: group-anagrams
 title: Group the anagrams
 difficulty: medium
-pattern: hash-map
+pattern: group-anagrams
 function: group_anagrams
 similar: https://leetcode.com/problems/group-anagrams/
 ---

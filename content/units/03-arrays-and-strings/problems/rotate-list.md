@@ -2,7 +2,7 @@
 id: rotate-list
 title: Rotate a list
 difficulty: medium
-pattern: arrays
+pattern: array-basics
 function: rotate
 similar: https://leetcode.com/problems/rotate-array/
 ---

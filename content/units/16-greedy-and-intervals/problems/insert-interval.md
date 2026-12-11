@@ -2,7 +2,7 @@
 id: insert-interval
 title: Insert an interval
 difficulty: medium
-pattern: intervals
+pattern: interval-scheduling
 function: insert
 similar: https://leetcode.com/problems/insert-interval/
 ---

@@ -31,6 +31,11 @@ What to do on each step of the pair search:
 
 ```mermaid
 flowchart TD
+  %% tip A: Add the smallest number left (left end) and the largest (right end).
+  %% tip Q: The list is sorted, so the comparison tells you which way to move.
+  %% tip L: Too small: moving left to the right gives a bigger number.
+  %% tip R: Too big: moving right to the left gives a smaller number.
+  %% tip F: Equal to the target: these two numbers are the answer.
   A["total = nums[left] + nums[right]"] --> Q{"total compared with target"}
   Q -->|"too small"| L["left += 1<br/>(bigger number)"]
   Q -->|"too big"| R["right -= 1<br/>(smaller number)"]

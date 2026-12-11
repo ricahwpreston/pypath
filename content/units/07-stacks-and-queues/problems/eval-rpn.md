@@ -2,7 +2,7 @@
 id: eval-rpn
 title: Calculator in reverse Polish notation
 difficulty: medium
-pattern: stack
+pattern: stack-simulation
 function: eval_rpn
 similar: https://leetcode.com/problems/evaluate-reverse-polish-notation/
 ---

@@ -2,7 +2,7 @@
 id: assign-cookies
 title: Assign cookies
 difficulty: easy
-pattern: greedy
+pattern: activity-selection
 function: find_content_children
 similar: https://leetcode.com/problems/assign-cookies/
 ---

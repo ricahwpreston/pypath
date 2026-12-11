@@ -38,6 +38,10 @@ Big-O also works for **memory** (space), coming in lesson 5. When people say "co
 
 ```mermaid
 flowchart LR
+  %% tip A: Count roughly how many steps the code takes for n items.
+  %% tip B: For big n, the largest term matters most; the rest become tiny in comparison.
+  %% tip C: Constant factors depend on the computer, so Big-O drops them.
+  %% tip D: The result: the growth rate, written in Big-O.
   A["count steps:<br/>3n² + 2n + 7"] --> B["keep the biggest term:<br/>3n²"]
   B --> C["drop the constant:<br/>n²"]
   C --> D["O(n²)"]

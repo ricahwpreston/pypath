@@ -2,7 +2,7 @@
 id: merge-two-lists
 title: Merge two sorted linked lists
 difficulty: easy
-pattern: linked-list
+pattern: merge-lists
 function: merge
 similar: https://leetcode.com/problems/merge-two-sorted-lists/
 ---

@@ -47,6 +47,11 @@ A one-item tuple needs a comma: `(5,)`. Just `(5)` is the number 5 in brackets.
 
 ```mermaid
 flowchart LR
+  %% tip T: A tuple: a fixed group of values in round brackets.
+  %% tip X: Unpacking gives the first value to x...
+  %% tip Y: ...and the second value to y, in one line.
+  %% tip F: A function can return several values at once; Python packs them into a tuple.
+  %% tip U: The caller unpacks the tuple straight into two names.
   T["point = (3, 5)"] -->|unpack| X["x = 3"]
   T -->|unpack| Y["y = 5"]
   F["return min, max"] -->|"(1, 9)"| U["low, high = ..."]

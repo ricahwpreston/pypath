@@ -31,6 +31,10 @@ Checking before storing means a number can't pair with itself.
 
 ```mermaid
 flowchart TD
+  %% tip A: For each number, work out the partner it needs (target minus the number).
+  %% tip B: Not found, so remember this number and its index for later.
+  %% tip C: The partner 2 was seen before, at index 0.
+  %% tip D: The two indexes whose numbers add up to the target.
   A["i = 0, x = 2<br/>need 7: not seen yet"] --> B["store: seen = {2: 0}"]
   B --> C["i = 1, x = 7<br/>need 2: seen at index 0"]
   C --> D["answer: [0, 1]"]

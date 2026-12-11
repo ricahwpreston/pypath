@@ -2,7 +2,7 @@
 id: double-it
 title: Double it
 difficulty: easy
-pattern: warm-up
+pattern: python-basics
 function: double_it
 ---
 ## Description

@@ -2,7 +2,7 @@
 id: inorder-values
 title: In-order values
 difficulty: easy
-pattern: tree-dfs
+pattern: tree-traversal
 function: inorder_values
 similar: https://leetcode.com/problems/binary-tree-inorder-traversal/
 ---

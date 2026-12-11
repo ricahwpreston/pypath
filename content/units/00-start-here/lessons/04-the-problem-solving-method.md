@@ -28,6 +28,13 @@ In Taglish: *intindihin, halimbawa, plano, code, test, suriin.*
 
 ```mermaid
 flowchart TD
+  %% tip U: Say in your own words what goes in and what must come out.
+  %% tip E: Work out small examples by hand, including odd ones like an empty list.
+  %% tip P: Describe the idea in plain words before writing any code.
+  %% tip C: Turn the plan into Python, one step at a time.
+  %% tip T: Run your own examples, especially the odd ones.
+  %% tip A: Say how fast it is (Big-O) and whether it could be faster.
+  %% tip N: If a test fails, the plan is usually what needs fixing, not just the code.
   U["1. Understand<br/>input → output?"] --> E["2. Examples<br/>small + odd cases"]
   E --> P["3. Plan<br/>the idea in words"]
   P --> C["4. Code"]

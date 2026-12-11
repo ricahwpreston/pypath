@@ -44,6 +44,11 @@ Searching for 6 in a BST; the branches marked "skipped" are never visited:
 
 ```mermaid
 flowchart TD
+  %% tip A: 6 is smaller than 8, so it can only be in the left subtree.
+  %% tip B: 6 is bigger than 3, so go right.
+  %% tip C: Never visited: everything here is bigger than 8.
+  %% tip D: Never visited: everything here is smaller than 3.
+  %% tip E: Found after visiting only one path from the top.
   A["8: 6 < 8, go left"] --> B["3: 6 > 3, go right"]
   A --> C["10 (skipped)"]
   B --> D["1 (skipped)"]

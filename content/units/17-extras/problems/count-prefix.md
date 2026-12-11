@@ -2,7 +2,7 @@
 id: count-prefix
 title: Count words with a prefix
 difficulty: easy
-pattern: trie
+pattern: prefix-problems
 function: count_with_prefix
 similar: https://leetcode.com/problems/counting-words-with-a-given-prefix/
 ---

@@ -2,7 +2,7 @@
 id: range-sum-queries
 title: Answer many range sums
 difficulty: easy
-pattern: prefix-sum
+pattern: range-prefix-sum
 function: range_sums
 similar: https://leetcode.com/problems/range-sum-query-immutable/
 ---

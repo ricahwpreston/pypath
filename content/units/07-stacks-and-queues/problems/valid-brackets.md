@@ -2,7 +2,7 @@
 id: valid-brackets
 title: Valid brackets
 difficulty: easy
-pattern: stack
+pattern: balanced-parentheses
 function: is_valid
 similar: https://leetcode.com/problems/valid-parentheses/
 ---

@@ -47,6 +47,11 @@ The shape is always: **[what to keep  for item in things  if condition]**.
 
 ```mermaid
 flowchart LR
+  %% tip A: Go through each item, like a for loop.
+  %% tip B: The filter: only items that pass this test go on.
+  %% tip C: What to put in the new list for each item that passed.
+  %% tip D: Items that fail the test are left out.
+  %% tip R: The whole loop, filter and result written as one line.
   A["for n in nums"] --> B{"if n % 2 == 0"}
   B -->|yes| C["keep n * n"]
   B -->|no| D["skip"]

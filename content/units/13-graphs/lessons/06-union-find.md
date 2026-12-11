@@ -46,6 +46,10 @@ After `union(0, 1)` and `union(1, 2)`, 0 and 1 both lead to root 2; 3 is still a
 
 ```mermaid
 flowchart TD
+  %% tip N0: 0 points to 1; following parents leads to root 2.
+  %% tip N1: 1 points to the root of its group.
+  %% tip N2: The root: its own parent. It names the group {0, 1, 2}.
+  %% tip N3: Still its own root: no union has joined it to anything yet.
   N0["0"] --> N1["1"]
   N1 --> N2["2 (root)"]
   N3["3 (root, alone)"]

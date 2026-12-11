@@ -36,6 +36,12 @@ For a **sorted** list with duplicates, "keep" means "different from the last ite
 
 ```mermaid
 flowchart TD
+  %% tip A: slow marks where the next new value will be written. The first item is always kept.
+  %% tip B: fast reads ahead. A value equal to the last kept one is a repeat, so nothing is written.
+  %% tip C: A new value: copy it to the slow spot, then move slow forward.
+  %% tip D: Another new value, written at the next slow spot.
+  %% tip E: Repeats are skipped without moving slow.
+  %% tip F: slow ends up as the count of unique items; they sit at the front of the list.
   A["slow = 1: the first 1 is kept"] --> B["fast = 1: 1 is a repeat, skip"]
   B --> C["fast = 2: 2 is new, write at 1, slow = 2"]
   C --> D["fast = 3: 3 is new, write at 2, slow = 3"]

@@ -51,6 +51,11 @@ Meetings `[0, 30]`, `[5, 10]`, `[15, 20]`: at most two run at once.
 
 ```mermaid
 flowchart TD
+  %% tip A: A meeting starts: one room in use.
+  %% tip B: Another starts before the first ends: two rooms.
+  %% tip C: A meeting ends, freeing a room.
+  %% tip D: The freed room is reused; two rooms in use again.
+  %% tip E: The highest count during the sweep is the number of rooms needed.
   A["t = 0: [0, 30] starts, rooms 1"] --> B["t = 5: [5, 10] starts, rooms 2"]
   B --> C["t = 10: [5, 10] ends, rooms 1"]
   C --> D["t = 15: [15, 20] starts, rooms 2"]

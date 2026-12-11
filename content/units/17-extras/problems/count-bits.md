@@ -2,7 +2,7 @@
 id: count-bits
 title: Count the 1 bits
 difficulty: easy
-pattern: bit-manipulation
+pattern: counting-bits
 function: count_ones
 similar: https://leetcode.com/problems/number-of-1-bits/
 ---

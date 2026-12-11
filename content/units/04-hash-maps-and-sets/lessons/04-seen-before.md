@@ -37,6 +37,11 @@ What happens for each item, in order:
 
 ```mermaid
 flowchart TD
+  %% tip A: Walk through the items one at a time.
+  %% tip Q: A set answers this instantly.
+  %% tip R: Already in the set, so this item appeared before.
+  %% tip S: Not seen yet: remember it.
+  %% tip N: Move on and repeat.
   A["take the next item x"] --> Q{"x in seen?"}
   Q -->|yes| R["found a repeat"]
   Q -->|no| S["seen.add(x)"]

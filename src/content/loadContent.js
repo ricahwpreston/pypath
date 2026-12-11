@@ -1,6 +1,7 @@
 import { parseLesson } from './parseLesson.js'
 import { parseProblem } from './parseProblem.js'
 import { parseQuiz, parsePractice, readYaml } from './parseYamlFiles.js'
+import { buildPatterns } from './patterns.js'
 
 // Vite reads every content file when the site is built.
 // Adding a file in content/ is enough to add a lesson or problem.
@@ -49,7 +50,14 @@ export function loadContent() {
       .sort()
       .map((path) => ({ ...parseProblem(raw[path], strip(path), errors), unitId, path: strip(path) }))
 
-    return { id: unitId, title: unitInfo.title, summary: unitInfo.summary, goals: unitInfo.goals ?? [], lessons, problems }
+    return {
+      id: unitId,
+      title: unitInfo.title,
+      summary: unitInfo.summary,
+      goals: unitInfo.goals ?? [],
+      lessons,
+      problems,
+    }
   })
 
   const lessonById = {}
@@ -59,8 +67,12 @@ export function loadContent() {
     for (const problem of unit.problems) problemById[problem.id] = problem
   }
 
+  const { topics, patternById } = buildPatterns(readYaml(raw['/content/patterns.yaml'] ?? '', 'patterns.yaml', errors))
+
   cached = {
     units,
+    topics,
+    patternById,
     errors,
     lessonById,
     problemById,

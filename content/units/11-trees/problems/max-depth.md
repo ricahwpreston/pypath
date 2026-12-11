@@ -2,7 +2,7 @@
 id: max-depth
 title: Maximum depth
 difficulty: easy
-pattern: tree-dfs
+pattern: tree-traversal
 function: max_depth
 similar: https://leetcode.com/problems/maximum-depth-of-binary-tree/
 ---

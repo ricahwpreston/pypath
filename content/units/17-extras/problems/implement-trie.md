@@ -2,7 +2,7 @@
 id: implement-trie
 title: Implement a trie
 difficulty: medium
-pattern: trie
+pattern: trie-insert-search
 function: Trie
 similar: https://leetcode.com/problems/implement-trie-prefix-tree/
 ---

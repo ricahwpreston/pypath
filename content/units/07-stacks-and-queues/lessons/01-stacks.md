@@ -32,6 +32,10 @@ Don't use the **front** of the list as the top: `insert(0, x)` and `pop(0)` are 
 
 ```mermaid
 flowchart TD
+  %% tip A: append adds each item to the top of the stack.
+  %% tip B: The last item pushed is on top.
+  %% tip C: pop takes the top item: last in, first out.
+  %% tip D: The item below is now on top.
   A["push 1, push 2, push 3"] --> B["stack: [1, 2, 3]<br/>top is 3"]
   B --> C["pop() gives 3"]
   C --> D["stack: [1, 2]<br/>top is 2"]

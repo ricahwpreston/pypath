@@ -35,6 +35,11 @@ The list `[1, 3, 2, 7, 4]` as a tree. Every parent is smaller than its children:
 
 ```mermaid
 flowchart TD
+  %% tip A: The smallest item is always at index 0, the top.
+  %% tip B: Children of index 0 sit at 1 and 2. Each child is at least its parent.
+  %% tip C: The order between brothers and sisters doesn't matter, only parent vs child.
+  %% tip D: Children of index 1 sit at 3 and 4.
+  %% tip E: Index 4: its parent is (4 - 1) // 2 = 1.
   A["index 0: 1"] --> B["index 1: 3"]
   A --> C["index 2: 2"]
   B --> D["index 3: 7"]

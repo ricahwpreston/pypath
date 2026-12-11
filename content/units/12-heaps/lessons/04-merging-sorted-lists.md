@@ -32,6 +32,10 @@ Merging `[1, 4]`, `[2, 5]` and `[3]`:
 
 ```mermaid
 flowchart TD
+  %% tip A: Start with the front item of every list. The smallest overall must be one of these.
+  %% tip B: Take the smallest, then push the next item from the same list.
+  %% tip C: Again: pop the smallest front and refill from its list.
+  %% tip D: When the heap is empty, every item has come out in order.
   A["heap of fronts: 1, 2, 3"] --> B["pop 1, push 4: heap 2, 3, 4"]
   B --> C["pop 2, push 5: heap 3, 4, 5"]
   C --> D["pop 3, 4, 5: answer 1, 2, 3, 4, 5"]

@@ -2,7 +2,7 @@
 id: kth-largest
 title: Kth largest number
 difficulty: easy
-pattern: heap
+pattern: top-k
 function: kth_largest
 similar: https://leetcode.com/problems/kth-largest-element-in-an-array/
 ---
