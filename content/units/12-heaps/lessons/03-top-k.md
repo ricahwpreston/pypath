@@ -41,6 +41,11 @@ Top 3 of 4, 1, 7, 3, 8, 5:
 
 ```mermaid
 flowchart TD
+  %% tip A: Keep at most k (here 3) numbers in a min-heap.
+  %% tip B: The heap is over size, so pop the smallest. The weakest of the top 3 leaves.
+  %% tip C: A big newcomer pushes out the current smallest.
+  %% tip D: Each new number costs one push and maybe one pop: O(log k).
+  %% tip E: The smallest of the k largest sits on top: that's the kth largest.
   A["after 4, 1, 7: heap holds 1, 4, 7"] --> B["push 3, pop 1: 3, 4, 7"]
   B --> C["push 8, pop 3: 4, 7, 8"]
   C --> D["push 5, pop 4: 5, 7, 8"]

@@ -28,6 +28,11 @@ for (const url of lessons) {
       // A diagram must fit its box: no sideways scrolling to read it.
       const fits = await diagrams.nth(i).evaluate((box) => box.scrollWidth <= box.clientWidth + 1)
       expect(fits, `diagram ${i + 1} is too wide; try flowchart TD or shorter labels`).toBe(true)
+      // Every shape explains itself when you point at it.
+      const missing = await diagrams
+        .nth(i)
+        .evaluate((box) => [...box.querySelectorAll('g.node:not(.has-tip)')].map((n) => n.textContent.trim()))
+      expect(missing, `diagram ${i + 1}: add a "%% tip <id>: ..." line for these shapes`).toEqual([])
     }
     await expect(page.getByText("This diagram couldn't be drawn")).toHaveCount(0)
     const images = page.locator('img.lesson-figure')

@@ -34,6 +34,11 @@ One step of binary search (repeat while `low <= high`):
 
 ```mermaid
 flowchart TD
+  %% tip A: Look at the middle of the part still being searched.
+  %% tip Q: The list is sorted, so this comparison rules out half of it.
+  %% tip F: The middle item is the target.
+  %% tip R: The middle is too small, so the target can only be on the right.
+  %% tip L: The middle is too big, so the target can only be on the left.
   A["mid = (low + high) // 2"] --> Q{"nums[mid] compared with target"}
   Q -->|"equal"| F["found at mid"]
   Q -->|"smaller"| R["low = mid + 1<br/>(search the right half)"]

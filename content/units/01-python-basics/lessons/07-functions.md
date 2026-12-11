@@ -35,6 +35,9 @@ def area(width, height=1):
 
 ```mermaid
 flowchart LR
+  %% tip C: Calling the function: 3 goes into width, 4 into height.
+  %% tip F: The function body runs with those values. height=1 is a default, used only if no height is given.
+  %% tip R: return sends the result back to where the function was called.
   C["area(3, 4)"] -->|"width=3, height=4"| F["def area(width, height=1):<br/>result = width * height<br/>return result"]
   F -->|"12"| R["value = 12"]
 ```

@@ -42,6 +42,11 @@ O(n) time; the queue holds at most one level, up to about n/2 nodes.
 
 ```mermaid
 flowchart TD
+  %% tip A: BFS starts with only the root in the queue.
+  %% tip B: Take the front node and add its children to the back.
+  %% tip C: The queue now holds exactly the second level.
+  %% tip D: Handle the whole level, adding the next level behind it.
+  %% tip E: The third level. Each round of the loop is one level.
   A["queue: [3]"] --> B["take 3, add 9 and 20"]
   B --> C["queue: [9, 20]"]
   C --> D["take 9 and 20, add 15 and 7"]

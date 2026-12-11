@@ -49,6 +49,9 @@ class Node:
 
 ```mermaid
 flowchart LR
+  %% tip C: A class describes what every object of this kind has and can do.
+  %% tip A: One object made from the class, with its own name and age.
+  %% tip B: Another object from the same class, with different values.
   C["class Dog<br/>(blueprint)"] --> A["rex<br/>name='Rex', age=3"]
   C --> B["bantay<br/>name='Bantay', age=5"]
 ```

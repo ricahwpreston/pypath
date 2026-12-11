@@ -53,6 +53,10 @@ for n in range(1, 4):
 
 ```mermaid
 flowchart TD
+  %% tip S: Start the running total before the loop.
+  %% tip L: The loop asks this before every round; when nothing is left, it stops.
+  %% tip B: The loop body: runs once per number, adding it to the total.
+  %% tip E: After the loop ends, Python continues with the next line.
   S["total = 0"] --> L{"Any numbers left<br/>in the range?"}
   L -->|yes: take the next i| B["total += i"]
   B -->|go back and check again| L

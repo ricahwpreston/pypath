@@ -47,6 +47,12 @@ Every value has a **type**:
 
 ```mermaid
 flowchart LR
+  %% tip A: Assignment: the name on the left now refers to the value on the right.
+  %% tip B: Think of a labelled box called age holding 20.
+  %% tip C: Python works out the right side first (20 + 1), then stores it in age.
+  %% tip D: The old value 20 is replaced; age now holds 21.
+  %% tip N: Text values (strings) go in quotes.
+  %% tip E: A second box, called name, holding the text 'Ricah'.
   A["age = 20"] --> B["box age: 20"]
   B --> C["age = age + 1"]
   C --> D["box age: 21"]

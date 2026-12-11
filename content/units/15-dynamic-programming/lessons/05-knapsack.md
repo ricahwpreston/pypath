@@ -36,6 +36,10 @@ The choice for each item at capacity w:
 
 ```mermaid
 flowchart TD
+  %% tip Q: For each item and each capacity, choose whether to pack it.
+  %% tip S: Leave it: the best you could do with the earlier items.
+  %% tip T: Pack it, if it fits: its value plus the best for the space left.
+  %% tip M: Keep whichever is worth more.
   Q["item with weight wt and value v, capacity w"] --> S["skip: dp[i - 1][w]"]
   Q --> T["take (if wt <= w): v + dp[i - 1][w - wt]"]
   S --> M["dp[i][w] = the larger one"]

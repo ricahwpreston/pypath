@@ -40,6 +40,11 @@ Reversing `[a, b, c, d, e]` in place:
 
 ```mermaid
 flowchart TD
+  %% tip A: Start one pointer at each end and swap their items.
+  %% tip B: The ends are now swapped.
+  %% tip C: Move both pointers one step inward and swap again.
+  %% tip D: After the second swap.
+  %% tip E: When the pointers meet or cross, everything has been handled.
   A["left = 0, right = 4<br/>swap a and e"] --> B["[e, b, c, d, a]"]
   B --> C["left = 1, right = 3<br/>swap b and d"]
   C --> D["[e, d, c, b, a]"]

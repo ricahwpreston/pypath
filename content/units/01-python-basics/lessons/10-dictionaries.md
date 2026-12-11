@@ -42,6 +42,11 @@ for word in words:
 
 ```mermaid
 flowchart LR
+  %% tip Q: Look up a key in square brackets.
+  %% tip K1: One key-value pair. Keys are unique.
+  %% tip K2: Python jumps straight to this key's value, without checking the others one by one.
+  %% tip K3: Another pair. The order of keys doesn't affect look-ups.
+  %% tip R: The value stored under 'Ben'.
   Q["ages['Ben']"] -->|"jump straight to the key 'Ben'"| D
   subgraph D["ages (a dictionary)"]
     direction TB

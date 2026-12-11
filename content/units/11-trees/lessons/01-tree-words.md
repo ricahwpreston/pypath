@@ -44,6 +44,11 @@ The tree `build_tree([3, 9, 20, None, None, 15, 7])`:
 
 ```mermaid
 flowchart TD
+  %% tip A: The root: the top node, with no parent.
+  %% tip B: A leaf: no children.
+  %% tip C: An inner node with two children.
+  %% tip D: A leaf on the deepest level.
+  %% tip E: Another leaf, the right child of 20.
   A["3 (root)"] --> B["9 (leaf)"]
   A --> C["20"]
   C --> D["15 (leaf)"]

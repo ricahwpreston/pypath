@@ -47,6 +47,12 @@ Three components; DFS from 0 marks 0, 1 and 2, then 3 starts a new group, then 5
 
 ```mermaid
 flowchart TD
+  %% tip N0: DFS from 0 starts the first group.
+  %% tip N1: Reached from 0.
+  %% tip N2: Reached from 1. No new neighbours, so DFS backs up; group 1 is done.
+  %% tip N3: Not seen yet, so it starts a second group.
+  %% tip N4: Reached from 3.
+  %% tip N5: No edges at all: a group on its own, the third.
   N0((0)) --- N1((1))
   N1 --- N2((2))
   N3((3)) --- N4((4))

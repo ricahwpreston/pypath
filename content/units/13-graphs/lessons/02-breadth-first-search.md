@@ -40,6 +40,10 @@ BFS from node 0; each level is one step further away:
 
 ```mermaid
 flowchart TD
+  %% tip A: BFS starts at node 0, distance 0.
+  %% tip B: Everything one edge away is reached next.
+  %% tip C: Then everything two edges away.
+  %% tip D: The farthest node: BFS reaches it by a shortest path, 3 steps.
   A["step 0: node 0"] --> B["step 1: nodes 1 and 2"]
   B --> C["step 2: node 3"]
   C --> D["step 3: node 4"]

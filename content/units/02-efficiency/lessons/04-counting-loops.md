@@ -56,6 +56,11 @@ while n > 1:
 
 ```mermaid
 flowchart TD
+  %% tip Q: Look at how the loops sit: one after another, or one inside another?
+  %% tip A: Loops one after another: add their steps. O(n + n) is still O(n).
+  %% tip M: A loop inside a loop: multiply their steps.
+  %% tip L: A loop that halves what's left each time takes O(log n) steps.
+  %% tip H: Two nested loops over all n items: n times n steps.
   Q["How are the loops arranged?"]
   Q -->|one after another| A["add: n + n → O(n)"]
   Q -->|one inside another| M["multiply: n × n → O(n²)"]

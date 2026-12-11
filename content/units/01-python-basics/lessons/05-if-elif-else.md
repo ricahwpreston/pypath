@@ -35,6 +35,12 @@ else:
 
 ```mermaid
 flowchart TD
+  %% tip S: The value the if statement looks at.
+  %% tip Q1: The first test. If it's true, Python runs that branch and skips the rest.
+  %% tip A: Runs only when the score is 90 or more.
+  %% tip Q2: Only checked when the first test was false.
+  %% tip B: Runs for scores from 80 up to 89.
+  %% tip C: The else branch: runs when no test above was true.
   S["score"] --> Q1{"score >= 90?"}
   Q1 -->|yes| A["grade = 'A'"]
   Q1 -->|no| Q2{"score >= 80?"}

@@ -37,6 +37,9 @@ Jump game `[2, 3, 1, 1, 4]`: keep the farthest reachable index.
 
 ```mermaid
 flowchart TD
+  %% tip A: From index 0 you can reach as far as index 2.
+  %% tip B: Index 1 is reachable, and from it you can get to 4.
+  %% tip C: The farthest reach covers the last index, so the end is reachable.
   A["i = 0: farthest = 0 + 2 = 2"] --> B["i = 1: farthest = 1 + 3 = 4"]
   B --> C["4 is the last index: reachable"]
 ```

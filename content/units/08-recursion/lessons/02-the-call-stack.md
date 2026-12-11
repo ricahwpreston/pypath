@@ -31,6 +31,10 @@ The stack at its deepest point while computing `sum_digits(472)`, newest call on
 
 ```mermaid
 flowchart TD
+  %% tip T: The newest call is on top. It's the base case, so it returns at once.
+  %% tip M: This call is paused, waiting for the call above it to return.
+  %% tip B: Also paused, holding its own value of n.
+  %% tip P: The code that made the first call waits at the bottom.
   T["top: sum_digits(4)<br/>base case, returns 4"] --- M["sum_digits(47)<br/>waiting: 7 + ?"]
   M --- B["sum_digits(472)<br/>waiting: 2 + ?"]
   B --- P["bottom: main program<br/>waiting for the answer"]

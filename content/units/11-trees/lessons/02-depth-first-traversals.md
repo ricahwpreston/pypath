@@ -42,6 +42,10 @@ For the tree 2 with children 1 and 3:
 
 ```mermaid
 flowchart TD
+  %% tip T: The same small tree, visited three ways.
+  %% tip P: Pre-order: the node first, then left, then right.
+  %% tip I: In-order: left, then the node, then right. A BST comes out sorted.
+  %% tip O: Post-order: both children first, the node last.
   T["tree: 2, with left 1 and right 3"] --> P["pre-order: 2, 1, 3"]
   T --> I["in-order: 1, 2, 3"]
   T --> O["post-order: 1, 3, 2"]

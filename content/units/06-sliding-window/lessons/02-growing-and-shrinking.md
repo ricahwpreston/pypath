@@ -47,6 +47,11 @@ One step of the "longest window" version:
 
 ```mermaid
 flowchart TD
+  %% tip A: Grow the window by moving the right edge one step.
+  %% tip Q: Check the problem's rule, for example "total at most k".
+  %% tip S: Shrink from the left until the rule holds again.
+  %% tip N: Keep shrinking while it's broken; then the window is valid.
+  %% tip R: The window from left to right is valid, so record its size.
   A["right moves: add nums[right]"] --> Q{"window breaks the rule?"}
   Q -->|yes| S["remove nums[left], left += 1"]
   S --> N["check again; once it holds,<br/>record right - left + 1"]

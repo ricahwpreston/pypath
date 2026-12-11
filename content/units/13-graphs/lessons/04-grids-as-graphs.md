@@ -38,6 +38,11 @@ The four neighbours of cell (1, 1):
 
 ```mermaid
 block-beta
+  %% tip up: One row up: (r - 1, c).
+  %% tip left: One column left: (r, c - 1).
+  %% tip mid: The current cell (r, c). Its neighbours are worked out, not stored.
+  %% tip right: One column right: (r, c + 1).
+  %% tip down: One row down: (r + 1, c). Check the grid's edges before using any neighbour.
   columns 3
   space up["(0, 1) up"] space
   left["(1, 0) left"] mid["(1, 1)"] right["(1, 2) right"]

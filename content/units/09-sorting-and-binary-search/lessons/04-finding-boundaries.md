@@ -36,6 +36,10 @@ In `[5, 7, 8, 8, 8, 10]`, the three 8s sit between two boundaries:
 
 ```mermaid
 flowchart LR
+  %% tip A: The last value smaller than 8.
+  %% tip B: bisect_left finds the first position where 8 could go: the first 8.
+  %% tip C: The last copy of 8.
+  %% tip D: bisect_right finds the position just after the last 8.
   A["index 1: 7<br/>last one smaller"] --> B["index 2: first 8<br/>bisect_left(8) = 2"]
   B --> C["index 4: last 8"]
   C --> D["index 5: 10<br/>bisect_right(8) = 5"]

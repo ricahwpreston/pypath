@@ -47,6 +47,11 @@ Height of a small tree; each node waits for its children's answers, then adds 1:
 
 ```mermaid
 flowchart TD
+  %% tip A: The root waits for both children's heights, then adds 1 for itself.
+  %% tip B: A leaf: both children are empty (height 0), so its height is 1.
+  %% tip C: Its children both have height 1, so it has height 2.
+  %% tip D: A leaf: height 1.
+  %% tip E: A leaf: height 1.
   A["3: 1 + max(1, 2) = 3"] --> B["9: 1 + max(0, 0) = 1"]
   A --> C["20: 1 + max(1, 1) = 2"]
   C --> D["15: 1"]

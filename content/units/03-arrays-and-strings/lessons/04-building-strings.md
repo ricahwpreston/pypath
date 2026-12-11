@@ -30,6 +30,10 @@ From Unit 2: a loop of `s = s + piece` is O(n²) for big strings, because each `
 
 ```mermaid
 flowchart TD
+  %% tip A: The starting sentence.
+  %% tip B: split() breaks it into a list of words at the spaces.
+  %% tip C: Lists are easy to rearrange; here the order is reversed.
+  %% tip D: ' '.join(...) glues the words back together with spaces.
   A["text = 'the sky is blue'"] -->|"split()"| B["['the', 'sky', 'is', 'blue']"]
   B -->|"reverse the list"| C["['blue', 'is', 'sky', 'the']"]
   C -->|"' '.join(...)"| D["'blue is sky the'"]

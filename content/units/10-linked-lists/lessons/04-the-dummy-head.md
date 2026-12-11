@@ -33,6 +33,11 @@ Removing every 1 from `1 → 1 → 2`:
 
 ```mermaid
 flowchart TD
+  %% tip A: A fake node in front of the real list, so the first node is never a special case.
+  %% tip B: prev.next is a 1, so it's removed by pointing prev past it.
+  %% tip C: Removing again. prev stays where it is.
+  %% tip D: A node to keep: move prev onto it.
+  %% tip E: The real list starts after the dummy, even if the first nodes were removed.
   A["dummy → 1 → 1 → 2"] --> B["prev = dummy, next is 1: skip it<br/>dummy → 1 → 2"]
   B --> C["next is 1 again: skip it<br/>dummy → 2"]
   C --> D["next is 2: keep it, move prev"]

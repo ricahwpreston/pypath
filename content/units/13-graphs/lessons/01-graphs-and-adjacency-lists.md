@@ -40,6 +40,10 @@ The undirected graph from `edges = [[0, 1], [1, 2], [2, 0], [2, 3]]`:
 
 ```mermaid
 flowchart TD
+  %% tip N0: Node 0. Its neighbours are 1 and 2, so graph[0] = [1, 2].
+  %% tip N1: Node 1, joined to 0 and 2. Undirected edges go both ways.
+  %% tip N2: Node 2 has the most edges: its degree is 3.
+  %% tip N3: Node 3 has one neighbour, 2.
   N0((0)) --- N1((1))
   N1 --- N2((2))
   N2 --- N0

@@ -36,6 +36,10 @@ Your toolbox:
 
 ```mermaid
 flowchart LR
+  %% tip E: enumerate gives each item together with its position.
+  %% tip E1: Pairs of (index, item), starting from 0.
+  %% tip Z: zip walks through two lists side by side.
+  %% tip Z1: Pairs made from the items in the same position in each list.
   E["enumerate(['a','b','c'])"] --> E1["(0,'a') (1,'b') (2,'c')"]
   Z["zip([1,2,3], ['x','y','z'])"] --> Z1["(1,'x') (2,'y') (3,'z')"]
 ```

@@ -43,6 +43,14 @@ Need to remove from the front often? `collections.deque` has O(1) `popleft()`; y
 
 ```mermaid
 flowchart LR
+  %% tip A: Removing the last item of a list.
+  %% tip A1: Nothing else moves, so it's instant.
+  %% tip B: Removing the first item of a list.
+  %% tip B1: Every other item shifts one place left, so it takes time proportional to the length.
+  %% tip C: Checking whether a value is in a list.
+  %% tip C1: Python looks at the items one by one until it finds it.
+  %% tip D: Checking whether a value is in a set.
+  %% tip D1: A set uses hashing to jump straight to where the value would be.
   A["lst.pop()"] --> A1["remove last: nothing moves, O(1)"]
   B["lst.pop(0)"] --> B1["remove first: every other item shifts left, O(n)"]
   C["x in lst"] --> C1["check one by one, O(n)"]

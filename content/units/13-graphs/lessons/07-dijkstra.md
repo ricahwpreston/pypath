@@ -35,6 +35,9 @@ From A: going A → B → C costs 1 + 2 = 3, cheaper than the direct A → C at 
 
 ```mermaid
 flowchart TD
+  %% tip A: The start costs 0.
+  %% tip B: Reached for 1. It's the cheapest in the heap, so it's handled next.
+  %% tip C: First found for 5 directly, then for 3 through B. Dijkstra keeps the cheaper one.
   A["A (cost 0)"] -->|1| B["B (cost 1)"]
   B -->|2| C["C (cost 3)"]
   A -->|5| C

@@ -188,3 +188,97 @@
   margin: 0;
   font-weight: 500;
 }
+
+/* Diagram tips: point at, tap or Tab to a shape to read what it means. */
+.mermaid-figure {
+  margin: 12px 0;
+}
+
+.mermaid-frame {
+  position: relative;
+}
+
+.mermaid-frame .mermaid-diagram {
+  margin: 0;
+}
+
+.mermaid-diagram g.node.has-tip {
+  cursor: help;
+}
+
+.mermaid-diagram g.node.has-tip:hover rect,
+.mermaid-diagram g.node.has-tip:hover circle,
+.mermaid-diagram g.node.has-tip:hover polygon,
+.mermaid-diagram g.node.has-tip:focus rect,
+.mermaid-diagram g.node.has-tip:focus circle,
+.mermaid-diagram g.node.has-tip:focus polygon {
+  stroke-width: 2.5px;
+  filter: brightness(1.15);
+}
+
+.mermaid-diagram g.node.has-tip:focus {
+  outline: none;
+}
+
+.mermaid-diagram g.node.has-tip:focus-visible rect,
+.mermaid-diagram g.node.has-tip:focus-visible circle,
+.mermaid-diagram g.node.has-tip:focus-visible polygon {
+  stroke: var(--accent);
+  stroke-width: 3px;
+}
+
+.mermaid-tip {
+  position: absolute;
+  z-index: 5;
+  transform: translateX(-50%);
+  max-width: min(320px, 90%);
+  padding: 8px 12px;
+  background: var(--panel-deep);
+  color: var(--text);
+  border: var(--border-w) solid var(--accent);
+  border-radius: var(--radius);
+  font: 400 14px/1.45 var(--font-ui);
+  text-align: left;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+}
+
+.mermaid-tips {
+  margin-top: 6px;
+  font: 400 13px/1.5 var(--font-ui);
+  color: var(--muted);
+}
+
+.mermaid-hint {
+  display: block;
+  font-family: var(--font-code);
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.mermaid-tips summary {
+  cursor: pointer;
+  margin-top: 4px;
+  color: var(--text);
+}
+
+.mermaid-tips dl {
+  margin: 8px 0 0;
+  display: grid;
+  gap: 6px;
+}
+
+.mermaid-tips dl div {
+  display: grid;
+  grid-template-columns: minmax(120px, 30%) 1fr;
+  gap: 12px;
+}
+
+.mermaid-tips dt {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.mermaid-tips dd {
+  margin: 0;
+}

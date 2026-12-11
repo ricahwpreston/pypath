@@ -46,6 +46,10 @@ The four questions, in order:
 
 ```mermaid
 flowchart TD
+  %% tip A: Decide in words what one entry of the table means.
+  %% tip B: List the choices at this step, and how each uses smaller entries.
+  %% tip C: The smallest cases, filled in directly.
+  %% tip D: Which entry, or the max of which entries, answers the question.
   A["1. State: what does dp[i] mean?"] --> B["2. Transition: choices at step i"]
   B --> C["3. Base cases"]
   C --> D["4. Where is the answer?"]

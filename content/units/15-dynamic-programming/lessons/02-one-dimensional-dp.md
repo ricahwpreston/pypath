@@ -43,6 +43,11 @@ Houses `[2, 7, 9, 3, 1]`:
 
 ```mermaid
 flowchart TD
+  %% tip A: With one house, rob it.
+  %% tip B: Rob house 1 alone (7) or keep the best without it (2).
+  %% tip C: Rob house 2 (9, plus the best up to house 0) or skip it.
+  %% tip D: Robbing house 3 gives 10, less than 11, so skip it.
+  %% tip E: Rob house 4 on top of the best up to house 2: 12.
   A["house 0: best 2"] --> B["house 1: max(2, 7) = 7"]
   B --> C["house 2: max(7, 2 + 9) = 11"]
   C --> D["house 3: max(11, 7 + 3) = 11"]

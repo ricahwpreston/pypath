@@ -31,6 +31,10 @@ Because Python's sort is **stable**, items with exactly the same key stay in the
 
 ```mermaid
 flowchart TD
+  %% tip A: The items to sort: (name, age) pairs.
+  %% tip B: The key function says what to compare. Here, only the age.
+  %% tip C: The values the sort actually compares.
+  %% tip D: Sorted by age. Python's sort is stable: equal items keep their original order.
   A["people: (ana, 31), (ben, 25), (cy, 31)"] --> B["key = lambda p: p[1]<br/>compare ages only"]
   B --> C["ages: 31, 25, 31"]
   C --> D["(ben, 25), (ana, 31), (cy, 31)<br/>the tie keeps ana before cy"]

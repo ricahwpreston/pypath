@@ -33,6 +33,11 @@ Checking `( [ ] )`, one character at a time:
 
 ```mermaid
 flowchart TD
+  %% tip A: An opening bracket waits on the stack for its partner.
+  %% tip B: Another opener goes on top; it must be closed first.
+  %% tip C: A closer must match the top of the stack. It does, so pop.
+  %% tip D: This closer matches the opener underneath, so pop again.
+  %% tip E: Nothing left waiting at the end, so every bracket was matched.
   A["read ( : push it<br/>stack: ['(']"] --> B["read [ : push it<br/>stack: ['(', '[']"]
   B --> C["read ] : top is [ , a match<br/>pop → stack: ['(']"]
   C --> D["read ) : top is ( , a match<br/>pop → stack: []"]

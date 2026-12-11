@@ -41,6 +41,11 @@ That third question is the "leap of faith": don't trace every call in your head;
 
 ```mermaid
 flowchart TD
+  %% tip A: The recursive case: the answer uses a smaller version of the same problem.
+  %% tip B: Each call makes the problem smaller...
+  %% tip C: ...until the base case, which answers directly without another call.
+  %% tip D: Answers flow back up: each waiting call finishes its multiplication.
+  %% tip E: The first call gets its answer last.
   A["factorial(3) = 3 × factorial(2)"] --> B["factorial(2) = 2 × factorial(1)"]
   B --> C["factorial(1): base case → 1"]
   C --> D["back up: factorial(2) = 2 × 1 = 2"]

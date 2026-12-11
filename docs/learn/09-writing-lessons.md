@@ -36,7 +36,13 @@ Diagrams are written as Mermaid text inside a ` ```mermaid ` block. A few rules 
 - **Label decision arrows** (`-->|yes|`, `-->|no|`) and use `{ }` for a question box: `Q{"score >= 90?"}`.
 - **One idea per diagram.** If you need two, draw two.
 
-The browser test (`e2e/all-lessons.spec.js`) fails if a diagram is too wide to fit, and tells you which one.
+- **Give every shape a tip.** Add one line per shape, right under the first line of the diagram: `%% tip A: What box A means, in one short sentence.` (Mermaid ignores `%%` lines.) The tip pops up when someone points at, taps or Tabs to the shape, and all tips are listed under "What each part means".
+
+The browser test (`e2e/all-lessons.spec.js`) fails if a diagram is too wide to fit, or if a shape has no tip, and tells you which one.
+
+## Which pattern a problem belongs to
+
+Each problem's `pattern:` must be one of the ids in `content/patterns.yaml` (for example `sliding-window` or `tree-traversal`). That file follows the 16-topic DSA chart: topics in learning order, and for each pattern a `target` (how many problems to aim for), a one-line `use`, and the `lesson` that teaches it. To give a "coming in a later phase" pattern its first problem, just set the problem's `pattern:` to that id.
 
 ## Checking videos
 

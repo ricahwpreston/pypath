@@ -38,6 +38,13 @@ Building 2 pairs of parentheses: the branches that would start with `)` or close
 
 ```mermaid
 flowchart TD
+  %% tip S: The empty string.
+  %% tip A: '(' is always allowed while fewer than n are open.
+  %% tip X: A ')' here would have nothing to close, so this branch is never started.
+  %% tip B: Open a second bracket.
+  %% tip C: Close the first one.
+  %% tip D: A complete balanced string.
+  %% tip E: Another complete balanced string.
   S["start (empty)"] --> A["'('"]
   S -.-> X["')' pruned"]
   A --> B["'(('"]

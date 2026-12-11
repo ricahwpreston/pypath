@@ -33,6 +33,9 @@ To make an empty grid, use `[[0] * cols for _ in range(rows)]`. **Don't** use `[
 
 ```mermaid
 flowchart TD
+  %% tip A: A grid is a list of rows; each row is itself a list.
+  %% tip B: One index picks a whole row.
+  %% tip C: A second index picks one item in that row: row first, then column.
   A["grid"] -->|"[1]: pick row 1"| B["grid[1] = [4, 5, 6]"]
   B -->|"[2]: pick column 2"| C["grid[1][2] = 6"]
 ```

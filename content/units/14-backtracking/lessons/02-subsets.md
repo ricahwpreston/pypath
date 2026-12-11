@@ -38,6 +38,13 @@ Subsets of `[1, 2]`: include or skip 1, then include or skip 2.
 
 ```mermaid
 flowchart TD
+  %% tip S: No decisions made yet.
+  %% tip A: Decide to take 1.
+  %% tip B: Decide to skip 1.
+  %% tip AA: Took 1 and 2.
+  %% tip AB: Took 1, skipped 2.
+  %% tip BA: Skipped 1, took 2.
+  %% tip BB: Skipped both: the empty subset counts too.
   S["[]"] -->|take 1| A["[1]"]
   S -->|skip 1| B["[]"]
   A -->|take 2| AA["[1, 2]"]

@@ -39,6 +39,10 @@ Think of `//` and `%` with candies: 7 candies shared by 2 kids. Each kid gets `7
 
 ```mermaid
 flowchart LR
+  %% tip A: The total to share out.
+  %% tip B: How many people share it.
+  %% tip C: // divides and drops the remainder: each kid gets 3 whole candies.
+  %% tip D: % gives only the remainder: 1 candy is left over.
   A["7 candies"] --> B["2 kids"]
   B --> C["each gets 7 // 2 = 3"]
   B --> D["left over: 7 % 2 = 1"]
