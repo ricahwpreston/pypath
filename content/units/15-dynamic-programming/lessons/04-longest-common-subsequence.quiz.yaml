@@ -1,0 +1,22 @@
+questions:
+  - q: "Is 'ace' a subsequence of 'abcde'?"
+    choices: ["Yes: the letters appear in order, with gaps allowed", "No: they aren't next to each other"]
+    answer: 0
+    why: Subsequences may skip characters; substrings may not.
+  - q: When a[i - 1] == b[j - 1], what is dp[i][j]?
+    choices: ["dp[i - 1][j - 1] + 1", "max(dp[i - 1][j], dp[i][j - 1])", "dp[i - 1][j] + 1"]
+    answer: 0
+    why: The matching character extends the LCS of both shorter prefixes.
+  - q: Why does the table have an extra row and column?
+    choices: ["For the empty prefixes, which have LCS 0", "To store the answer", "Python needs it"]
+    answer: 0
+    why: They are the base cases.
+  - q: How long does LCS take for strings of length m and n?
+    choices: ["O(m + n)", "O(m × n)", "O(2ᵐ)"]
+    answer: 1
+    why: One constant-time step per table cell.
+flashcards:
+  - front: LCS recurrence?
+    back: "Match: dp[i - 1][j - 1] + 1. Otherwise: max(dp[i - 1][j], dp[i][j - 1]). Row and column 0 are 0."
+  - front: Subsequence vs substring?
+    back: A subsequence keeps order but may skip characters; a substring is one unbroken piece.

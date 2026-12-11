@@ -1,0 +1,22 @@
+questions:
+  - q: Moving only right or down, where can you arrive at (r, c) from?
+    choices: ["(r - 1, c) or (r, c - 1)", "(r + 1, c) or (r, c + 1)", "Any neighbour"]
+    answer: 0
+    why: From above or from the left.
+  - q: How many right/down paths are there in a 3 × 3 grid?
+    choices: ["4", "6", "9"]
+    answer: 1
+    why: The bottom-right cell of the table is 6.
+  - q: "What's wrong with dp = [[0] * cols] * rows?"
+    choices: ["Nothing", "All rows are the same list, so changing one changes all", "It's too slow"]
+    answer: 1
+    why: Use [[0] * cols for _ in range(rows)].
+  - q: For the cheapest path, what is dp[r][c] (not on an edge)?
+    choices: ["grid[r][c] + min(dp[r - 1][c], dp[r][c - 1])", "dp[r - 1][c] + dp[r][c - 1]", "min(grid)"]
+    answer: 0
+    why: Pay for this cell plus the cheaper way in.
+flashcards:
+  - front: Count right/down grid paths?
+    back: "dp[r][c] = dp[r - 1][c] + dp[r][c - 1]; first row and column are all 1."
+  - front: Safe way to make a 2D list?
+    back: "[[0] * cols for _ in range(rows)], never [[0] * cols] * rows."

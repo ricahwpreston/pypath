@@ -1,0 +1,22 @@
+questions:
+  - q: In house robber, what are the two choices at house i?
+    choices: ["Rob it (plus the best up to i - 2) or skip it (best up to i - 1)", "Rob it or rob the next one", "Rob every other house"]
+    answer: 0
+    why: Robbing i rules out i - 1.
+  - q: Why does 'rob every other house' fail?
+    choices: ["It's too slow", "The best set isn't always alternating, e.g. [2, 1, 1, 2] → rob houses 0 and 3", "It robs neighbours"]
+    answer: 1
+    why: Sometimes skipping two in a row is better.
+  - q: Why can house robber use O(1) space?
+    choices: ["Each step only needs the last two answers", "The answer is always small", "Python optimises lists"]
+    answer: 0
+    why: Keep prev2 and prev1 instead of the whole table.
+  - q: "In Kadane's algorithm, what does best_here mean?"
+    choices: ["The best sum anywhere so far", "The best sum of a subarray ending at the current number", "The current number"]
+    answer: 1
+    why: best tracks the overall maximum separately.
+flashcards:
+  - front: House robber recurrence?
+    back: "dp[i] = max(dp[i - 1], dp[i - 2] + nums[i])."
+  - front: Kadane's algorithm?
+    back: "best_here = max(x, best_here + x); best = max(best, best_here)."

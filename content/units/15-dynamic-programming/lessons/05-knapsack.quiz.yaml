@@ -1,0 +1,22 @@
+questions:
+  - q: In 0/1 knapsack, what are the choices for each item?
+    choices: ["Take it once or skip it", "Take any number of copies", "Take part of it"]
+    answer: 0
+    why: That's what the 0/1 means.
+  - q: With one row, why loop the capacity downwards?
+    choices: ["It's faster", "dp[w - weight] still holds the value from before this item, so it isn't reused", "To sort the items"]
+    answer: 1
+    why: Upwards would build on a value that already includes this item.
+  - q: What does looping upwards give you?
+    choices: ["A bug always", "Unlimited copies of each item, as in coin change", "The same as downwards"]
+    answer: 1
+    why: Sometimes that's exactly what the problem wants.
+  - q: How long does knapsack DP take?
+    choices: ["O(n × capacity)", "O(2ⁿ)", "O(n log n)"]
+    answer: 0
+    why: One step per item per capacity.
+flashcards:
+  - front: 0/1 knapsack recurrence?
+    back: "dp[i][w] = max(dp[i - 1][w], value + dp[i - 1][w - weight]) if weight <= w."
+  - front: One-row knapsack loop direction?
+    back: Downwards (capacity → weight) for each item once; upwards for unlimited copies.

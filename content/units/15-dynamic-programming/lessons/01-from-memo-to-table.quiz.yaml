@@ -1,0 +1,22 @@
+questions:
+  - q: When does dynamic programming help?
+    choices: ["When subproblems overlap, so plain recursion repeats work", "Whenever there's a loop", "Only for sorting"]
+    answer: 0
+    why: DP solves each subproblem once and reuses the answer.
+  - q: In a bottom-up table, in what order do you fill dp?
+    choices: ["Any order", "So that every value dp[i] needs is already filled", "Largest first, always"]
+    answer: 1
+    why: Usually smallest first, but the rule is 'ingredients before the dish'.
+  - q: "Climbing stairs with 1 or 2 steps: what is dp[i]?"
+    choices: ["dp[i - 1] + dp[i - 2]", "dp[i - 1] * 2", "i"]
+    answer: 0
+    why: The last move was either a 1-step or a 2-step.
+  - q: Why prefer the table over memoized recursion for very large n?
+    choices: ["It gives different answers", "No recursion, so no RecursionError", "It uses more memory"]
+    answer: 1
+    why: A loop has no depth limit.
+flashcards:
+  - front: The DP recipe?
+    back: 1) What does dp[i] mean? 2) Base cases. 3) How dp[i] is built from smaller entries. 4) Where the final answer is.
+  - front: Top-down vs bottom-up?
+    back: Top-down is recursion with a memo dict. Bottom-up fills a table with a loop, smallest first.
