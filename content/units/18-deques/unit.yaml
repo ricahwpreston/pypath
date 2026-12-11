@@ -1,0 +1,6 @@
+title: Deques
+summary: A deque (double-ended queue, said "deck") adds and removes at both ends in O(1). It powers the fastest answers to "best value in every window", "first match in every window" and shortest paths where some moves are free.
+goals:
+  - Use collections.deque at both ends, and know when it beats a list.
+  - Keep a monotonic deque so the best value of every sliding window is at the front.
+  - Use a deque for 0-1 BFS and for DP that needs the best of the last k answers.

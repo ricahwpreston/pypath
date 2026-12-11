@@ -1,0 +1,55 @@
+practice:
+  - type: predict
+    code: |
+      from collections import deque
+      d = deque()
+      d.append(1)
+      d.appendleft(2)
+      d.append(3)
+      print(list(d), d.popleft(), d.pop())
+    answer: |
+      [2, 1, 3] 2 3
+  - type: fill
+    prompt: |
+      Replace ____ so `last_k` returns the last `k` items of `items` using a deque with a maximum length.
+    code: |
+      from collections import deque
+
+      def last_k(items, k):
+          d = ____
+          for x in items:
+              d.append(x)
+          return list(d)
+    tests: |
+      check(last_k([1, 2, 3, 4, 5], 2), [4, 5])
+      check(last_k([1], 3), [1])
+    solution: |
+      from collections import deque
+
+      def last_k(items, k):
+          d = deque(maxlen=k)
+          for x in items:
+              d.append(x)
+          return list(d)
+  - type: fix
+    prompt: |
+      `rotate_left` should move the first `k` items to the end. It uses `list.pop(0)`, which is slow, and it also returns them in the wrong place. Fix it with a deque.
+    code: |
+      def rotate_left(items, k):
+          items = list(items)
+          for _ in range(k):
+              items.insert(0, items.pop())
+          return items
+    tests: |
+      check(rotate_left([1, 2, 3, 4], 1), [2, 3, 4, 1])
+      check(rotate_left([1, 2, 3], 3), [1, 2, 3])
+    solution: |
+      from collections import deque
+
+      def rotate_left(items, k):
+          d = deque(items)
+          for _ in range(k):
+              d.append(d.popleft())
+          return list(d)
+  - type: write
+    problem: palindrome-with-deque

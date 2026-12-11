@@ -136,14 +136,17 @@ topics:
         title: Sliding window maximum
         target: 4
         use: The biggest value in every window, with a deque.
+        lesson: 18-deques/02-monotonic-deque
       - id: first-negative-in-window
         title: First negative in window
         target: 3
         use: The first item with a property in every window.
+        lesson: 18-deques/02-monotonic-deque
       - id: deque-optimization
         title: Deque optimization
         target: 3
         use: Add and remove at both ends in O(1).
+        lesson: 18-deques/01-deques
       - id: design-queue
         title: Design queue
         target: 2
