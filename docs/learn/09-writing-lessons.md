@@ -44,6 +44,12 @@ The browser test (`e2e/all-lessons.spec.js`) fails if a diagram is too wide to f
 
 Each problem's `pattern:` must be one of the ids in `content/patterns.yaml` (for example `sliding-window` or `tree-traversal`). That file follows the 16-topic DSA chart: topics in learning order, and for each pattern a `target` (how many problems to aim for), a one-line `use`, and the `lesson` that teaches it. To give a "coming in a later phase" pattern its first problem, just set the problem's `pattern:` to that id.
 
+## Practice sets
+
+Extra problems that don't belong to a unit live in `content/practice/<topic id>/`, for example `content/practice/stack/stock-span.md`. The folder name must be a topic id from `patterns.yaml`. They use the same format as unit problems, show up in the Problems roadmap under their pattern (marked "Practice set: …"), and become review items filed under the lesson that teaches their pattern.
+
+`tools/make_problems.py` writes problem files from short Python specs (see `tools/specs_*.py`), which is handy when adding many at once: `python3 tools/make_problems.py tools/specs_stack.py`. Then run `npm run test:py`: it checks every answer key passes and every starter fails.
+
 ## Checking videos
 
 Before adding a video, open it and make sure it's free, still online, and actually teaches the lesson's idea. Write in the `note` which part to watch, so the video supports the lesson instead of replacing it.
